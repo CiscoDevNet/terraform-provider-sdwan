@@ -320,6 +320,7 @@ resource "sdwan_vpn_interface_ethernet_pppoe_feature_template" "example" {
   - Default value: `default`
 - `tunnel_interface_color_restrict` (Boolean) Restrict this TLOC behavior
   - Default value: `false`
+- `tunnel_interface_color_restrict_variable` (String) Variable name
 - `tunnel_interface_color_variable` (String) Variable name
 - `tunnel_interface_control_connections` (Boolean) Allow Control Connection
   - Default value: `true`

@@ -151,6 +151,7 @@ data "sdwan_vpn_interface_ethernet_pppoe_feature_template" "example" {
 - `tunnel_interface_clear_dont_fragment_variable` (String) Variable name
 - `tunnel_interface_color` (String) Set color for TLOC
 - `tunnel_interface_color_restrict` (Boolean) Restrict this TLOC behavior
+- `tunnel_interface_color_restrict_variable` (String) Variable name
 - `tunnel_interface_color_variable` (String) Variable name
 - `tunnel_interface_control_connections` (Boolean) Allow Control Connection
 - `tunnel_interface_control_connections_variable` (String) Variable name

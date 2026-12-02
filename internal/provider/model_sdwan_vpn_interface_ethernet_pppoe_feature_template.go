@@ -110,6 +110,7 @@ type VPNInterfaceEthernetPPPoE struct {
 	TunnelInterfacePortHop                             types.Bool                                               `tfsdk:"tunnel_interface_port_hop"`
 	TunnelInterfacePortHopVariable                     types.String                                             `tfsdk:"tunnel_interface_port_hop_variable"`
 	TunnelInterfaceColorRestrict                       types.Bool                                               `tfsdk:"tunnel_interface_color_restrict"`
+	TunnelInterfaceColorRestrictVariable               types.String                                             `tfsdk:"tunnel_interface_color_restrict_variable"`
 	TunnelInterfaceCarrier                             types.String                                             `tfsdk:"tunnel_interface_carrier"`
 	TunnelInterfaceCarrierVariable                     types.String                                             `tfsdk:"tunnel_interface_carrier_variable"`
 	TunnelInterfaceNatRefreshInterval                  types.Int64                                              `tfsdk:"tunnel_interface_nat_refresh_interval"`
@@ -740,15 +741,16 @@ func (data VPNInterfaceEthernetPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"tunnel-interface.port-hop."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"tunnel-interface.port-hop."+"vipValue", strconv.FormatBool(data.TunnelInterfacePortHop.ValueBool()))
 	}
-	if !data.TunnelInterfaceColorRestrict.IsNull() {
-		if data.TunnelInterfaceColorRestrict.ValueBool() {
-			if !gjson.Get(body, path+"tunnel-interface.color.restrict").Exists() {
-				body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict", map[string]interface{}{})
-			}
-		} else {
-			body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipObjectType", "node-only")
-			body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipType", "ignore")
-		}
+
+	if !data.TunnelInterfaceColorRestrictVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipVariableName", data.TunnelInterfaceColorRestrictVariable.ValueString())
+	} else if data.TunnelInterfaceColorRestrict.IsNull() {
+	} else {
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipValue", strconv.FormatBool(data.TunnelInterfaceColorRestrict.ValueBool()))
 	}
 
 	if !data.TunnelInterfaceCarrierVariable.IsNull() {
@@ -2159,20 +2161,20 @@ func (data *VPNInterfaceEthernetPPPoE) fromBody(ctx context.Context, res gjson.R
 		if value.String() == "variableName" {
 			data.TunnelInterfaceColorRestrict = types.BoolNull()
 
-		} else if value.String() == "ignore" {
-			data.TunnelInterfaceColorRestrict = types.BoolValue(false)
+			v := res.Get(path + "tunnel-interface.color.restrict.vipVariableName")
+			data.TunnelInterfaceColorRestrictVariable = types.StringValue(v.String())
 
+		} else if value.String() == "ignore" {
+			data.TunnelInterfaceColorRestrict = types.BoolNull()
+			data.TunnelInterfaceColorRestrictVariable = types.StringNull()
 		} else if value.String() == "constant" {
 			v := res.Get(path + "tunnel-interface.color.restrict.vipValue")
 			data.TunnelInterfaceColorRestrict = types.BoolValue(v.Bool())
-
+			data.TunnelInterfaceColorRestrictVariable = types.StringNull()
 		}
-	} else if value := res.Get(path + "tunnel-interface.color.restrict"); value.Exists() {
-		data.TunnelInterfaceColorRestrict = types.BoolValue(true)
-
 	} else {
 		data.TunnelInterfaceColorRestrict = types.BoolNull()
-
+		data.TunnelInterfaceColorRestrictVariable = types.StringNull()
 	}
 	if value := res.Get(path + "tunnel-interface.carrier.vipType"); value.Exists() {
 		if value.String() == "variableName" {

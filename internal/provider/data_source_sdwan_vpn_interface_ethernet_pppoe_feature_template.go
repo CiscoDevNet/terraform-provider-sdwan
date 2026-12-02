@@ -409,6 +409,10 @@ func (d *VPNInterfaceEthernetPPPoEFeatureTemplateDataSource) Schema(ctx context.
 				MarkdownDescription: "Restrict this TLOC behavior",
 				Computed:            true,
 			},
+			"tunnel_interface_color_restrict_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Computed:            true,
+			},
 			"tunnel_interface_carrier": schema.StringAttribute{
 				MarkdownDescription: "Set carrier for TLOC",
 				Computed:            true,

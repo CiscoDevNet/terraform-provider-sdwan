@@ -145,7 +145,6 @@ attributes:
     example: false
   - model_name: restrict
     tf_name: tunnel_interface_color_restrict
-    node_only_container: true
     exclude_ignore: true
     example: false
   - model_name: carrier
