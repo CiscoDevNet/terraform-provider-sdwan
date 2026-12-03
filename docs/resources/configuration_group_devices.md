@@ -65,7 +65,7 @@ Optional:
 Optional:
 
 - `list_value` (List of String) Use this instead of `value` in case value is of type `List`.
-- `value` (String) Variable value
+- `value` (String) Variable value. For a variable used as a route policy reference in a service OSPF, OSPFv3 IPv4 or OSPFv3 IPv6 feature (`route_policy_id_variable`), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile
 
 ## Import
 
