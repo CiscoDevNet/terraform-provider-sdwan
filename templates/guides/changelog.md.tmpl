@@ -7,12 +7,9 @@ description: |-
 
 # Changelog
 
-## 0.12.1
-
-- Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
-
 ## 0.12.1 (unreleased)
 
+- Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
 - Fix `sdwan_configuration_group`, `sdwan_policy_group` and `sdwan_activate_topology_group` not noticing a changed feature or policy version when the list of tracked versions contains a null entry. An entry is null after an import for resources that don't record a version on read (`sdwan_cli_config_feature` and the `*_associate_*` resources) until they are updated once. The group version then never moved, so the matching `sdwan_configuration_group_devices` or `sdwan_policy_group_devices` was not updated in the same apply, and a change reached the devices only on a later apply through `deploy_on_out_of_date`. Elements are now compared as values, so a null entry is a value like any other.
 
 ## 0.12.0
