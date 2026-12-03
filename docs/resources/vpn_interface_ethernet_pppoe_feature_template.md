@@ -218,6 +218,7 @@ resource "sdwan_vpn_interface_ethernet_pppoe_feature_template" "example" {
   - Choices: `chap`, `pap`
 - `ppp_authentication_protocol_pap` (Boolean) PPP Authentication Protocol PAP
   - Default value: `false`
+- `ppp_authentication_protocol_pap_variable` (String) Variable name
 - `ppp_authentication_protocol_variable` (String) Variable name
 - `ppp_authentication_type` (String) Authenticate remote on incoming call only
   - Choices: `callin`, `false`

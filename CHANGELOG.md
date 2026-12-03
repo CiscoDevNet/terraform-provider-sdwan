@@ -1,5 +1,5 @@
 ## 0.12.1 (Unreleased)
-- Added tunnel interface color restrict capability for `sdwan_vpn_interface_ethernet_pppoe_feature_template`
+- Fix `tunnel_interface_color_restrict`, `ppp_authentication_protocol_pap` and `pap_password` of `sdwan_vpn_interface_ethernet_pppoe_feature_template` being sent as an empty node when set to `true`, instead of a value, so the PAP password was missing from the device configuration. They also gain `_variable` counterparts where SD-WAN Manager allows a variable
 
 ## 0.12.0
 

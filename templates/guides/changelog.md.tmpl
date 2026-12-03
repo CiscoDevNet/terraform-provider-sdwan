@@ -7,6 +7,9 @@ description: |-
 
 # Changelog
 
+## 0.12.1 (Unreleased)
+- Fix `tunnel_interface_color_restrict`, `ppp_authentication_protocol_pap` and `pap_password` of `sdwan_vpn_interface_ethernet_pppoe_feature_template` being sent as an empty node when set to `true`, instead of a value, so the PAP password was missing from the device configuration. They also gain `_variable` counterparts where SD-WAN Manager allows a variable
+
 ## 0.12.0
 
 - BREAKING CHANGE: Split `sdwan_configuration_group` into a group-only resource plus a new `sdwan_configuration_group_devices` resource that manages device association, variables and deployment, so a group's devices can be spread across multiple state files (e.g. one state per device) without one state affecting devices managed by another. `sdwan_configuration_group` no longer has a `devices` attribute and gained a computed `version` attribute that increments whenever the group body or `feature_versions` change; `sdwan_configuration_group_devices` references the group via `configuration_group_id`, takes `devices` as a map keyed by device ID with `variables` keyed by variable name, and takes an optional `configuration_group_version` (set to `sdwan_configuration_group.<name>.version`) to trigger redeployment when the group changes. Deleting `sdwan_configuration_group` now fails if devices are still associated with it - `sdwan_configuration_group_devices` must be destroyed first. Existing configurations must migrate their `devices` block to the new resource.

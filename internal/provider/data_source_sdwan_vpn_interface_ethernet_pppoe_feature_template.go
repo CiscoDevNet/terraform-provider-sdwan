@@ -173,6 +173,10 @@ func (d *VPNInterfaceEthernetPPPoEFeatureTemplateDataSource) Schema(ctx context.
 				MarkdownDescription: "PPP Authentication Protocol PAP",
 				Computed:            true,
 			},
+			"ppp_authentication_protocol_pap_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Computed:            true,
+			},
 			"chap_hostname": schema.StringAttribute{
 				MarkdownDescription: "CHAP Hostname",
 				Computed:            true,

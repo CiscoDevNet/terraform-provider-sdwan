@@ -59,6 +59,7 @@ type VPNInterfaceEthernetPPPoE struct {
 	PppAuthenticationProtocol                          types.String                                             `tfsdk:"ppp_authentication_protocol"`
 	PppAuthenticationProtocolVariable                  types.String                                             `tfsdk:"ppp_authentication_protocol_variable"`
 	PppAuthenticationProtocolPap                       types.Bool                                               `tfsdk:"ppp_authentication_protocol_pap"`
+	PppAuthenticationProtocolPapVariable               types.String                                             `tfsdk:"ppp_authentication_protocol_pap_variable"`
 	ChapHostname                                       types.String                                             `tfsdk:"chap_hostname"`
 	ChapHostnameVariable                               types.String                                             `tfsdk:"chap_hostname_variable"`
 	ChapPppAuthPassword                                types.String                                             `tfsdk:"chap_ppp_auth_password"`
@@ -384,15 +385,18 @@ func (data VPNInterfaceEthernetPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"ppp.authentication.method."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"ppp.authentication.method."+"vipValue", data.PppAuthenticationProtocol.ValueString())
 	}
-	if !data.PppAuthenticationProtocolPap.IsNull() {
-		if data.PppAuthenticationProtocolPap.ValueBool() {
-			if !gjson.Get(body, path+"ppp.authentication.pap").Exists() {
-				body, _ = sjson.Set(body, path+"ppp.authentication.pap", map[string]interface{}{})
-			}
-		} else {
-			body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
-			body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "ignore")
-		}
+
+	if !data.PppAuthenticationProtocolPapVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipVariableName", data.PppAuthenticationProtocolPapVariable.ValueString())
+	} else if data.PppAuthenticationProtocolPap.IsNull() {
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "ignore")
+	} else {
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipValue", strconv.FormatBool(data.PppAuthenticationProtocolPap.ValueBool()))
 	}
 
 	if !data.ChapHostnameVariable.IsNull() {
@@ -436,15 +440,14 @@ func (data VPNInterfaceEthernetPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.username-string."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.username-string."+"vipValue", data.PapUsername.ValueString())
 	}
-	if !data.PapPassword.IsNull() {
-		if data.PapPassword.ValueBool() {
-			if !gjson.Get(body, path+"ppp.pap.sent-username.username.password").Exists() {
-				body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password", map[string]interface{}{})
-			}
-		} else {
-			body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipObjectType", "node-only")
-			body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipType", "ignore")
+	if data.PapPassword.IsNull() {
+		if !gjson.Get(body, path+"ppp.pap.sent-username.username").Exists() {
+			body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username", map[string]interface{}{})
 		}
+	} else {
+		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipValue", strconv.FormatBool(data.PapPassword.ValueBool()))
 	}
 
 	if !data.PapPppAuthPasswordVariable.IsNull() {
@@ -1583,20 +1586,20 @@ func (data *VPNInterfaceEthernetPPPoE) fromBody(ctx context.Context, res gjson.R
 		if value.String() == "variableName" {
 			data.PppAuthenticationProtocolPap = types.BoolNull()
 
-		} else if value.String() == "ignore" {
-			data.PppAuthenticationProtocolPap = types.BoolValue(false)
+			v := res.Get(path + "ppp.authentication.pap.vipVariableName")
+			data.PppAuthenticationProtocolPapVariable = types.StringValue(v.String())
 
+		} else if value.String() == "ignore" {
+			data.PppAuthenticationProtocolPap = types.BoolNull()
+			data.PppAuthenticationProtocolPapVariable = types.StringNull()
 		} else if value.String() == "constant" {
 			v := res.Get(path + "ppp.authentication.pap.vipValue")
 			data.PppAuthenticationProtocolPap = types.BoolValue(v.Bool())
-
+			data.PppAuthenticationProtocolPapVariable = types.StringNull()
 		}
-	} else if value := res.Get(path + "ppp.authentication.pap"); value.Exists() {
-		data.PppAuthenticationProtocolPap = types.BoolValue(true)
-
 	} else {
 		data.PppAuthenticationProtocolPap = types.BoolNull()
-
+		data.PppAuthenticationProtocolPapVariable = types.StringNull()
 	}
 	if value := res.Get(path + "ppp.chap.hostname.vipType"); value.Exists() {
 		if value.String() == "variableName" {
@@ -1660,16 +1663,13 @@ func (data *VPNInterfaceEthernetPPPoE) fromBody(ctx context.Context, res gjson.R
 			data.PapPassword = types.BoolNull()
 
 		} else if value.String() == "ignore" {
-			data.PapPassword = types.BoolValue(false)
+			data.PapPassword = types.BoolNull()
 
 		} else if value.String() == "constant" {
 			v := res.Get(path + "ppp.pap.sent-username.username.password.vipValue")
 			data.PapPassword = types.BoolValue(v.Bool())
 
 		}
-	} else if value := res.Get(path + "ppp.pap.sent-username.username.password"); value.Exists() {
-		data.PapPassword = types.BoolValue(true)
-
 	} else {
 		data.PapPassword = types.BoolNull()
 
