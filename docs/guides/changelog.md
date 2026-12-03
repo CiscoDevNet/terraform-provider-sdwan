@@ -7,6 +7,10 @@ description: |-
 
 # Changelog
 
+## 0.12.1
+
+- Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
+
 ## 0.12.0
 
 - BREAKING CHANGE: Split `sdwan_configuration_group` into a group-only resource plus a new `sdwan_configuration_group_devices` resource that manages device association, variables and deployment, so a group's devices can be spread across multiple state files (e.g. one state per device) without one state affecting devices managed by another. `sdwan_configuration_group` no longer has a `devices` attribute and gained a computed `version` attribute that increments whenever the group body or `feature_versions` change; `sdwan_configuration_group_devices` references the group via `configuration_group_id`, takes `devices` as a map keyed by device ID with `variables` keyed by variable name, and takes an optional `configuration_group_version` (set to `sdwan_configuration_group.<name>.version`) to trigger redeployment when the group changes. Deleting `sdwan_configuration_group` now fails if devices are still associated with it - `sdwan_configuration_group_devices` must be destroyed first. Existing configurations must migrate their `devices` block to the new resource.
