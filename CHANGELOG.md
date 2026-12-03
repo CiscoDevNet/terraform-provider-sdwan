@@ -1,5 +1,6 @@
 ## 0.12.0 (unreleased)
 
+- Add `sdwan_user_group` resource and data source (SD-WAN Manager Roles, 20.15 and later: `name`, `description`, per-feature `deny`/`read`/`write` permissions in `tasks`, `max_user_sessions` from 20.18)
 - Fix `sdwan_service_lan_vpn_interface_ipsec_feature` and `sdwan_transport_wan_vpn_interface_ipsec_feature` failing on SD-WAN Manager 20.18.5 when `shutdown` is not set: the default sent is now `false` from 20.18.5 and stays `true` on earlier versions
 - Add `sdwan_policy_object_security_ips_signature_set` resource and data source (SD-WAN Manager 20.18.1+)
 - Add `parcel_names` filter to `sdwan_policy_object_feature_profile_parcels` data source: returns only the parcels whose name is in the set
