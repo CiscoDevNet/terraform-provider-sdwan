@@ -192,7 +192,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"prefixes": schema.ListNestedAttribute{
@@ -248,7 +252,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"protocol_sub_type": schema.StringAttribute{
@@ -931,7 +939,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"redistributions": schema.ListNestedAttribute{
@@ -948,7 +960,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 										Computed:            true,
 									},
 									"redistribution_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"redistribution_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 								},
@@ -971,7 +987,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"redistributions": schema.ListNestedAttribute{
@@ -988,7 +1008,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 										Computed:            true,
 									},
 									"redistribution_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"redistribution_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 								},
@@ -1019,7 +1043,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"redistributions": schema.ListNestedAttribute{
@@ -1036,7 +1064,11 @@ func (d *ServiceLANVPNProfileParcelDataSource) Schema(ctx context.Context, req d
 										Computed:            true,
 									},
 									"redistribution_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"redistribution_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 								},

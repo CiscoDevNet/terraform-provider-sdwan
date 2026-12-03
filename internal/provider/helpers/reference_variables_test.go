@@ -42,21 +42,52 @@ const ospfv3Payload = `{"name": "ospf3", "data": {
 	"advanced": {"policyName": {"refId": {"optionType": "variable", "value": "{{rp_v3}}"}}},
 	"redistribute": [{"routePolicy": {"refId": {"optionType": "global", "value": "` + rp1ID + `"}}}]}}`
 
+// BGP payload: neighbor in/out policies, IPv4 and IPv6 redistribute policies and the IPv4 table map.
+const bgpPayload = `{"name": "bgp1", "data": {
+	"neighbor": [{"address": {"optionType": "global", "value": "10.0.0.1"},
+		"addressFamily": [{"familyType": {"optionType": "global", "value": "ipv4-unicast"},
+			"inRoutePolicy": {"refId": {"optionType": "variable", "value": "{{rp_in}}"}},
+			"outRoutePolicy": {"refId": {"optionType": "variable", "value": "{{rp_out}}"}}}]}],
+	"addressFamily": {"name": {"refId": {"optionType": "variable", "value": "{{rp_table_map}}"}},
+		"redistribute": [{"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_bgp_v4}}"}}}]},
+	"ipv6AddressFamily": {"redistribute": [{"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_bgp_v6}}"}}}]}}}`
+
+// LAN VPN payload: route leak between services with its redistribution policy.
+const lanVpnPayload = `{"name": "vpn1", "data": {
+	"routeLeakBetweenServices": [{"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_leak}}"}},
+		"redistributeToProtocol": [{"protocol": {"optionType": "global", "value": "bgp"},
+			"policy": {"refId": {"optionType": "variable", "value": "{{rp_leak_redistribute}}"}}}]}]}}`
+
 const routePolicies = `{"data": [
 	{"parcelId": "` + rp1ID + `", "payload": {"name": "RP1"}},
 	{"parcelId": "` + rp2ID + `", "payload": {"name": "RP2"}}]}`
 
 func TestFindReferenceVariables(t *testing.T) {
+	keys := func(profileType, endpoint string) map[string]string {
+		return ReferenceVariableSources[profileType][endpoint]
+	}
 	cases := []struct {
 		name, payload string
+		keys          map[string]string
 		want          map[string]string
 	}{
-		{"ospf", ospfPayload, map[string]string{"rp_feature": "route-policy", "rp_redistribute": "route-policy"}},
-		{"ospfv3", ospfv3Payload, map[string]string{"rp_v3": "route-policy"}},
-		{"no route policy", `{"data": {"routePolicy": {"optionType": "default"}}}`, map[string]string{}},
+		{"ospf", ospfPayload, keys("service", "routing/ospf"), map[string]string{"rp_feature": "route-policy", "rp_redistribute": "route-policy"}},
+		{"ospfv3", ospfv3Payload, keys("service", "routing/ospfv3/ipv4"), map[string]string{"rp_v3": "route-policy"}},
+		{"transport ospf", ospfPayload, keys("transport", "routing/ospf"), map[string]string{"rp_feature": "route-policy", "rp_redistribute": "route-policy"}},
+		{"transport ospfv3", ospfv3Payload, keys("transport", "routing/ospfv3/ipv6"), map[string]string{"rp_v3": "route-policy"}},
+		{"bgp", bgpPayload, keys("service", "routing/bgp"), map[string]string{
+			"rp_in": "route-policy", "rp_out": "route-policy", "rp_table_map": "route-policy", "rp_bgp_v4": "route-policy", "rp_bgp_v6": "route-policy"}},
+		{"transport bgp", bgpPayload, keys("transport", "routing/bgp"), map[string]string{
+			"rp_in": "route-policy", "rp_out": "route-policy", "rp_table_map": "route-policy", "rp_bgp_v4": "route-policy", "rp_bgp_v6": "route-policy"}},
+		{"lan vpn", lanVpnPayload, keys("service", "lan/vpn"), map[string]string{"rp_leak": "route-policy", "rp_leak_redistribute": "route-policy"}},
+		// "policy" and "name" are only registered where they hold a route policy: with the OSPF keys,
+		// only routePolicy is found and the policy under redistributeToProtocol is not.
+		{"key not registered for endpoint", lanVpnPayload, keys("service", "routing/ospf"), map[string]string{"rp_leak": "route-policy"}},
+		{"name not registered for endpoint", bgpPayload, keys("service", "routing/ospf"), map[string]string{"rp_bgp_v4": "route-policy", "rp_bgp_v6": "route-policy"}},
+		{"no route policy", `{"data": {"routePolicy": {"optionType": "default"}}}`, keys("service", "routing/ospf"), map[string]string{}},
 	}
 	for _, c := range cases {
-		if got := FindReferenceVariables(gjson.Parse(c.payload)); !maps.Equal(got, c.want) {
+		if got := FindReferenceVariables(gjson.Parse(c.payload), c.keys); !maps.Equal(got, c.want) {
 			t.Errorf("%s: got %v, want %v", c.name, got, c.want)
 		}
 	}
@@ -65,8 +96,11 @@ func TestFindReferenceVariables(t *testing.T) {
 func newServiceResolver() *ReferenceResolver {
 	r := NewReferenceResolver()
 	var sources []ReferenceSource
-	sources = append(sources, r.AddVariables("service", "sp1-id", "SP1", gjson.Parse(ospfPayload))...)
-	sources = append(sources, r.AddVariables("service", "sp1-id", "SP1", gjson.Parse(ospfv3Payload))...)
+	service := ReferenceVariableSources["service"]
+	sources = append(sources, r.AddVariables("service", "sp1-id", "SP1", service["routing/ospf"], gjson.Parse(ospfPayload))...)
+	sources = append(sources, r.AddVariables("service", "sp1-id", "SP1", service["routing/ospfv3/ipv4"], gjson.Parse(ospfv3Payload))...)
+	sources = append(sources, r.AddVariables("service", "sp1-id", "SP1", service["routing/bgp"], gjson.Parse(bgpPayload))...)
+	sources = append(sources, r.AddVariables("service", "sp1-id", "SP1", service["lan/vpn"], gjson.Parse(lanVpnPayload))...)
 	for _, s := range sources {
 		r.AddParcels(s, gjson.Parse(routePolicies))
 	}
@@ -81,6 +115,9 @@ func TestReferenceResolverToID(t *testing.T) {
 		{"feature level name", "rp_feature", "RP1", rp1ID},
 		{"redistribute level name", "rp_redistribute", "RP2", rp2ID},
 		{"ospfv3 name", "rp_v3", "RP2", rp2ID},
+		{"bgp neighbor in policy", "rp_in", "RP1", rp1ID},
+		{"bgp table map", "rp_table_map", "RP2", rp2ID},
+		{"lan vpn route leak redistribution", "rp_leak_redistribute", "RP1", rp1ID},
 		{"already an ID", "rp_feature", rp2ID, rp2ID},
 		{"not a reference", "router_id", "1.1.1.1", "1.1.1.1"},
 		{"unknown variable", "host_name", "RP1", "RP1"},
@@ -103,7 +140,7 @@ func TestReferenceResolverToIDUnknownName(t *testing.T) {
 func TestReferenceResolverToIDAmbiguous(t *testing.T) {
 	r := NewReferenceResolver()
 	for _, profile := range []string{"SP1", "SP2"} {
-		for _, s := range r.AddVariables("service", profile+"-id", profile, gjson.Parse(ospfPayload)) {
+		for _, s := range r.AddVariables("service", profile+"-id", profile, ReferenceVariableSources["service"]["routing/ospf"], gjson.Parse(ospfPayload)) {
 			r.AddParcels(s, gjson.Parse(routePolicies))
 		}
 	}
@@ -112,6 +149,20 @@ func TestReferenceResolverToIDAmbiguous(t *testing.T) {
 	}
 	if got := r.ToName("rp_feature", rp1ID); got != rp1ID {
 		t.Errorf("ambiguous ToName: got %q, want the ID unchanged", got)
+	}
+}
+
+// The same variable used for route policies in the service and the transport profile of a group.
+func TestReferenceResolverToIDAmbiguousAcrossProfileTypes(t *testing.T) {
+	r := NewReferenceResolver()
+	sources := r.AddVariables("service", "sp1-id", "SP1", ReferenceVariableSources["service"]["routing/bgp"], gjson.Parse(bgpPayload))
+	sources = append(sources, r.AddVariables("transport", "tp1-id", "TP1", ReferenceVariableSources["transport"]["routing/bgp"], gjson.Parse(bgpPayload))...)
+	for _, s := range sources {
+		r.AddParcels(s, gjson.Parse(routePolicies))
+	}
+	_, err := r.ToID("rp_in", "RP1")
+	if err == nil || !strings.Contains(err.Error(), `service profile "SP1"`) || !strings.Contains(err.Error(), `transport profile "TP1"`) {
+		t.Errorf("got %v, want an ambiguity error naming both profiles", err)
 	}
 }
 

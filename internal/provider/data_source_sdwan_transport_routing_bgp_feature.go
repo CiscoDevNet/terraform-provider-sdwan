@@ -414,11 +414,19 @@ func (d *TransportRoutingBGPProfileParcelDataSource) Schema(ctx context.Context,
 										Computed:            true,
 									},
 									"in_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"in_route_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 									"out_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"out_route_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 								},
@@ -632,11 +640,19 @@ func (d *TransportRoutingBGPProfileParcelDataSource) Schema(ctx context.Context,
 										Computed:            true,
 									},
 									"in_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"in_route_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 									"out_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: "",
+										MarkdownDescription: "Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+										Computed:            true,
+									},
+									"out_route_policy_id_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 								},
@@ -726,7 +742,11 @@ func (d *TransportRoutingBGPProfileParcelDataSource) Schema(ctx context.Context,
 				Computed:            true,
 			},
 			"ipv4_table_map_route_policy_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "Set either ipv4_table_map_route_policy_id or ipv4_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+				Computed:            true,
+			},
+			"ipv4_table_map_route_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"ipv4_table_map_filter": schema.BoolAttribute{
@@ -751,7 +771,11 @@ func (d *TransportRoutingBGPProfileParcelDataSource) Schema(ctx context.Context,
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"metric": schema.Int64Attribute{
@@ -839,7 +863,11 @@ func (d *TransportRoutingBGPProfileParcelDataSource) Schema(ctx context.Context,
 				Computed:            true,
 			},
 			"ipv6_table_map_route_policy_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "Set either ipv6_table_map_route_policy_id or ipv6_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+				Computed:            true,
+			},
+			"ipv6_table_map_route_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"ipv6_table_map_filter": schema.BoolAttribute{
@@ -864,7 +892,11 @@ func (d *TransportRoutingBGPProfileParcelDataSource) Schema(ctx context.Context,
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							Computed:            true,
+						},
+						"route_policy_id_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"metric": schema.Int64Attribute{

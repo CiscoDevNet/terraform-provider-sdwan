@@ -24,6 +24,7 @@ import (
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -86,16 +87,18 @@ type ServiceLANVPNHostMappings struct {
 }
 
 type ServiceLANVPNAdvertiseOmpIpv4s struct {
-	Protocol         types.String                             `tfsdk:"protocol"`
-	ProtocolVariable types.String                             `tfsdk:"protocol_variable"`
-	RoutePolicyId    types.String                             `tfsdk:"route_policy_id"`
-	Prefixes         []ServiceLANVPNAdvertiseOmpIpv4sPrefixes `tfsdk:"prefixes"`
+	Protocol              types.String                             `tfsdk:"protocol"`
+	ProtocolVariable      types.String                             `tfsdk:"protocol_variable"`
+	RoutePolicyId         types.String                             `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable types.String                             `tfsdk:"route_policy_id_variable"`
+	Prefixes              []ServiceLANVPNAdvertiseOmpIpv4sPrefixes `tfsdk:"prefixes"`
 }
 
 type ServiceLANVPNAdvertiseOmpIpv6s struct {
 	Protocol                types.String                             `tfsdk:"protocol"`
 	ProtocolVariable        types.String                             `tfsdk:"protocol_variable"`
 	RoutePolicyId           types.String                             `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable   types.String                             `tfsdk:"route_policy_id_variable"`
 	ProtocolSubType         types.String                             `tfsdk:"protocol_sub_type"`
 	ProtocolSubTypeVariable types.String                             `tfsdk:"protocol_sub_type_variable"`
 	Prefixes                []ServiceLANVPNAdvertiseOmpIpv6sPrefixes `tfsdk:"prefixes"`
@@ -238,6 +241,7 @@ type ServiceLANVPNRouteLeakFromGlobalVpns struct {
 	RouteProtocol         types.String                                          `tfsdk:"route_protocol"`
 	RouteProtocolVariable types.String                                          `tfsdk:"route_protocol_variable"`
 	RoutePolicyId         types.String                                          `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable types.String                                          `tfsdk:"route_policy_id_variable"`
 	Redistributions       []ServiceLANVPNRouteLeakFromGlobalVpnsRedistributions `tfsdk:"redistributions"`
 }
 
@@ -245,6 +249,7 @@ type ServiceLANVPNRouteLeakToGlobalVpns struct {
 	RouteProtocol         types.String                                        `tfsdk:"route_protocol"`
 	RouteProtocolVariable types.String                                        `tfsdk:"route_protocol_variable"`
 	RoutePolicyId         types.String                                        `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable types.String                                        `tfsdk:"route_policy_id_variable"`
 	Redistributions       []ServiceLANVPNRouteLeakToGlobalVpnsRedistributions `tfsdk:"redistributions"`
 }
 
@@ -254,6 +259,7 @@ type ServiceLANVPNRouteLeakFromOtherServices struct {
 	RouteProtocol         types.String                                             `tfsdk:"route_protocol"`
 	RouteProtocolVariable types.String                                             `tfsdk:"route_protocol_variable"`
 	RoutePolicyId         types.String                                             `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable types.String                                             `tfsdk:"route_policy_id_variable"`
 	Redistributions       []ServiceLANVPNRouteLeakFromOtherServicesRedistributions `tfsdk:"redistributions"`
 }
 
@@ -327,21 +333,24 @@ type ServiceLANVPNIpv6StaticRoutesIpv6StaticRouteInterface struct {
 }
 
 type ServiceLANVPNRouteLeakFromGlobalVpnsRedistributions struct {
-	Protocol               types.String `tfsdk:"protocol"`
-	ProtocolVariable       types.String `tfsdk:"protocol_variable"`
-	RedistributionPolicyId types.String `tfsdk:"redistribution_policy_id"`
+	Protocol                       types.String `tfsdk:"protocol"`
+	ProtocolVariable               types.String `tfsdk:"protocol_variable"`
+	RedistributionPolicyId         types.String `tfsdk:"redistribution_policy_id"`
+	RedistributionPolicyIdVariable types.String `tfsdk:"redistribution_policy_id_variable"`
 }
 
 type ServiceLANVPNRouteLeakToGlobalVpnsRedistributions struct {
-	Protocol               types.String `tfsdk:"protocol"`
-	ProtocolVariable       types.String `tfsdk:"protocol_variable"`
-	RedistributionPolicyId types.String `tfsdk:"redistribution_policy_id"`
+	Protocol                       types.String `tfsdk:"protocol"`
+	ProtocolVariable               types.String `tfsdk:"protocol_variable"`
+	RedistributionPolicyId         types.String `tfsdk:"redistribution_policy_id"`
+	RedistributionPolicyIdVariable types.String `tfsdk:"redistribution_policy_id_variable"`
 }
 
 type ServiceLANVPNRouteLeakFromOtherServicesRedistributions struct {
-	Protocol               types.String `tfsdk:"protocol"`
-	ProtocolVariable       types.String `tfsdk:"protocol_variable"`
-	RedistributionPolicyId types.String `tfsdk:"redistribution_policy_id"`
+	Protocol                       types.String `tfsdk:"protocol"`
+	ProtocolVariable               types.String `tfsdk:"protocol_variable"`
+	RedistributionPolicyId         types.String `tfsdk:"redistribution_policy_id"`
+	RedistributionPolicyIdVariable types.String `tfsdk:"redistribution_policy_id_variable"`
 }
 
 type ServiceLANVPNIpv4StaticRoutesIpStaticRouteInterfaceNextHop struct {
@@ -375,7 +384,7 @@ func (data ServiceLANVPN) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data ServiceLANVPN) toBody(ctx context.Context) string {
+func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -561,8 +570,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "ompProtocol.value", item.Protocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -645,8 +660,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "ompProtocol.value", item.Protocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1644,8 +1665,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "routeProtocol.value", item.RouteProtocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1666,8 +1693,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 							itemChildBody, _ = sjson.Set(itemChildBody, "protocol.value", childItem.Protocol.ValueString())
 						}
 					}
-					if !childItem.RedistributionPolicyId.IsNull() {
-						if true {
+
+					if !childItem.RedistributionPolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyIdVariable.ValueString())
+						}
+					} else if !childItem.RedistributionPolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyId.ValueString())
 						}
@@ -1694,8 +1727,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "routeProtocol.value", item.RouteProtocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1716,8 +1755,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 							itemChildBody, _ = sjson.Set(itemChildBody, "protocol.value", childItem.Protocol.ValueString())
 						}
 					}
-					if !childItem.RedistributionPolicyId.IsNull() {
-						if true {
+
+					if !childItem.RedistributionPolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyIdVariable.ValueString())
+						}
+					} else if !childItem.RedistributionPolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyId.ValueString())
 						}
@@ -1756,8 +1801,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "routeProtocol.value", item.RouteProtocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1778,8 +1829,14 @@ func (data ServiceLANVPN) toBody(ctx context.Context) string {
 							itemChildBody, _ = sjson.Set(itemChildBody, "protocol.value", childItem.Protocol.ValueString())
 						}
 					}
-					if !childItem.RedistributionPolicyId.IsNull() {
-						if true {
+
+					if !childItem.RedistributionPolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyIdVariable.ValueString())
+						}
+					} else if !childItem.RedistributionPolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyId.ValueString())
 						}
@@ -2047,10 +2104,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -2186,10 +2245,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -3741,10 +3802,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -3763,10 +3826,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 						}
 					}
 					cItem.RedistributionPolicyId = types.StringNull()
-
+					cItem.RedistributionPolicyIdVariable = types.StringNull()
 					if t := cv.Get("policy.refId.optionType"); t.Exists() {
 						va := cv.Get("policy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.RedistributionPolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.RedistributionPolicyId = types.StringValue(va.String())
 						}
 					}
@@ -3860,10 +3925,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -3882,10 +3949,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 						}
 					}
 					cItem.RedistributionPolicyId = types.StringNull()
-
+					cItem.RedistributionPolicyIdVariable = types.StringNull()
 					if t := cv.Get("policy.refId.optionType"); t.Exists() {
 						va := cv.Get("policy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.RedistributionPolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.RedistributionPolicyId = types.StringValue(va.String())
 						}
 					}
@@ -3989,10 +4058,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -4011,10 +4082,12 @@ func (data *ServiceLANVPN) fromBody(ctx context.Context, res gjson.Result, fullR
 						}
 					}
 					cItem.RedistributionPolicyId = types.StringNull()
-
+					cItem.RedistributionPolicyIdVariable = types.StringNull()
 					if t := cv.Get("policy.refId.optionType"); t.Exists() {
 						va := cv.Get("policy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.RedistributionPolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.RedistributionPolicyId = types.StringValue(va.String())
 						}
 					}

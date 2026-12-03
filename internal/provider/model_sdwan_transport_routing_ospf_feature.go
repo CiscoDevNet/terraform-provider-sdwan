@@ -24,6 +24,7 @@ import (
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -66,15 +67,17 @@ type TransportRoutingOSPF struct {
 	Redistributes                                 []TransportRoutingOSPFRedistributes `tfsdk:"redistributes"`
 	RouterLsas                                    []TransportRoutingOSPFRouterLsas    `tfsdk:"router_lsas"`
 	RoutePolicyId                                 types.String                        `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable                         types.String                        `tfsdk:"route_policy_id_variable"`
 	Areas                                         []TransportRoutingOSPFAreas         `tfsdk:"areas"`
 }
 
 type TransportRoutingOSPFRedistributes struct {
-	Protocol         types.String `tfsdk:"protocol"`
-	ProtocolVariable types.String `tfsdk:"protocol_variable"`
-	NatDia           types.Bool   `tfsdk:"nat_dia"`
-	NatDiaVariable   types.String `tfsdk:"nat_dia_variable"`
-	RoutePolicyId    types.String `tfsdk:"route_policy_id"`
+	Protocol              types.String `tfsdk:"protocol"`
+	ProtocolVariable      types.String `tfsdk:"protocol_variable"`
+	NatDia                types.Bool   `tfsdk:"nat_dia"`
+	NatDiaVariable        types.String `tfsdk:"nat_dia_variable"`
+	RoutePolicyId         types.String `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable types.String `tfsdk:"route_policy_id_variable"`
 }
 
 type TransportRoutingOSPFRouterLsas struct {
@@ -147,7 +150,7 @@ func (data TransportRoutingOSPF) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data TransportRoutingOSPF) toBody(ctx context.Context) string {
+func (data TransportRoutingOSPF) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -400,8 +403,14 @@ func (data TransportRoutingOSPF) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "dia.value", item.NatDia.ValueBool())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -434,8 +443,14 @@ func (data TransportRoutingOSPF) toBody(ctx context.Context) string {
 			body, _ = sjson.SetRaw(body, path+"routerLsa.-1", itemBody)
 		}
 	}
-	if !data.RoutePolicyId.IsNull() {
-		if true {
+
+	if !data.RoutePolicyIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.RoutePolicyId.IsNull())) {
+			body, _ = sjson.Set(body, path+"routePolicy.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"routePolicy.refId.value", data.RoutePolicyIdVariable.ValueString())
+		}
+	} else if !data.RoutePolicyId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.RoutePolicyId.IsNull())) {
 			body, _ = sjson.Set(body, path+"routePolicy.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"routePolicy.refId.value", data.RoutePolicyId.ValueString())
 		}
@@ -915,10 +930,12 @@ func (data *TransportRoutingOSPF) fromBody(ctx context.Context, res gjson.Result
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -1018,10 +1035,12 @@ func (data *TransportRoutingOSPF) fromBody(ctx context.Context, res gjson.Result
 		data.RouterLsas = resultRouterLsas
 	}
 	data.RoutePolicyId = types.StringNull()
-
+	data.RoutePolicyIdVariable = types.StringNull()
 	if t := res.Get(path + "routePolicy.refId.optionType"); t.Exists() {
 		va := res.Get(path + "routePolicy.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.RoutePolicyIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.RoutePolicyId = types.StringValue(va.String())
 		}
 	}

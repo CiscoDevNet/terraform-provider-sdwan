@@ -72,6 +72,16 @@ attributes:
     data_path: [advanced, policyName]
     exclude_test: true
     example: 615d948f-34ee-4a2e-810e-a9bd8d3d48ec
+    variable: true
+    description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+    conditional_attribute:
+      operator: or
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
+        - name: route_policy_id
+          value: ''
+          negate: true
   - model_name: filter
     data_path: [advanced]
     example: false
@@ -93,6 +103,16 @@ attributes:
       data_path: [routePolicy]
       exclude_test: true
       example: 615d948f-34ee-4a2e-810e-a9bd8d3d48ec
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
   - model_name: action
     tf_name: router_lsa_action
     data_path: [maxMetricRouterLsa]

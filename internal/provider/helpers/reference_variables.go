@@ -34,17 +34,26 @@ import (
 // name as the variable value and send its ID.
 
 // ReferenceVariableSources lists, per feature profile type, the parcel endpoints (relative to
-// /v1/feature-profile/sdwan/{type}/{profileId}/) that can hold device variable references.
-// Add an endpoint here to support references in another feature.
-var ReferenceVariableSources = map[string][]string{
-	"service": {"routing/ospf", "routing/ospfv3/ipv4", "routing/ospfv3/ipv6"},
-}
-
-// ReferenceVariableTargets maps the key holding a refId to the endpoint of the referenced parcels,
-// in the same feature profile.
-var ReferenceVariableTargets = map[string]string{
-	"routePolicy": "route-policy",
-	"policyName":  "route-policy",
+// /v1/feature-profile/sdwan/{type}/{profileId}/) that can hold device variable references, and per
+// endpoint the keys holding a refId, mapped to the endpoint of the referenced parcels in the same
+// feature profile. Keys are per endpoint because some are generic ("name", "policy").
+// Add an endpoint or key here to support references in another feature.
+var ReferenceVariableSources = map[string]map[string]map[string]string{
+	"service": {
+		"routing/ospf":        {"routePolicy": "route-policy"},
+		"routing/ospfv3/ipv4": {"routePolicy": "route-policy", "policyName": "route-policy"},
+		"routing/ospfv3/ipv6": {"routePolicy": "route-policy", "policyName": "route-policy"},
+		// in/out neighbor policies, redistribute policies and the table map (addressFamily.name)
+		"routing/bgp": {"routePolicy": "route-policy", "inRoutePolicy": "route-policy", "outRoutePolicy": "route-policy", "name": "route-policy"},
+		// OMP advertise and route leak policies, and route leak redistribution policies
+		"lan/vpn": {"routePolicy": "route-policy", "policy": "route-policy"},
+	},
+	"transport": {
+		"routing/ospf":        {"routePolicy": "route-policy"},
+		"routing/ospfv3/ipv4": {"routePolicy": "route-policy", "policyName": "route-policy"},
+		"routing/ospfv3/ipv6": {"routePolicy": "route-policy", "policyName": "route-policy"},
+		"routing/bgp":         {"routePolicy": "route-policy", "inRoutePolicy": "route-policy", "outRoutePolicy": "route-policy", "name": "route-policy"},
+	},
 }
 
 var uuidRegex = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
@@ -54,9 +63,9 @@ func IsUUID(s string) bool {
 	return uuidRegex.MatchString(s)
 }
 
-// FindReferenceVariables returns the device variables used as parcel references in payload,
-// mapped to the endpoint of the referenced parcels.
-func FindReferenceVariables(payload gjson.Result) map[string]string {
+// FindReferenceVariables returns the device variables used as parcel references in payload, under
+// the given keys (see ReferenceVariableSources), mapped to the endpoint of the referenced parcels.
+func FindReferenceVariables(payload gjson.Result, keys map[string]string) map[string]string {
 	found := make(map[string]string)
 	var walk func(key string, v gjson.Result)
 	walk = func(key string, v gjson.Result) {
@@ -69,7 +78,7 @@ func FindReferenceVariables(payload gjson.Result) map[string]string {
 		if !v.IsObject() {
 			return
 		}
-		if target, ok := ReferenceVariableTargets[key]; ok {
+		if target, ok := keys[key]; ok {
 			ref := v.Get("refId")
 			if ref.Get("optionType").String() == "variable" {
 				if name := strings.TrimSpace(strings.Trim(ref.Get("value").String(), "{}")); name != "" {
@@ -116,11 +125,11 @@ func NewReferenceResolver() *ReferenceResolver {
 	}
 }
 
-// AddVariables records the reference variables found in a parcel payload of the given profile and
-// returns the sources they need parcels for.
-func (r *ReferenceResolver) AddVariables(profileType, profileId, profileName string, payload gjson.Result) []ReferenceSource {
+// AddVariables records the reference variables found under keys in a parcel payload of the given
+// profile and returns the sources they need parcels for.
+func (r *ReferenceResolver) AddVariables(profileType, profileId, profileName string, keys map[string]string, payload gjson.Result) []ReferenceSource {
 	var sources []ReferenceSource
-	for name, target := range FindReferenceVariables(payload) {
+	for name, target := range FindReferenceVariables(payload, keys) {
 		source := ReferenceSource{ProfileType: profileType, ProfileId: profileId, ProfileName: profileName, Target: target}
 		if !slices.Contains(r.variables[name], source) {
 			r.variables[name] = append(r.variables[name], source)

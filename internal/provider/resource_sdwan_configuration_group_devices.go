@@ -124,7 +124,7 @@ func (r *ConfigurationGroupDevicesResource) Schema(ctx context.Context, req reso
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
 									"value": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable value. For a variable used as a route policy reference in a service OSPF, OSPFv3 IPv4 or OSPFv3 IPv6 feature (`route_policy_id_variable`), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable value. For a variable used as a route policy reference in a service or transport feature (a `*route_policy_id_variable` or `redistribution_policy_id_variable` attribute of an OSPF, OSPFv3, BGP or service LAN VPN feature), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile").String,
 										Optional:            true,
 									},
 									"list_value": schema.ListAttribute{

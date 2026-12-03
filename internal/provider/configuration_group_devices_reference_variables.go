@@ -21,8 +21,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"slices"
+	"strings"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -41,14 +43,20 @@ func (r *ConfigurationGroupDevicesResource) referenceResolver(ctx context.Contex
 	var sources []helpers.ReferenceSource
 	for _, profile := range res.Get("profiles").Array() {
 		profileType, profileId, profileName := profile.Get("type").String(), profile.Get("id").String(), profile.Get("name").String()
-		for _, endpoint := range helpers.ReferenceVariableSources[profileType] {
+		endpoints := helpers.ReferenceVariableSources[profileType]
+		for _, endpoint := range slices.Sorted(maps.Keys(endpoints)) {
 			path := fmt.Sprintf("/v1/feature-profile/sdwan/%s/%s/%s", profileType, url.QueryEscape(profileId), endpoint)
 			list, err := r.client.Get(path)
-			if err != nil {
+			if err != nil && strings.Contains(err.Error(), "StatusCode 404") {
+				// A feature this Manager version doesn't have holds no references.
+				tflog.Debug(ctx, fmt.Sprintf("%s: %s not found, skipped for reference variables", configGroupId, path))
+				continue
+			} else if err != nil {
 				return nil, fmt.Errorf("failed to retrieve %s: %s, %s", path, err, list.String())
 			}
+			keys := endpoints[endpoint]
 			list.Get("data").ForEach(func(_, parcel gjson.Result) bool {
-				for _, source := range resolver.AddVariables(profileType, profileId, profileName, parcel.Get("payload")) {
+				for _, source := range resolver.AddVariables(profileType, profileId, profileName, keys, parcel.Get("payload")) {
 					if !slices.Contains(sources, source) {
 						sources = append(sources, source)
 					}
