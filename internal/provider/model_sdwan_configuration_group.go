@@ -200,14 +200,18 @@ func (data *ConfigurationGroup) fromBodyConfigGroup(ctx context.Context, res gjs
 }
 
 func (data ConfigurationGroup) hasFeatureVersionChanges(ctx context.Context, state *ConfigurationGroup) bool {
-	var planValues, stateValues []string
-	data.FeatureVersions.ElementsAs(ctx, &planValues, false)
-	state.FeatureVersions.ElementsAs(ctx, &stateValues, false)
+	// Compare the elements as framework values: an entry is null while a resource has no recorded
+	// version (e.g. imported, not updated yet). Converting to []string fails on a null entry and
+	// returns an empty slice, which made two lists with nulls look equal and hid a real change.
+	var planValues, stateValues []types.String
+	if data.FeatureVersions.ElementsAs(ctx, &planValues, false).HasError() || state.FeatureVersions.ElementsAs(ctx, &stateValues, false).HasError() {
+		return true
+	}
 	if len(planValues) != len(stateValues) {
 		return true
 	}
 	for i := range planValues {
-		if i >= len(stateValues) || planValues[i] != stateValues[i] {
+		if !planValues[i].Equal(stateValues[i]) {
 			return true
 		}
 	}

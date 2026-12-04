@@ -195,6 +195,10 @@ func (r *VPNInterfaceEthernetPPPoEFeatureTemplateResource) Schema(ctx context.Co
 				MarkdownDescription: helpers.NewAttributeDescription("PPP Authentication Protocol PAP").AddDefaultValueDescription("false").String,
 				Optional:            true,
 			},
+			"ppp_authentication_protocol_pap_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Optional:            true,
+			},
 			"chap_hostname": schema.StringAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("CHAP Hostname").String,
 				Optional:            true,
@@ -462,6 +466,10 @@ func (r *VPNInterfaceEthernetPPPoEFeatureTemplateResource) Schema(ctx context.Co
 			},
 			"tunnel_interface_color_restrict": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Restrict this TLOC behavior").AddDefaultValueDescription("false").String,
+				Optional:            true,
+			},
+			"tunnel_interface_color_restrict_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
 			"tunnel_interface_carrier": schema.StringAttribute{
