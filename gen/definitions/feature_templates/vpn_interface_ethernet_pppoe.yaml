@@ -32,7 +32,6 @@ attributes:
     example: chap
   - model_name: pap
     tf_name: ppp_authentication_protocol_pap
-    node_only_container: true
     example: false
   - model_name: hostname
     tf_name: chap_hostname
@@ -47,7 +46,6 @@ attributes:
     example: pap-username
   - model_name: password
     tf_name: pap_password
-    node_only_container: true
     example: true
   - model_name: ppp-auth-password
     sensitive: true
@@ -145,7 +143,6 @@ attributes:
     example: false
   - model_name: restrict
     tf_name: tunnel_interface_color_restrict
-    node_only_container: true
     exclude_ignore: true
     example: false
   - model_name: carrier
