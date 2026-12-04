@@ -18,6 +18,8 @@
 package helpers
 
 import (
+	"errors"
+	"fmt"
 	"maps"
 	"strings"
 	"testing"
@@ -183,5 +185,33 @@ func TestReferenceResolverToName(t *testing.T) {
 	var nilResolver *ReferenceResolver
 	if got := nilResolver.ToName("rp_feature", rp1ID); got != rp1ID {
 		t.Errorf("nil resolver: got %q", got)
+	}
+}
+
+func TestSupportsReferenceVariables(t *testing.T) {
+	cases := map[string]bool{"20.15.4": false, "20.18.4": false, "20.18.5": true, "20.18.5.1": true, "26.1.1": true, "": true, "x": true}
+	for v, want := range cases {
+		if got := SupportsReferenceVariables(v); got != want {
+			t.Errorf("%q: got %v, want %v", v, got, want)
+		}
+	}
+}
+
+func TestIsNotFound(t *testing.T) {
+	cases := []struct {
+		err  error
+		want bool
+	}{
+		// The wording of the go-sdwan client for a non-retried 4xx response.
+		{fmt.Errorf("HTTP Request failed: StatusCode %v", 404), true},
+		{fmt.Errorf("HTTP Request failed: StatusCode %v", 403), false},
+		{fmt.Errorf("HTTP Request failed: StatusCode %v", 4040), false},
+		{errors.New("timeout"), false},
+		{nil, false},
+	}
+	for _, c := range cases {
+		if got := IsNotFound(c.err); got != c.want {
+			t.Errorf("%v: got %v, want %v", c.err, got, c.want)
+		}
 	}
 }

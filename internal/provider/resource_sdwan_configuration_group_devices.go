@@ -238,7 +238,7 @@ func (r *ConfigurationGroupDevicesResource) Create(ctx context.Context, req reso
 		varTypes := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
 		withIDs, err := r.withReferenceIDs(ctx, plan)
 		if err != nil {
-			resp.Diagnostics.AddError("Invalid Device Variables", fmt.Sprintf("Failed to resolve reference device variables: %s", err))
+			addReferenceVariablesError(&resp.Diagnostics, err)
 			r.disassociateDevices(ctx, newDevices, &resp.Diagnostics) // not the adopted ones
 			return
 		}
@@ -782,7 +782,7 @@ func (r *ConfigurationGroupDevicesResource) Update(ctx context.Context, req reso
 		varTypes := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
 		withIDs, err := r.withReferenceIDs(ctx, plan)
 		if err != nil {
-			resp.Diagnostics.AddError("Invalid Device Variables", fmt.Sprintf("Failed to resolve reference device variables: %s", err))
+			addReferenceVariablesError(&resp.Diagnostics, err)
 			return
 		}
 		body := withIDs.toBodyConfigGroupDeviceVariables(ctx, varTypes)

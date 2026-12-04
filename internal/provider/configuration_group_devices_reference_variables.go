@@ -24,20 +24,27 @@ import (
 	"maps"
 	"net/url"
 	"slices"
-	"strings"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/tidwall/gjson"
 )
+
+// referenceLookupError is a failure to read the Manager while resolving reference variables, as
+// opposed to a variable value that can't be resolved.
+type referenceLookupError struct{ err error }
+
+func (e referenceLookupError) Error() string { return e.err.Error() }
+func (e referenceLookupError) Unwrap() error { return e.err }
 
 // referenceResolver reads the profiles of the configuration group, the parcels that can hold
 // reference variables (helpers.ReferenceVariableSources) and the parcels those variables reference.
 func (r *ConfigurationGroupDevicesResource) referenceResolver(ctx context.Context, configGroupId string) (*helpers.ReferenceResolver, error) {
 	res, err := r.client.Get("/v1/config-group/" + url.QueryEscape(configGroupId))
 	if err != nil {
-		return nil, fmt.Errorf("failed to retrieve configuration group: %s, %s", err, res.String())
+		return nil, referenceLookupError{fmt.Errorf("failed to retrieve configuration group: %s, %s", err, res.String())}
 	}
 	resolver := helpers.NewReferenceResolver()
 	var sources []helpers.ReferenceSource
@@ -47,12 +54,12 @@ func (r *ConfigurationGroupDevicesResource) referenceResolver(ctx context.Contex
 		for _, endpoint := range slices.Sorted(maps.Keys(endpoints)) {
 			path := fmt.Sprintf("/v1/feature-profile/sdwan/%s/%s/%s", profileType, url.QueryEscape(profileId), endpoint)
 			list, err := r.client.Get(path)
-			if err != nil && strings.Contains(err.Error(), "StatusCode 404") {
+			if helpers.IsNotFound(err) {
 				// A feature this Manager version doesn't have holds no references.
 				tflog.Debug(ctx, fmt.Sprintf("%s: %s not found, skipped for reference variables", configGroupId, path))
 				continue
 			} else if err != nil {
-				return nil, fmt.Errorf("failed to retrieve %s: %s, %s", path, err, list.String())
+				return nil, referenceLookupError{fmt.Errorf("failed to retrieve %s: %s, %s", path, err, list.String())}
 			}
 			keys := endpoints[endpoint]
 			list.Get("data").ForEach(func(_, parcel gjson.Result) bool {
@@ -69,7 +76,7 @@ func (r *ConfigurationGroupDevicesResource) referenceResolver(ctx context.Contex
 		path := fmt.Sprintf("/v1/feature-profile/sdwan/%s/%s/%s", source.ProfileType, url.QueryEscape(source.ProfileId), source.Target)
 		list, err := r.client.Get(path)
 		if err != nil {
-			return nil, fmt.Errorf("failed to retrieve %s: %s, %s", path, err, list.String())
+			return nil, referenceLookupError{fmt.Errorf("failed to retrieve %s: %s, %s", path, err, list.String())}
 		}
 		resolver.AddParcels(source, list)
 	}
@@ -78,8 +85,12 @@ func (r *ConfigurationGroupDevicesResource) referenceResolver(ctx context.Contex
 }
 
 // withReferenceIDs returns a copy of data where the values of reference variables, the names of
-// the referenced parcels, are replaced by their IDs, as the Manager requires.
+// the referenced parcels, are replaced by their IDs, as the Manager requires. Managers before
+// SD-WAN Manager 20.18.5 have no reference variables, so nothing is read and data is returned as is.
 func (r *ConfigurationGroupDevicesResource) withReferenceIDs(ctx context.Context, data ConfigurationGroupDevices) (ConfigurationGroupDevices, error) {
+	if !helpers.SupportsReferenceVariables(r.client.ManagerVersion) {
+		return data, nil
+	}
 	resolver, err := r.referenceResolver(ctx, data.ConfigurationGroupId.ValueString())
 	if err != nil {
 		return data, err
@@ -129,6 +140,9 @@ func (r *ConfigurationGroupDevicesResource) withReferenceNames(ctx context.Conte
 		return helpers.IsUUID(value) && value != originalValue(device.Id.ValueString(), variable.Name.ValueString())
 	}
 
+	if !helpers.SupportsReferenceVariables(r.client.ManagerVersion) {
+		return nil
+	}
 	// Only build the resolver when a value can be an ID to convert.
 	found := false
 	for _, device := range data.Devices {
@@ -153,4 +167,15 @@ func (r *ConfigurationGroupDevicesResource) withReferenceNames(ctx context.Conte
 		}
 	}
 	return nil
+}
+
+// addReferenceVariablesError reports a failure of withReferenceIDs: a Manager read failure as a
+// client error, a value that can't be resolved as invalid device variables.
+func addReferenceVariablesError(diags *diag.Diagnostics, err error) {
+	var lookup referenceLookupError
+	if errors.As(err, &lookup) {
+		diags.AddError("Client Error", fmt.Sprintf("Failed to read the route policies referenced by device variables: %s", err))
+		return
+	}
+	diags.AddError("Invalid Device Variables", fmt.Sprintf("Failed to resolve reference device variables: %s", err))
 }

@@ -24,6 +24,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/hashicorp/go-version"
 	"github.com/tidwall/gjson"
 )
 
@@ -54,6 +55,25 @@ var ReferenceVariableSources = map[string]map[string]map[string]string{
 		"routing/ospfv3/ipv6": {"routePolicy": "route-policy", "policyName": "route-policy"},
 		"routing/bgp":         {"routePolicy": "route-policy", "inRoutePolicy": "route-policy", "outRoutePolicy": "route-policy", "name": "route-policy"},
 	},
+}
+
+// SD-WAN Manager accepts a device variable in a refId only from this version.
+var minReferenceVariableVersion = version.Must(version.NewVersion("20.18.5"))
+
+// SupportsReferenceVariables reports whether the Manager can have device variables in parcel
+// references, so they need resolving. An unknown version is treated as supporting them.
+func SupportsReferenceVariables(managerVersion string) bool {
+	v, err := version.NewVersion(managerVersion)
+	if err != nil {
+		return true
+	}
+	return v.GreaterThanOrEqual(minReferenceVariableVersion)
+}
+
+// IsNotFound reports whether err is the HTTP 404 error returned by the go-sdwan client
+// ("HTTP Request failed: StatusCode 404").
+func IsNotFound(err error) bool {
+	return err != nil && strings.HasSuffix(err.Error(), "StatusCode 404")
 }
 
 var uuidRegex = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
