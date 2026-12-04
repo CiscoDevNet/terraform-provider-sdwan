@@ -53,7 +53,8 @@ data "sdwan_transport_routing_ospf_feature" "example" {
 - `reference_bandwidth_variable` (String) Variable name
 - `rfc_1583_compatible` (Boolean) Calculate summary route cost based on RFC 1583
 - `rfc_1583_compatible_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 - `router_id` (String) Set OSPF router ID to override system IP address
 - `router_id_variable` (String) Variable name
 - `router_lsas` (Attributes List) Advertise own router LSA with infinite distance (see [below for nested schema](#nestedatt--router_lsas))
@@ -134,7 +135,8 @@ Read-Only:
 - `nat_dia_variable` (String) Variable name
 - `protocol` (String) Set the protocol
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 
 
 <a id="nestedatt--router_lsas"></a>

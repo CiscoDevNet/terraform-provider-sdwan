@@ -225,7 +225,8 @@ Optional:
 - `protocol` (String) Protocol
   - Choices: `bgp`, `ospf`, `ospfv3`, `connected`, `static`, `network`, `aggregate`, `eigrp`, `lisp`, `isis`
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 
 <a id="nestedatt--advertise_omp_ipv4s--prefixes"></a>
 ### Nested Schema for `advertise_omp_ipv4s.prefixes`
@@ -257,7 +258,8 @@ Optional:
   - Choices: `External`
 - `protocol_sub_type_variable` (String) Variable name
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 
 <a id="nestedatt--advertise_omp_ipv6s--prefixes"></a>
 ### Nested Schema for `advertise_omp_ipv6s.prefixes`
@@ -547,7 +549,8 @@ Optional:
 Optional:
 
 - `redistributions` (Attributes List) Redistribute Routes to specific Protocol on Service VPN (see [below for nested schema](#nestedatt--route_leak_from_global_vpns--redistributions))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 - `route_protocol` (String) Leak Routes of particular protocol from Global to Service VPN
   - Choices: `static`, `connected`, `bgp`, `ospf`
 - `route_protocol_variable` (String) Variable name
@@ -560,7 +563,8 @@ Optional:
 - `protocol` (String) Protocol to restributed leaked routes
   - Choices: `bgp`, `ospf`, `eigrp`
 - `protocol_variable` (String) Variable name
-- `redistribution_policy_id` (String)
+- `redistribution_policy_id` (String) Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set
+- `redistribution_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set
 
 
 
@@ -570,7 +574,8 @@ Optional:
 Optional:
 
 - `redistributions` (Attributes List) Redistribute Route to specific Protocol on Current Service VPN (see [below for nested schema](#nestedatt--route_leak_from_other_services--redistributions))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 - `route_protocol` (String) Leak Route of particular protocol from Source Service VPN
   - Choices: `static`, `connected`, `bgp`, `ospf`, `eigrp`
 - `route_protocol_variable` (String) Variable name
@@ -586,7 +591,8 @@ Optional:
 - `protocol` (String) Protocol to restributed leaked routes
   - Choices: `bgp`, `ospf`, `eigrp`
 - `protocol_variable` (String) Variable name
-- `redistribution_policy_id` (String)
+- `redistribution_policy_id` (String) Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set
+- `redistribution_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set
 
 
 
@@ -596,7 +602,8 @@ Optional:
 Optional:
 
 - `redistributions` (Attributes List) Redistribute Routes to specific Protocol on Global VPN (see [below for nested schema](#nestedatt--route_leak_to_global_vpns--redistributions))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 - `route_protocol` (String) Leak Routes of particular protocol from Service to Global VPN
   - Choices: `static`, `connected`, `bgp`, `ospf`, `eigrp`
 - `route_protocol_variable` (String) Variable name
@@ -609,7 +616,8 @@ Optional:
 - `protocol` (String) Protocol to restributed leaked routes
   - Choices: `bgp`, `ospf`
 - `protocol_variable` (String) Variable name
-- `redistribution_policy_id` (String)
+- `redistribution_policy_id` (String) Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set
+- `redistribution_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set
 
 
 

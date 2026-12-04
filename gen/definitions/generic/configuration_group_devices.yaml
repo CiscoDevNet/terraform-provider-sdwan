@@ -72,7 +72,7 @@ attributes:
             example: host_name
           - model_name: value
             type: String
-            description: Variable value
+            description: Variable value. For a variable used as a route policy reference in a service or transport feature (a `*route_policy_id_variable` or `redistribution_policy_id_variable` attribute of an OSPF, OSPFv3, BGP or service LAN VPN feature), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile
             example: edge1
           - model_name: list_value
             type: List

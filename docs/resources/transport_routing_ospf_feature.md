@@ -120,7 +120,8 @@ resource "sdwan_transport_routing_ospf_feature" "example" {
 - `rfc_1583_compatible` (Boolean) Calculate summary route cost based on RFC 1583
   - Default value: `true`
 - `rfc_1583_compatible_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 - `router_id` (String) Set OSPF router ID to override system IP address
 - `router_id_variable` (String) Variable name
 - `router_lsas` (Attributes List) Advertise own router LSA with infinite distance (see [below for nested schema](#nestedatt--router_lsas))
@@ -236,7 +237,8 @@ Optional:
 - `protocol` (String) Set the protocol
   - Choices: `static`, `connected`, `bgp`, `omp`, `nat`, `eigrp`
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 
 
 <a id="nestedatt--router_lsas"></a>

@@ -82,7 +82,8 @@ Read-Only:
 - `prefixes` (Attributes List) IPv4 Prefix List (see [below for nested schema](#nestedatt--advertise_omp_ipv4s--prefixes))
 - `protocol` (String) Protocol
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 
 <a id="nestedatt--advertise_omp_ipv4s--prefixes"></a>
 ### Nested Schema for `advertise_omp_ipv4s.prefixes`
@@ -109,7 +110,8 @@ Read-Only:
 - `protocol_sub_type` (String) Protocol Sub Type
 - `protocol_sub_type_variable` (String) Variable name
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 
 <a id="nestedatt--advertise_omp_ipv6s--prefixes"></a>
 ### Nested Schema for `advertise_omp_ipv6s.prefixes`
@@ -369,7 +371,8 @@ Read-Only:
 Read-Only:
 
 - `redistributions` (Attributes List) Redistribute Routes to specific Protocol on Service VPN (see [below for nested schema](#nestedatt--route_leak_from_global_vpns--redistributions))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 - `route_protocol` (String) Leak Routes of particular protocol from Global to Service VPN
 - `route_protocol_variable` (String) Variable name
 
@@ -380,7 +383,8 @@ Read-Only:
 
 - `protocol` (String) Protocol to restributed leaked routes
 - `protocol_variable` (String) Variable name
-- `redistribution_policy_id` (String)
+- `redistribution_policy_id` (String) Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `redistribution_policy_id_variable` (String) Variable name
 
 
 
@@ -390,7 +394,8 @@ Read-Only:
 Read-Only:
 
 - `redistributions` (Attributes List) Redistribute Route to specific Protocol on Current Service VPN (see [below for nested schema](#nestedatt--route_leak_from_other_services--redistributions))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 - `route_protocol` (String) Leak Route of particular protocol from Source Service VPN
 - `route_protocol_variable` (String) Variable name
 - `source_vpn` (Number) Source Service VPN from where route are to be leaked
@@ -403,7 +408,8 @@ Read-Only:
 
 - `protocol` (String) Protocol to restributed leaked routes
 - `protocol_variable` (String) Variable name
-- `redistribution_policy_id` (String)
+- `redistribution_policy_id` (String) Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `redistribution_policy_id_variable` (String) Variable name
 
 
 
@@ -413,7 +419,8 @@ Read-Only:
 Read-Only:
 
 - `redistributions` (Attributes List) Redistribute Routes to specific Protocol on Global VPN (see [below for nested schema](#nestedatt--route_leak_to_global_vpns--redistributions))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 - `route_protocol` (String) Leak Routes of particular protocol from Service to Global VPN
 - `route_protocol_variable` (String) Variable name
 
@@ -424,7 +431,8 @@ Read-Only:
 
 - `protocol` (String) Protocol to restributed leaked routes
 - `protocol_variable` (String) Variable name
-- `redistribution_policy_id` (String)
+- `redistribution_policy_id` (String) Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `redistribution_policy_id_variable` (String) Variable name
 
 
 

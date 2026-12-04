@@ -58,7 +58,8 @@ data "sdwan_transport_routing_bgp_feature" "example" {
 - `ipv4_redistributes` (Attributes List) Redistribute routes into BGP (see [below for nested schema](#nestedatt--ipv4_redistributes))
 - `ipv4_table_map_filter` (Boolean) Table map filtered or not
 - `ipv4_table_map_filter_variable` (String) Variable name
-- `ipv4_table_map_route_policy_id` (String)
+- `ipv4_table_map_route_policy_id` (String) Set either ipv4_table_map_route_policy_id or ipv4_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `ipv4_table_map_route_policy_id_variable` (String) Variable name
 - `ipv6_aggregate_addresses` (Attributes List) IPv6 Aggregate prefixes in specific range (see [below for nested schema](#nestedatt--ipv6_aggregate_addresses))
 - `ipv6_eibgp_maximum_paths` (Number) Set maximum number of parallel IBGP paths for multipath load sharing
 - `ipv6_eibgp_maximum_paths_variable` (String) Variable name
@@ -69,7 +70,8 @@ data "sdwan_transport_routing_bgp_feature" "example" {
 - `ipv6_redistributes` (Attributes List) Redistribute routes into BGP (see [below for nested schema](#nestedatt--ipv6_redistributes))
 - `ipv6_table_map_filter` (Boolean) Table map filtered or not
 - `ipv6_table_map_filter_variable` (String) Variable name
-- `ipv6_table_map_route_policy_id` (String)
+- `ipv6_table_map_route_policy_id` (String) Set either ipv6_table_map_route_policy_id or ipv6_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `ipv6_table_map_route_policy_id_variable` (String) Variable name
 - `keepalive_time` (Number) Interval (seconds) of keepalive messages sent to its BGP peer
 - `keepalive_time_variable` (String) Variable name
 - `local_routes_distance` (Number) Set administrative distance for local BGP routes
@@ -154,8 +156,10 @@ Read-Only:
 - `disable_peer_threshold` (Number) Set threshold(1 to 100) at which to generate a warning message
 - `disable_peer_threshold_variable` (String) Variable name
 - `family_type` (String) Set IPv4 unicast address family
-- `in_route_policy_id` (String)
-- `out_route_policy_id` (String)
+- `in_route_policy_id` (String) Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `in_route_policy_id_variable` (String) Variable name
+- `out_route_policy_id` (String) Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `out_route_policy_id_variable` (String) Variable name
 - `policy_type` (String) Neighbor received maximum prefix policy is disabled.
 - `restart_interval` (Number) Set the restart interval(minutes) when to restart BGP connection if threshold is exceeded
 - `restart_interval_variable` (String) Variable name
@@ -192,7 +196,8 @@ Read-Only:
 - `ospf_match_route_variable` (String) Variable name
 - `protocol` (String) Set the protocol to redistribute routes from
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 
 
 <a id="nestedatt--ipv6_aggregate_addresses"></a>
@@ -257,8 +262,10 @@ Read-Only:
 - `disable_peer_threshold` (Number) Set threshold(1 to 100) at which to generate a warning message
 - `disable_peer_threshold_variable` (String) Variable name
 - `family_type` (String) Set IPv6 unicast address family
-- `in_route_policy_id` (String)
-- `out_route_policy_id` (String)
+- `in_route_policy_id` (String) Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `in_route_policy_id_variable` (String) Variable name
+- `out_route_policy_id` (String) Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `out_route_policy_id_variable` (String) Variable name
 - `policy_type` (String) Neighbor received maximum prefix policy is disabled.
 - `restart_interval` (Number) Set the restart interval(minutes) when to restart BGP connection if threshold is exceeded
 - `restart_interval_variable` (String) Variable name
@@ -293,7 +300,8 @@ Read-Only:
 - `ospf_match_route_variable` (String) Variable name
 - `protocol` (String) Set the protocol to redistribute routes from
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 
 
 <a id="nestedatt--mpls_interfaces"></a>

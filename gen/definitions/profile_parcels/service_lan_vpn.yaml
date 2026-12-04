@@ -64,6 +64,16 @@ attributes:
       tf_name: route_policy_id
       data_path: [routePolicy]
       example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
     - model_name: prefixList
       tf_name: prefixes
       exclude_test: true
@@ -93,6 +103,16 @@ attributes:
       tf_name: route_policy_id
       data_path: [routePolicy]
       example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
     - model_name: protocolSubType
       example: External
     - model_name: prefixList
@@ -430,6 +450,16 @@ attributes:
       tf_name: route_policy_id
       data_path: [routePolicy]
       example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
     - model_name: redistributeToProtocol
       tf_name: redistributions
       exclude_test: true
@@ -441,6 +471,16 @@ attributes:
         data_path: [policy]
         tf_name: redistribution_policy_id
         example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+        variable: true
+        description: Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+        conditional_attribute:
+          operator: or
+          conditions:
+            - type: MinVersion
+              value: 20.18.5
+            - name: redistribution_policy_id
+              value: ''
+              negate: true
   - model_name: routeLeakFromService
     tf_name: route_leak_to_global_vpns
     exclude_test: true
@@ -452,6 +492,16 @@ attributes:
       tf_name: route_policy_id
       data_path: [routePolicy]
       example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
     - model_name: redistributeToProtocol
       tf_name: redistributions
       attributes:
@@ -463,6 +513,16 @@ attributes:
         data_path: [policy]
         exclude_test: true
         example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+        variable: true
+        description: Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+        conditional_attribute:
+          operator: or
+          conditions:
+            - type: MinVersion
+              value: 20.18.5
+            - name: redistribution_policy_id
+              value: ''
+              negate: true
   - model_name: routeLeakBetweenServices
     tf_name: route_leak_from_other_services
     exclude_test: true
@@ -476,6 +536,16 @@ attributes:
       tf_name: route_policy_id
       data_path: [routePolicy]
       example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
     - model_name: redistributeToProtocol
       tf_name: redistributions
       exclude_test: true
@@ -487,6 +557,16 @@ attributes:
         tf_name: redistribution_policy_id
         data_path: [policy]
         example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+        variable: true
+        description: Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+        conditional_attribute:
+          operator: or
+          conditions:
+            - type: MinVersion
+              value: 20.18.5
+            - name: redistribution_policy_id
+              value: ''
+              negate: true
   - model_name: importRtList
     tf_name: ipv4_import_route_targets
     data_path: [mplsVpnIpv4RouteTarget]
