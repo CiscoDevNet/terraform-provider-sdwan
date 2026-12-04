@@ -109,14 +109,18 @@ func (data *PolicyGroup) fromBodyPolicyGroup(ctx context.Context, res gjson.Resu
 }
 
 func (data PolicyGroup) hasPolicyVersionChanges(ctx context.Context, state *PolicyGroup) bool {
-	var planValues, stateValues []string
-	data.PolicyVersions.ElementsAs(ctx, &planValues, false)
-	state.PolicyVersions.ElementsAs(ctx, &stateValues, false)
+	// Compare the elements as framework values: an entry is null while a resource has no recorded
+	// version (e.g. imported, not updated yet). Converting to []string fails on a null entry and
+	// returns an empty slice, which made two lists with nulls look equal and hid a real change.
+	var planValues, stateValues []types.String
+	if data.PolicyVersions.ElementsAs(ctx, &planValues, false).HasError() || state.PolicyVersions.ElementsAs(ctx, &stateValues, false).HasError() {
+		return true
+	}
 	if len(planValues) != len(stateValues) {
 		return true
 	}
 	for i := range planValues {
-		if i >= len(stateValues) || planValues[i] != stateValues[i] {
+		if !planValues[i].Equal(stateValues[i]) {
 			return true
 		}
 	}
