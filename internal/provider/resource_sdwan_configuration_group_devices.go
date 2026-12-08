@@ -124,7 +124,7 @@ func (r *ConfigurationGroupDevicesResource) Schema(ctx context.Context, req reso
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
 									"value": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable value").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable value. For a variable used as a route policy reference in a service or transport feature (a `*route_policy_id_variable` or `redistribution_policy_id_variable` attribute of an OSPF, OSPFv3, BGP, service EIGRP or service LAN VPN feature), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile").String,
 										Optional:            true,
 									},
 									"list_value": schema.ListAttribute{
@@ -236,7 +236,13 @@ func (r *ConfigurationGroupDevicesResource) Create(ctx context.Context, req reso
 	// Set device variables
 	if len(plan.Devices) > 0 && plan.hasConfigGroupDeviceVariables(ctx) {
 		varTypes := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
-		body := plan.toBodyConfigGroupDeviceVariables(ctx, varTypes)
+		withIDs, err := r.withReferenceIDs(ctx, plan)
+		if err != nil {
+			addReferenceVariablesError(&resp.Diagnostics, err)
+			r.disassociateDevices(ctx, newDevices, &resp.Diagnostics) // not the adopted ones
+			return
+		}
+		body := withIDs.toBodyConfigGroupDeviceVariables(ctx, varTypes)
 		path := fmt.Sprintf("/v1/config-group/%v/device/variables/", plan.ConfigurationGroupId.ValueString())
 		res, err := r.client.Put(path, body)
 		if err != nil {
@@ -281,6 +287,9 @@ func (r *ConfigurationGroupDevicesResource) adoptedPriorState(ctx context.Contex
 	}
 	// Encrypted values can't be compared and keep the planned value (as in Read).
 	prior.fromBodyConfigGroupDeviceVariables(ctx, res, &plan)
+	if err := r.withReferenceNames(ctx, &prior, &plan); err != nil {
+		return nil, nil, err
+	}
 	return &prior, helpers.EncryptedVariables(res, adopted), nil
 }
 
@@ -533,6 +542,10 @@ func (r *ConfigurationGroupDevicesResource) Read(ctx context.Context, req resour
 			return
 		}
 		state.fromBodyConfigGroupDeviceVariables(ctx, res, &oldState)
+		if err := r.withReferenceNames(ctx, &state, &oldState); err != nil {
+			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to resolve reference device variables: %s", err))
+			return
+		}
 		variablesRes = res
 	}
 
@@ -767,7 +780,12 @@ func (r *ConfigurationGroupDevicesResource) Update(ctx context.Context, req reso
 	// Update device variables
 	if len(plan.Devices) > 0 && plan.hasConfigGroupDeviceVariables(ctx) {
 		varTypes := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
-		body := plan.toBodyConfigGroupDeviceVariables(ctx, varTypes)
+		withIDs, err := r.withReferenceIDs(ctx, plan)
+		if err != nil {
+			addReferenceVariablesError(&resp.Diagnostics, err)
+			return
+		}
+		body := withIDs.toBodyConfigGroupDeviceVariables(ctx, varTypes)
 		path := fmt.Sprintf("/v1/config-group/%v/device/variables/", plan.ConfigurationGroupId.ValueString())
 		res, err = r.client.Put(path, body)
 		if err != nil {

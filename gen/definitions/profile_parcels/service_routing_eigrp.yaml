@@ -29,6 +29,16 @@ attributes:
       data_path: [routePolicy]
       always_include: true
       example: 8bd324a6-c273-411b-a489-941865f58b66
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: route_policy_id
+            value: ''
+            negate: true
   - model_name: network
     tf_name: networks
     data_path: [addressFamily]
@@ -106,6 +116,16 @@ attributes:
     always_include_parent: true
     exclude_test: true
     example: 8bd324a6-c273-411b-a489-941865f58b66
+    variable: true
+    description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+    conditional_attribute:
+      operator: or
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
+        - name: route_policy_id
+          value: ''
+          negate: true
   - model_name: filter
     data_path: [tableMap]
     example: false

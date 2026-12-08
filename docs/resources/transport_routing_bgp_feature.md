@@ -178,7 +178,8 @@ resource "sdwan_transport_routing_bgp_feature" "example" {
 - `ipv4_table_map_filter` (Boolean) Table map filtered or not
   - Default value: `false`
 - `ipv4_table_map_filter_variable` (String) Variable name
-- `ipv4_table_map_route_policy_id` (String)
+- `ipv4_table_map_route_policy_id` (String) Set either ipv4_table_map_route_policy_id or ipv4_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv4_table_map_route_policy_id` being set
+- `ipv4_table_map_route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv4_table_map_route_policy_id` being set
 - `ipv6_aggregate_addresses` (Attributes List) IPv6 Aggregate prefixes in specific range (see [below for nested schema](#nestedatt--ipv6_aggregate_addresses))
 - `ipv6_eibgp_maximum_paths` (Number) Set maximum number of parallel IBGP paths for multipath load sharing
   - Range: `1`-`32`
@@ -192,7 +193,8 @@ resource "sdwan_transport_routing_bgp_feature" "example" {
 - `ipv6_table_map_filter` (Boolean) Table map filtered or not
   - Default value: `false`
 - `ipv6_table_map_filter_variable` (String) Variable name
-- `ipv6_table_map_route_policy_id` (String)
+- `ipv6_table_map_route_policy_id` (String) Set either ipv6_table_map_route_policy_id or ipv6_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv6_table_map_route_policy_id` being set
+- `ipv6_table_map_route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv6_table_map_route_policy_id` being set
 - `keepalive_time` (Number) Interval (seconds) of keepalive messages sent to its BGP peer
   - Range: `0`-`65535`
   - Default value: `60`
@@ -313,8 +315,10 @@ Optional:
 - `disable_peer_threshold_variable` (String) Variable name, Attribute conditional on `policy_type` equal to `disable-peer`
 - `family_type` (String) Set IPv4 unicast address family
   - Choices: `ipv4-unicast`, `vpnv4-unicast`, `vpnv6-unicast`
-- `in_route_policy_id` (String)
-- `out_route_policy_id` (String)
+- `in_route_policy_id` (String) Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set
+- `in_route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set
+- `out_route_policy_id` (String) Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set
+- `out_route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set
 - `policy_type` (String) Neighbor received maximum prefix policy is disabled.
   - Choices: `restart`, `off`, `warning-only`, `disable-peer`
 - `restart_interval` (Number) Set the restart interval(minutes) when to restart BGP connection if threshold is exceeded, Attribute conditional on `policy_type` equal to `restart`
@@ -362,7 +366,8 @@ Optional:
 - `protocol` (String) Set the protocol to redistribute routes from
   - Choices: `static`, `connected`, `ospf`, `ospfv3`, `nat`
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 
 
 <a id="nestedatt--ipv6_aggregate_addresses"></a>
@@ -448,8 +453,10 @@ Optional:
 - `disable_peer_threshold_variable` (String) Variable name, Attribute conditional on `policy_type` equal to `disable-peer`
 - `family_type` (String) Set IPv6 unicast address family
   - Choices: `ipv6-unicast`, `vpnv6-unicast`
-- `in_route_policy_id` (String)
-- `out_route_policy_id` (String)
+- `in_route_policy_id` (String) Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set
+- `in_route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set
+- `out_route_policy_id` (String) Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set
+- `out_route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set
 - `policy_type` (String) Neighbor received maximum prefix policy is disabled.
   - Choices: `restart`, `off`, `warning-only`, `disable-peer`
 - `restart_interval` (Number) Set the restart interval(minutes) when to restart BGP connection if threshold is exceeded, Attribute conditional on `policy_type` equal to `restart`
@@ -494,7 +501,8 @@ Optional:
 - `protocol` (String) Set the protocol to redistribute routes from
   - Choices: `static`, `connected`, `ospf`
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
+- `route_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set
 
 
 <a id="nestedatt--mpls_interfaces"></a>

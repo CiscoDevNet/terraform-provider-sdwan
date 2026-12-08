@@ -25,6 +25,7 @@ import (
 	"strconv"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -34,62 +35,64 @@ import (
 
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 type TransportRoutingBGP struct {
-	Id                             types.String                                `tfsdk:"id"`
-	Version                        types.Int64                                 `tfsdk:"version"`
-	Name                           types.String                                `tfsdk:"name"`
-	Description                    types.String                                `tfsdk:"description"`
-	FeatureProfileId               types.String                                `tfsdk:"feature_profile_id"`
-	AsNumber                       types.String                                `tfsdk:"as_number"`
-	AsNumberVariable               types.String                                `tfsdk:"as_number_variable"`
-	RouterId                       types.String                                `tfsdk:"router_id"`
-	RouterIdVariable               types.String                                `tfsdk:"router_id_variable"`
-	PropagateAsPath                types.Bool                                  `tfsdk:"propagate_as_path"`
-	PropagateAsPathVariable        types.String                                `tfsdk:"propagate_as_path_variable"`
-	PropagateCommunity             types.Bool                                  `tfsdk:"propagate_community"`
-	PropagateCommunityVariable     types.String                                `tfsdk:"propagate_community_variable"`
-	ExternalRoutesDistance         types.Int64                                 `tfsdk:"external_routes_distance"`
-	ExternalRoutesDistanceVariable types.String                                `tfsdk:"external_routes_distance_variable"`
-	InternalRoutesDistance         types.Int64                                 `tfsdk:"internal_routes_distance"`
-	InternalRoutesDistanceVariable types.String                                `tfsdk:"internal_routes_distance_variable"`
-	LocalRoutesDistance            types.Int64                                 `tfsdk:"local_routes_distance"`
-	LocalRoutesDistanceVariable    types.String                                `tfsdk:"local_routes_distance_variable"`
-	KeepaliveTime                  types.Int64                                 `tfsdk:"keepalive_time"`
-	KeepaliveTimeVariable          types.String                                `tfsdk:"keepalive_time_variable"`
-	HoldTime                       types.Int64                                 `tfsdk:"hold_time"`
-	HoldTimeVariable               types.String                                `tfsdk:"hold_time_variable"`
-	AlwaysCompareMed               types.Bool                                  `tfsdk:"always_compare_med"`
-	AlwaysCompareMedVariable       types.String                                `tfsdk:"always_compare_med_variable"`
-	DeterministicMed               types.Bool                                  `tfsdk:"deterministic_med"`
-	DeterministicMedVariable       types.String                                `tfsdk:"deterministic_med_variable"`
-	MissingMedAsWorst              types.Bool                                  `tfsdk:"missing_med_as_worst"`
-	MissingMedAsWorstVariable      types.String                                `tfsdk:"missing_med_as_worst_variable"`
-	CompareRouterId                types.Bool                                  `tfsdk:"compare_router_id"`
-	CompareRouterIdVariable        types.String                                `tfsdk:"compare_router_id_variable"`
-	MultipathRelax                 types.Bool                                  `tfsdk:"multipath_relax"`
-	MultipathRelaxVariable         types.String                                `tfsdk:"multipath_relax_variable"`
-	Ipv4Neighbors                  []TransportRoutingBGPIpv4Neighbors          `tfsdk:"ipv4_neighbors"`
-	Ipv6Neighbors                  []TransportRoutingBGPIpv6Neighbors          `tfsdk:"ipv6_neighbors"`
-	Ipv4AggregateAddresses         []TransportRoutingBGPIpv4AggregateAddresses `tfsdk:"ipv4_aggregate_addresses"`
-	Ipv4Networks                   []TransportRoutingBGPIpv4Networks           `tfsdk:"ipv4_networks"`
-	Ipv4EibgpMaximumPaths          types.Int64                                 `tfsdk:"ipv4_eibgp_maximum_paths"`
-	Ipv4EibgpMaximumPathsVariable  types.String                                `tfsdk:"ipv4_eibgp_maximum_paths_variable"`
-	Ipv4Originate                  types.Bool                                  `tfsdk:"ipv4_originate"`
-	Ipv4OriginateVariable          types.String                                `tfsdk:"ipv4_originate_variable"`
-	Ipv4TableMapRoutePolicyId      types.String                                `tfsdk:"ipv4_table_map_route_policy_id"`
-	Ipv4TableMapFilter             types.Bool                                  `tfsdk:"ipv4_table_map_filter"`
-	Ipv4TableMapFilterVariable     types.String                                `tfsdk:"ipv4_table_map_filter_variable"`
-	Ipv4Redistributes              []TransportRoutingBGPIpv4Redistributes      `tfsdk:"ipv4_redistributes"`
-	Ipv6AggregateAddresses         []TransportRoutingBGPIpv6AggregateAddresses `tfsdk:"ipv6_aggregate_addresses"`
-	Ipv6Networks                   []TransportRoutingBGPIpv6Networks           `tfsdk:"ipv6_networks"`
-	Ipv6EibgpMaximumPaths          types.Int64                                 `tfsdk:"ipv6_eibgp_maximum_paths"`
-	Ipv6EibgpMaximumPathsVariable  types.String                                `tfsdk:"ipv6_eibgp_maximum_paths_variable"`
-	Ipv6Originate                  types.Bool                                  `tfsdk:"ipv6_originate"`
-	Ipv6OriginateVariable          types.String                                `tfsdk:"ipv6_originate_variable"`
-	Ipv6TableMapRoutePolicyId      types.String                                `tfsdk:"ipv6_table_map_route_policy_id"`
-	Ipv6TableMapFilter             types.Bool                                  `tfsdk:"ipv6_table_map_filter"`
-	Ipv6TableMapFilterVariable     types.String                                `tfsdk:"ipv6_table_map_filter_variable"`
-	Ipv6Redistributes              []TransportRoutingBGPIpv6Redistributes      `tfsdk:"ipv6_redistributes"`
-	MplsInterfaces                 []TransportRoutingBGPMplsInterfaces         `tfsdk:"mpls_interfaces"`
+	Id                                types.String                                `tfsdk:"id"`
+	Version                           types.Int64                                 `tfsdk:"version"`
+	Name                              types.String                                `tfsdk:"name"`
+	Description                       types.String                                `tfsdk:"description"`
+	FeatureProfileId                  types.String                                `tfsdk:"feature_profile_id"`
+	AsNumber                          types.String                                `tfsdk:"as_number"`
+	AsNumberVariable                  types.String                                `tfsdk:"as_number_variable"`
+	RouterId                          types.String                                `tfsdk:"router_id"`
+	RouterIdVariable                  types.String                                `tfsdk:"router_id_variable"`
+	PropagateAsPath                   types.Bool                                  `tfsdk:"propagate_as_path"`
+	PropagateAsPathVariable           types.String                                `tfsdk:"propagate_as_path_variable"`
+	PropagateCommunity                types.Bool                                  `tfsdk:"propagate_community"`
+	PropagateCommunityVariable        types.String                                `tfsdk:"propagate_community_variable"`
+	ExternalRoutesDistance            types.Int64                                 `tfsdk:"external_routes_distance"`
+	ExternalRoutesDistanceVariable    types.String                                `tfsdk:"external_routes_distance_variable"`
+	InternalRoutesDistance            types.Int64                                 `tfsdk:"internal_routes_distance"`
+	InternalRoutesDistanceVariable    types.String                                `tfsdk:"internal_routes_distance_variable"`
+	LocalRoutesDistance               types.Int64                                 `tfsdk:"local_routes_distance"`
+	LocalRoutesDistanceVariable       types.String                                `tfsdk:"local_routes_distance_variable"`
+	KeepaliveTime                     types.Int64                                 `tfsdk:"keepalive_time"`
+	KeepaliveTimeVariable             types.String                                `tfsdk:"keepalive_time_variable"`
+	HoldTime                          types.Int64                                 `tfsdk:"hold_time"`
+	HoldTimeVariable                  types.String                                `tfsdk:"hold_time_variable"`
+	AlwaysCompareMed                  types.Bool                                  `tfsdk:"always_compare_med"`
+	AlwaysCompareMedVariable          types.String                                `tfsdk:"always_compare_med_variable"`
+	DeterministicMed                  types.Bool                                  `tfsdk:"deterministic_med"`
+	DeterministicMedVariable          types.String                                `tfsdk:"deterministic_med_variable"`
+	MissingMedAsWorst                 types.Bool                                  `tfsdk:"missing_med_as_worst"`
+	MissingMedAsWorstVariable         types.String                                `tfsdk:"missing_med_as_worst_variable"`
+	CompareRouterId                   types.Bool                                  `tfsdk:"compare_router_id"`
+	CompareRouterIdVariable           types.String                                `tfsdk:"compare_router_id_variable"`
+	MultipathRelax                    types.Bool                                  `tfsdk:"multipath_relax"`
+	MultipathRelaxVariable            types.String                                `tfsdk:"multipath_relax_variable"`
+	Ipv4Neighbors                     []TransportRoutingBGPIpv4Neighbors          `tfsdk:"ipv4_neighbors"`
+	Ipv6Neighbors                     []TransportRoutingBGPIpv6Neighbors          `tfsdk:"ipv6_neighbors"`
+	Ipv4AggregateAddresses            []TransportRoutingBGPIpv4AggregateAddresses `tfsdk:"ipv4_aggregate_addresses"`
+	Ipv4Networks                      []TransportRoutingBGPIpv4Networks           `tfsdk:"ipv4_networks"`
+	Ipv4EibgpMaximumPaths             types.Int64                                 `tfsdk:"ipv4_eibgp_maximum_paths"`
+	Ipv4EibgpMaximumPathsVariable     types.String                                `tfsdk:"ipv4_eibgp_maximum_paths_variable"`
+	Ipv4Originate                     types.Bool                                  `tfsdk:"ipv4_originate"`
+	Ipv4OriginateVariable             types.String                                `tfsdk:"ipv4_originate_variable"`
+	Ipv4TableMapRoutePolicyId         types.String                                `tfsdk:"ipv4_table_map_route_policy_id"`
+	Ipv4TableMapRoutePolicyIdVariable types.String                                `tfsdk:"ipv4_table_map_route_policy_id_variable"`
+	Ipv4TableMapFilter                types.Bool                                  `tfsdk:"ipv4_table_map_filter"`
+	Ipv4TableMapFilterVariable        types.String                                `tfsdk:"ipv4_table_map_filter_variable"`
+	Ipv4Redistributes                 []TransportRoutingBGPIpv4Redistributes      `tfsdk:"ipv4_redistributes"`
+	Ipv6AggregateAddresses            []TransportRoutingBGPIpv6AggregateAddresses `tfsdk:"ipv6_aggregate_addresses"`
+	Ipv6Networks                      []TransportRoutingBGPIpv6Networks           `tfsdk:"ipv6_networks"`
+	Ipv6EibgpMaximumPaths             types.Int64                                 `tfsdk:"ipv6_eibgp_maximum_paths"`
+	Ipv6EibgpMaximumPathsVariable     types.String                                `tfsdk:"ipv6_eibgp_maximum_paths_variable"`
+	Ipv6Originate                     types.Bool                                  `tfsdk:"ipv6_originate"`
+	Ipv6OriginateVariable             types.String                                `tfsdk:"ipv6_originate_variable"`
+	Ipv6TableMapRoutePolicyId         types.String                                `tfsdk:"ipv6_table_map_route_policy_id"`
+	Ipv6TableMapRoutePolicyIdVariable types.String                                `tfsdk:"ipv6_table_map_route_policy_id_variable"`
+	Ipv6TableMapFilter                types.Bool                                  `tfsdk:"ipv6_table_map_filter"`
+	Ipv6TableMapFilterVariable        types.String                                `tfsdk:"ipv6_table_map_filter_variable"`
+	Ipv6Redistributes                 []TransportRoutingBGPIpv6Redistributes      `tfsdk:"ipv6_redistributes"`
+	MplsInterfaces                    []TransportRoutingBGPMplsInterfaces         `tfsdk:"mpls_interfaces"`
 }
 
 type TransportRoutingBGPIpv4Neighbors struct {
@@ -189,6 +192,7 @@ type TransportRoutingBGPIpv4Redistributes struct {
 	Protocol               types.String `tfsdk:"protocol"`
 	ProtocolVariable       types.String `tfsdk:"protocol_variable"`
 	RoutePolicyId          types.String `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable  types.String `tfsdk:"route_policy_id_variable"`
 	Metric                 types.Int64  `tfsdk:"metric"`
 	MetricVariable         types.String `tfsdk:"metric_variable"`
 	OspfMatchRoute         types.Set    `tfsdk:"ospf_match_route"`
@@ -213,6 +217,7 @@ type TransportRoutingBGPIpv6Redistributes struct {
 	Protocol               types.String `tfsdk:"protocol"`
 	ProtocolVariable       types.String `tfsdk:"protocol_variable"`
 	RoutePolicyId          types.String `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable  types.String `tfsdk:"route_policy_id_variable"`
 	Metric                 types.Int64  `tfsdk:"metric"`
 	MetricVariable         types.String `tfsdk:"metric_variable"`
 	OspfMatchRoute         types.Set    `tfsdk:"ospf_match_route"`
@@ -242,7 +247,9 @@ type TransportRoutingBGPIpv4NeighborsAddressFamilies struct {
 	DisablePeerThreshold                      types.Int64  `tfsdk:"disable_peer_threshold"`
 	DisablePeerThresholdVariable              types.String `tfsdk:"disable_peer_threshold_variable"`
 	InRoutePolicyId                           types.String `tfsdk:"in_route_policy_id"`
+	InRoutePolicyIdVariable                   types.String `tfsdk:"in_route_policy_id_variable"`
 	OutRoutePolicyId                          types.String `tfsdk:"out_route_policy_id"`
+	OutRoutePolicyIdVariable                  types.String `tfsdk:"out_route_policy_id_variable"`
 }
 
 type TransportRoutingBGPIpv6NeighborsAddressFamilies struct {
@@ -263,7 +270,9 @@ type TransportRoutingBGPIpv6NeighborsAddressFamilies struct {
 	DisablePeerThreshold                      types.Int64  `tfsdk:"disable_peer_threshold"`
 	DisablePeerThresholdVariable              types.String `tfsdk:"disable_peer_threshold_variable"`
 	InRoutePolicyId                           types.String `tfsdk:"in_route_policy_id"`
+	InRoutePolicyIdVariable                   types.String `tfsdk:"in_route_policy_id_variable"`
 	OutRoutePolicyId                          types.String `tfsdk:"out_route_policy_id"`
+	OutRoutePolicyIdVariable                  types.String `tfsdk:"out_route_policy_id_variable"`
 }
 
 // End of section. //template:end types
@@ -283,7 +292,7 @@ func (data TransportRoutingBGP) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data TransportRoutingBGP) toBody(ctx context.Context) string {
+func (data TransportRoutingBGP) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -931,14 +940,26 @@ func (data TransportRoutingBGP) toBody(ctx context.Context) string {
 							itemChildBody, _ = sjson.Set(itemChildBody, "maxPrefixConfig.threshold.value", childItem.DisablePeerThreshold.ValueInt64())
 						}
 					}
-					if !childItem.InRoutePolicyId.IsNull() {
-						if true {
+
+					if !childItem.InRoutePolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyIdVariable.ValueString())
+						}
+					} else if !childItem.InRoutePolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyId.ValueString())
 						}
 					}
-					if !childItem.OutRoutePolicyId.IsNull() {
-						if true {
+
+					if !childItem.OutRoutePolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyIdVariable.ValueString())
+						}
+					} else if !childItem.OutRoutePolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyId.ValueString())
 						}
@@ -1327,14 +1348,26 @@ func (data TransportRoutingBGP) toBody(ctx context.Context) string {
 							itemChildBody, _ = sjson.Set(itemChildBody, "maxPrefixConfig.threshold.value", childItem.DisablePeerThreshold.ValueInt64())
 						}
 					}
-					if !childItem.InRoutePolicyId.IsNull() {
-						if true {
+
+					if !childItem.InRoutePolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyIdVariable.ValueString())
+						}
+					} else if !childItem.InRoutePolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyId.ValueString())
 						}
 					}
-					if !childItem.OutRoutePolicyId.IsNull() {
-						if true {
+
+					if !childItem.OutRoutePolicyIdVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyIdVariable.ValueString())
+						}
+					} else if !childItem.OutRoutePolicyId.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyId.ValueString())
 						}
@@ -1475,10 +1508,16 @@ func (data TransportRoutingBGP) toBody(ctx context.Context) string {
 			body, _ = sjson.Set(body, path+"addressFamily.originate.value", data.Ipv4Originate.ValueBool())
 		}
 	}
-	if data.Ipv4TableMapRoutePolicyId.IsNull() {
+
+	if !data.Ipv4TableMapRoutePolicyIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv4TableMapRoutePolicyId.IsNull())) {
+			body, _ = sjson.Set(body, path+"addressFamily.name.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"addressFamily.name.refId.value", data.Ipv4TableMapRoutePolicyIdVariable.ValueString())
+		}
+	} else if data.Ipv4TableMapRoutePolicyId.IsNull() {
 		body, _ = sjson.Set(body, path+"addressFamily.name.optionType", "default")
 	} else {
-		if true {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv4TableMapRoutePolicyId.IsNull())) {
 			body, _ = sjson.Set(body, path+"addressFamily.name.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"addressFamily.name.refId.value", data.Ipv4TableMapRoutePolicyId.ValueString())
 		}
@@ -1516,8 +1555,14 @@ func (data TransportRoutingBGP) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "protocol.value", item.Protocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1667,10 +1712,16 @@ func (data TransportRoutingBGP) toBody(ctx context.Context) string {
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.originate.value", data.Ipv6Originate.ValueBool())
 		}
 	}
-	if data.Ipv6TableMapRoutePolicyId.IsNull() {
+
+	if !data.Ipv6TableMapRoutePolicyIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv6TableMapRoutePolicyId.IsNull())) {
+			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.value", data.Ipv6TableMapRoutePolicyIdVariable.ValueString())
+		}
+	} else if data.Ipv6TableMapRoutePolicyId.IsNull() {
 		body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.optionType", "default")
 	} else {
-		if true {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv6TableMapRoutePolicyId.IsNull())) {
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.value", data.Ipv6TableMapRoutePolicyId.ValueString())
 		}
@@ -1708,8 +1759,14 @@ func (data TransportRoutingBGP) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "protocol.value", item.Protocol.ValueString())
 				}
 			}
-			if !item.RoutePolicyId.IsNull() {
-				if true {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if !item.RoutePolicyId.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -2213,18 +2270,22 @@ func (data *TransportRoutingBGP) fromBody(ctx context.Context, res gjson.Result,
 						cItem.PolicyType = types.StringValue("disable-peer")
 					}
 					cItem.InRoutePolicyId = types.StringNull()
-
+					cItem.InRoutePolicyIdVariable = types.StringNull()
 					if t := cv.Get("inRoutePolicy.refId.optionType"); t.Exists() {
 						va := cv.Get("inRoutePolicy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.InRoutePolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.InRoutePolicyId = types.StringValue(va.String())
 						}
 					}
 					cItem.OutRoutePolicyId = types.StringNull()
-
+					cItem.OutRoutePolicyIdVariable = types.StringNull()
 					if t := cv.Get("outRoutePolicy.refId.optionType"); t.Exists() {
 						va := cv.Get("outRoutePolicy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.OutRoutePolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.OutRoutePolicyId = types.StringValue(va.String())
 						}
 					}
@@ -2572,18 +2633,22 @@ func (data *TransportRoutingBGP) fromBody(ctx context.Context, res gjson.Result,
 						cItem.PolicyType = types.StringValue("disable-peer")
 					}
 					cItem.InRoutePolicyId = types.StringNull()
-
+					cItem.InRoutePolicyIdVariable = types.StringNull()
 					if t := cv.Get("inRoutePolicy.refId.optionType"); t.Exists() {
 						va := cv.Get("inRoutePolicy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.InRoutePolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.InRoutePolicyId = types.StringValue(va.String())
 						}
 					}
 					cItem.OutRoutePolicyId = types.StringNull()
-
+					cItem.OutRoutePolicyIdVariable = types.StringNull()
 					if t := cv.Get("outRoutePolicy.refId.optionType"); t.Exists() {
 						va := cv.Get("outRoutePolicy.refId.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.OutRoutePolicyIdVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.OutRoutePolicyId = types.StringValue(va.String())
 						}
 					}
@@ -2828,10 +2893,12 @@ func (data *TransportRoutingBGP) fromBody(ctx context.Context, res gjson.Result,
 		}
 	}
 	data.Ipv4TableMapRoutePolicyId = types.StringNull()
-
+	data.Ipv4TableMapRoutePolicyIdVariable = types.StringNull()
 	if t := res.Get(path + "addressFamily.name.refId.optionType"); t.Exists() {
 		va := res.Get(path + "addressFamily.name.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.Ipv4TableMapRoutePolicyIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.Ipv4TableMapRoutePolicyId = types.StringValue(va.String())
 		}
 	}
@@ -2861,10 +2928,12 @@ func (data *TransportRoutingBGP) fromBody(ctx context.Context, res gjson.Result,
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -3074,10 +3143,12 @@ func (data *TransportRoutingBGP) fromBody(ctx context.Context, res gjson.Result,
 		}
 	}
 	data.Ipv6TableMapRoutePolicyId = types.StringNull()
-
+	data.Ipv6TableMapRoutePolicyIdVariable = types.StringNull()
 	if t := res.Get(path + "ipv6AddressFamily.name.refId.optionType"); t.Exists() {
 		va := res.Get(path + "ipv6AddressFamily.name.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.Ipv6TableMapRoutePolicyIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.Ipv6TableMapRoutePolicyId = types.StringValue(va.String())
 		}
 	}
@@ -3107,10 +3178,12 @@ func (data *TransportRoutingBGP) fromBody(ctx context.Context, res gjson.Result,
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}

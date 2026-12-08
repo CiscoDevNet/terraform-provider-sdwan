@@ -24,6 +24,7 @@ import (
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -55,14 +56,16 @@ type ServiceRoutingEIGRP struct {
 	Md5Keys                        []ServiceRoutingEIGRPMd5Keys       `tfsdk:"md5_keys"`
 	Interfaces                     []ServiceRoutingEIGRPInterfaces    `tfsdk:"interfaces"`
 	RoutePolicyId                  types.String                       `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable          types.String                       `tfsdk:"route_policy_id_variable"`
 	Filter                         types.Bool                         `tfsdk:"filter"`
 	FilterVariable                 types.String                       `tfsdk:"filter_variable"`
 }
 
 type ServiceRoutingEIGRPRedistributes struct {
-	Protocol         types.String `tfsdk:"protocol"`
-	ProtocolVariable types.String `tfsdk:"protocol_variable"`
-	RoutePolicyId    types.String `tfsdk:"route_policy_id"`
+	Protocol              types.String `tfsdk:"protocol"`
+	ProtocolVariable      types.String `tfsdk:"protocol_variable"`
+	RoutePolicyId         types.String `tfsdk:"route_policy_id"`
+	RoutePolicyIdVariable types.String `tfsdk:"route_policy_id_variable"`
 }
 
 type ServiceRoutingEIGRPNetworks struct {
@@ -113,7 +116,7 @@ func (data ServiceRoutingEIGRP) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data ServiceRoutingEIGRP) toBody(ctx context.Context) string {
+func (data ServiceRoutingEIGRP) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -146,10 +149,16 @@ func (data ServiceRoutingEIGRP) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "protocol.value", item.Protocol.ValueString())
 				}
 			}
-			if item.RoutePolicyId.IsNull() {
+
+			if !item.RoutePolicyIdVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
+				}
+			} else if item.RoutePolicyId.IsNull() {
 				itemBody, _ = sjson.Set(itemBody, "routePolicy.optionType", "default")
 			} else {
-				if true {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -376,10 +385,16 @@ func (data ServiceRoutingEIGRP) toBody(ctx context.Context) string {
 			body, _ = sjson.SetRaw(body, path+"afInterface.-1", itemBody)
 		}
 	}
-	if data.RoutePolicyId.IsNull() {
+
+	if !data.RoutePolicyIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.RoutePolicyId.IsNull())) {
+			body, _ = sjson.Set(body, path+"tableMap.name.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"tableMap.name.refId.value", data.RoutePolicyIdVariable.ValueString())
+		}
+	} else if data.RoutePolicyId.IsNull() {
 		body, _ = sjson.Set(body, path+"tableMap.name.optionType", "default")
 	} else {
-		if true {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.RoutePolicyId.IsNull())) {
 			body, _ = sjson.Set(body, path+"tableMap.name.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"tableMap.name.refId.value", data.RoutePolicyId.ValueString())
 		}
@@ -441,10 +456,12 @@ func (data *ServiceRoutingEIGRP) fromBody(ctx context.Context, res gjson.Result,
 				}
 			}
 			item.RoutePolicyId = types.StringNull()
-
+			item.RoutePolicyIdVariable = types.StringNull()
 			if t := v.Get("routePolicy.refId.optionType"); t.Exists() {
 				va := v.Get("routePolicy.refId.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.RoutePolicyIdVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.RoutePolicyId = types.StringValue(va.String())
 				}
 			}
@@ -472,7 +489,11 @@ func (data *ServiceRoutingEIGRP) fromBody(ctx context.Context, res gjson.Result,
 						keyMatch = false
 					}
 				}
-				if keyMatch {
+				if keyMatch && (oldItem.RoutePolicyIdVariable.ValueString() != "" || data.Redistributes[ni].RoutePolicyIdVariable.ValueString() != "") {
+					if oldItem.RoutePolicyIdVariable.ValueString() != data.Redistributes[ni].RoutePolicyIdVariable.ValueString() {
+						keyMatch = false
+					}
+				} else if keyMatch {
 					if oldItem.RoutePolicyId.ValueString() != data.Redistributes[ni].RoutePolicyId.ValueString() {
 						keyMatch = false
 					}
@@ -821,10 +842,12 @@ func (data *ServiceRoutingEIGRP) fromBody(ctx context.Context, res gjson.Result,
 		data.Interfaces = resultInterfaces
 	}
 	data.RoutePolicyId = types.StringNull()
-
+	data.RoutePolicyIdVariable = types.StringNull()
 	if t := res.Get(path + "tableMap.name.refId.optionType"); t.Exists() {
 		va := res.Get(path + "tableMap.name.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.RoutePolicyIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.RoutePolicyId = types.StringValue(va.String())
 		}
 	}
