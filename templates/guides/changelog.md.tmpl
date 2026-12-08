@@ -7,6 +7,11 @@ description: |-
 
 # Changelog
 
+## 0.12.2 (unreleased)
+
+- Add `interface_description` attribute to `interfaces` of `sdwan_service_switchport_feature` resource and data source (SD-WAN Manager 20.18.5+)
+- Fix `sdwan_service_switchport_feature` failing on SD-WAN Manager 20.18.5 when `interfaces[].enable_dot1x` is not set: the default sent is now `false` from 20.18.5 and stays `true` on earlier versions
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group

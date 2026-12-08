@@ -23,6 +23,8 @@ import (
 	"fmt"
 	"net/url"
 
+	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -46,6 +48,8 @@ type ServiceSwitchport struct {
 type ServiceSwitchportInterfaces struct {
 	InterfaceName                       types.String `tfsdk:"interface_name"`
 	InterfaceNameVariable               types.String `tfsdk:"interface_name_variable"`
+	InterfaceDescription                types.String `tfsdk:"interface_description"`
+	InterfaceDescriptionVariable        types.String `tfsdk:"interface_description_variable"`
 	Mode                                types.String `tfsdk:"mode"`
 	Shutdown                            types.Bool   `tfsdk:"shutdown"`
 	ShutdownVariable                    types.String `tfsdk:"shutdown_variable"`
@@ -114,7 +118,7 @@ func (data ServiceSwitchport) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data ServiceSwitchport) toBody(ctx context.Context) string {
+func (data ServiceSwitchport) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -133,6 +137,23 @@ func (data ServiceSwitchport) toBody(ctx context.Context) string {
 				if true {
 					itemBody, _ = sjson.Set(itemBody, "ifName.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "ifName.value", item.InterfaceName.ValueString())
+				}
+			}
+
+			if !item.InterfaceDescriptionVariable.IsNull() {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+					itemBody, _ = sjson.Set(itemBody, "description.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "description.value", item.InterfaceDescriptionVariable.ValueString())
+				}
+			} else if item.InterfaceDescription.IsNull() {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+					itemBody, _ = sjson.Set(itemBody, "description.optionType", "default")
+
+				}
+			} else {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+					itemBody, _ = sjson.Set(itemBody, "description.optionType", "global")
+					itemBody, _ = sjson.Set(itemBody, "description.value", item.InterfaceDescription.ValueString())
 				}
 			}
 			if !item.Mode.IsNull() {
@@ -246,7 +267,7 @@ func (data ServiceSwitchport) toBody(ctx context.Context) string {
 			if item.EnableDot1x.IsNull() {
 				if true {
 					itemBody, _ = sjson.Set(itemBody, "enableDot1x.optionType", "default")
-					itemBody, _ = sjson.Set(itemBody, "enableDot1x.value", true)
+					itemBody, _ = sjson.Set(itemBody, "enableDot1x.value", helpers.DefaultForVersion(ver, true, helpers.VersionDefault{MinVersion: "20.18.5", Value: false}))
 				}
 			} else {
 				if true {
@@ -565,6 +586,16 @@ func (data *ServiceSwitchport) fromBody(ctx context.Context, res gjson.Result, f
 					item.InterfaceNameVariable = types.StringValue(va.String())
 				} else if t.String() == "global" {
 					item.InterfaceName = types.StringValue(va.String())
+				}
+			}
+			item.InterfaceDescription = types.StringNull()
+			item.InterfaceDescriptionVariable = types.StringNull()
+			if t := v.Get("description.optionType"); t.Exists() {
+				va := v.Get("description.value")
+				if t.String() == "variable" {
+					item.InterfaceDescriptionVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
+					item.InterfaceDescription = types.StringValue(va.String())
 				}
 			}
 			item.Mode = types.StringNull()

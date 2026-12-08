@@ -5,6 +5,7 @@ resource "sdwan_service_switchport_feature" "example" {
   interfaces = [
     {
       interface_name                 = "GigabitEthernet"
+      interface_description          = "switchport1"
       mode                           = "access"
       shutdown                       = true
       speed                          = "10"

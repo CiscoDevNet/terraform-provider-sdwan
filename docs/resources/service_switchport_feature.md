@@ -22,6 +22,7 @@ resource "sdwan_service_switchport_feature" "example" {
   interfaces = [
     {
       interface_name                 = "GigabitEthernet"
+      interface_description          = "switchport1"
       mode                           = "access"
       shutdown                       = true
       speed                          = "10"
@@ -95,6 +96,7 @@ Optional:
 - `duplex_variable` (String) Variable name
 - `enable_dot1x` (Boolean) Set 802.1x on off
   - Default value: `true`
+  - Default value from SD-WAN Manager version `20.18.5`: `false`
 - `enable_periodic_reauth` (Boolean) Enable Periodic Reauthentication
 - `enable_periodic_reauth_variable` (String) Variable name
 - `enable_voice` (Boolean) Enable Critical Voice VLAN
@@ -108,6 +110,8 @@ Optional:
 - `inactivity` (Number) Periodic Reauthentication Inactivity Timeout (in seconds)
   - Range: `1`-`65535`
 - `inactivity_variable` (String) Variable name
+- `interface_description` (String) Set Interface description, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
+- `interface_description_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
 - `interface_name` (String) Set Interface name
 - `interface_name_variable` (String) Variable name
 - `mac_authentication_bypass` (Boolean) MAC Authentication Bypass

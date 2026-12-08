@@ -34,6 +34,9 @@ func TestAccDataSourceSdwanServiceSwitchportProfileParcel(t *testing.T) {
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_switchport_feature.test", "interfaces.0.interface_name", "GigabitEthernet"))
+	if os.Getenv("SDWAN_2018") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_switchport_feature.test", "interfaces.0.interface_description", "switchport1"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_switchport_feature.test", "interfaces.0.mode", "access"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_switchport_feature.test", "interfaces.0.shutdown", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_switchport_feature.test", "interfaces.0.speed", "10"))
@@ -99,6 +102,9 @@ func testAccDataSourceSdwanServiceSwitchportProfileParcelConfig() string {
 	config += `	feature_profile_id = sdwan_service_feature_profile.test.id` + "\n"
 	config += `	interfaces = [{` + "\n"
 	config += `	  interface_name = "GigabitEthernet"` + "\n"
+	if os.Getenv("SDWAN_2018") != "" {
+		config += `	  interface_description = "switchport1"` + "\n"
+	}
 	config += `	  mode = "access"` + "\n"
 	config += `	  shutdown = true` + "\n"
 	config += `	  speed = "10"` + "\n"
@@ -148,6 +154,9 @@ func testAccDataSourceSdwanServiceSwitchportProfileParcelByNameConfig() string {
 	config += `	feature_profile_id = sdwan_service_feature_profile.test.id` + "\n"
 	config += `	interfaces = [{` + "\n"
 	config += `	  interface_name = "GigabitEthernet"` + "\n"
+	if os.Getenv("SDWAN_2018") != "" {
+		config += `	  interface_description = "switchport1"` + "\n"
+	}
 	config += `	  mode = "access"` + "\n"
 	config += `	  shutdown = true` + "\n"
 	config += `	  speed = "10"` + "\n"
