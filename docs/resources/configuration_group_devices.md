@@ -65,7 +65,7 @@ Optional:
 Optional:
 
 - `list_value` (List of String) Use this instead of `value` in case value is of type `List`.
-- `value` (String) Variable value. For a variable used as a route policy reference in a service or transport feature (a `*route_policy_id_variable` or `redistribution_policy_id_variable` attribute of an OSPF, OSPFv3, BGP or service LAN VPN feature), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile
+- `value` (String) Variable value. For a variable used as a route policy reference in a service or transport feature (a `*route_policy_id_variable` or `redistribution_policy_id_variable` attribute of an OSPF, OSPFv3, BGP, service EIGRP or service LAN VPN feature), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile
 
 ## Import
 

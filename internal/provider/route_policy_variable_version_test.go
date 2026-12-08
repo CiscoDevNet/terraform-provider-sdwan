@@ -110,6 +110,10 @@ func TestRoutePolicyVariableVersion(t *testing.T) {
 					Ipv6TableMapRoutePolicyId: g, Ipv6TableMapRoutePolicyIdVariable: v,
 					Ipv6Redistributes: []TransportRoutingBGPIpv6Redistributes{{RoutePolicyId: g, RoutePolicyIdVariable: v}},
 				}).toBody(ctx, ver), bgpPaths},
+				{"service-eigrp", (ServiceRoutingEIGRP{
+					RoutePolicyId: g, RoutePolicyIdVariable: v,
+					Redistributes: []ServiceRoutingEIGRPRedistributes{{RoutePolicyId: g, RoutePolicyIdVariable: v}},
+				}).toBody(ctx, ver), []string{"data.tableMap.name.refId", "data.addressFamily.redistribute.0.routePolicy.refId"}},
 				{"service-lan-vpn", (ServiceLANVPN{
 					AdvertiseOmpIpv4s: []ServiceLANVPNAdvertiseOmpIpv4s{{RoutePolicyId: g, RoutePolicyIdVariable: v}},
 					AdvertiseOmpIpv6s: []ServiceLANVPNAdvertiseOmpIpv6s{{RoutePolicyId: g, RoutePolicyIdVariable: v}},

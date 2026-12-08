@@ -54,6 +54,13 @@ const bgpPayload = `{"name": "bgp1", "data": {
 		"redistribute": [{"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_bgp_v4}}"}}}]},
 	"ipv6AddressFamily": {"redistribute": [{"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_bgp_v6}}"}}}]}}}`
 
+// EIGRP payload: redistribute policy and the table map.
+const eigrpPayload = `{"name": "eigrp1", "data": {
+	"addressFamily": {"redistribute": [{"protocol": {"optionType": "global", "value": "ospf"},
+		"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_eigrp}}"}}}]},
+	"tableMap": {"name": {"refId": {"optionType": "variable", "value": "{{rp_eigrp_table_map}}"}},
+		"filter": {"optionType": "default", "value": false}}}}`
+
 // LAN VPN payload: route leak between services with its redistribution policy.
 const lanVpnPayload = `{"name": "vpn1", "data": {
 	"routeLeakBetweenServices": [{"routePolicy": {"refId": {"optionType": "variable", "value": "{{rp_leak}}"}},
@@ -81,6 +88,7 @@ func TestFindReferenceVariables(t *testing.T) {
 			"rp_in": "route-policy", "rp_out": "route-policy", "rp_table_map": "route-policy", "rp_bgp_v4": "route-policy", "rp_bgp_v6": "route-policy"}},
 		{"transport bgp", bgpPayload, keys("transport", "routing/bgp"), map[string]string{
 			"rp_in": "route-policy", "rp_out": "route-policy", "rp_table_map": "route-policy", "rp_bgp_v4": "route-policy", "rp_bgp_v6": "route-policy"}},
+		{"eigrp", eigrpPayload, keys("service", "routing/eigrp"), map[string]string{"rp_eigrp": "route-policy", "rp_eigrp_table_map": "route-policy"}},
 		{"lan vpn", lanVpnPayload, keys("service", "lan/vpn"), map[string]string{"rp_leak": "route-policy", "rp_leak_redistribute": "route-policy"}},
 		// "policy" and "name" are only registered where they hold a route policy: with the OSPF keys,
 		// only routePolicy is found and the policy under redistributeToProtocol is not.

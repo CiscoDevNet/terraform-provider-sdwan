@@ -52,7 +52,8 @@ data "sdwan_service_routing_eigrp_feature" "example" {
 - `md5_keys` (Attributes List) Set keychain details (see [below for nested schema](#nestedatt--md5_keys))
 - `networks` (Attributes List) Configure the networks for EIGRP to advertise (see [below for nested schema](#nestedatt--networks))
 - `redistributes` (Attributes List) Redistribute routes into EIGRP (see [below for nested schema](#nestedatt--redistributes))
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name
 - `version` (Number) The version of the Feature
 
 <a id="nestedatt--interfaces"></a>
@@ -109,4 +110,5 @@ Read-Only:
 
 - `protocol` (String) Set the protocol to redistribute routes from
 - `protocol_variable` (String) Variable name
-- `route_policy_id` (String)
+- `route_policy_id` (String) Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
+- `route_policy_id_variable` (String) Variable name

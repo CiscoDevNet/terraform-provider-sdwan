@@ -46,6 +46,8 @@ var ReferenceVariableSources = map[string]map[string]map[string]string{
 		"routing/ospfv3/ipv6": {"routePolicy": "route-policy", "policyName": "route-policy"},
 		// in/out neighbor policies, redistribute policies and the table map (addressFamily.name)
 		"routing/bgp": {"routePolicy": "route-policy", "inRoutePolicy": "route-policy", "outRoutePolicy": "route-policy", "name": "route-policy"},
+		// redistribute policies and the table map (tableMap.name)
+		"routing/eigrp": {"routePolicy": "route-policy", "name": "route-policy"},
 		// OMP advertise and route leak policies, and route leak redistribution policies
 		"lan/vpn": {"routePolicy": "route-policy", "policy": "route-policy"},
 	},
