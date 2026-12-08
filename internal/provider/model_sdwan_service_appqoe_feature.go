@@ -101,7 +101,8 @@ type ServiceAppQoEForwarderControllerGroupsAppnavControllers struct {
 }
 
 type ServiceAppQoEForwarderServiceNodeGroupsServiceNodes struct {
-	Address types.String `tfsdk:"address"`
+	Address         types.String `tfsdk:"address"`
+	AddressVariable types.String `tfsdk:"address_variable"`
 }
 
 type ServiceAppQoECombinedControllerGroupsAppnavControllers struct {
@@ -240,7 +241,13 @@ func (data ServiceAppQoE) toBody(ctx context.Context) string {
 				itemBody, _ = sjson.Set(itemBody, "serviceNode", []interface{}{})
 				for _, childItem := range item.ServiceNodes {
 					itemChildBody := ""
-					if !childItem.Address.IsNull() {
+
+					if !childItem.AddressVariable.IsNull() {
+						if true {
+							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.AddressVariable.ValueString())
+						}
+					} else if !childItem.Address.IsNull() {
 						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.Address.ValueString())
@@ -633,10 +640,12 @@ func (data *ServiceAppQoE) fromBody(ctx context.Context, res gjson.Result, fullR
 				cValue.ForEach(func(ck, cv gjson.Result) bool {
 					cItem := ServiceAppQoEForwarderServiceNodeGroupsServiceNodes{}
 					cItem.Address = types.StringNull()
-
+					cItem.AddressVariable = types.StringNull()
 					if t := cv.Get("address.optionType"); t.Exists() {
 						va := cv.Get("address.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.AddressVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.Address = types.StringValue(va.String())
 						}
 					}
@@ -675,7 +684,11 @@ func (data *ServiceAppQoE) fromBody(ctx context.Context, res gjson.Result, fullR
 									continue
 								}
 								keyMatchC := true
-								if keyMatchC {
+								if keyMatchC && (oldCItem.AddressVariable.ValueString() != "" || data.ForwarderServiceNodeGroups[ni].ServiceNodes[nci].AddressVariable.ValueString() != "") {
+									if oldCItem.AddressVariable.ValueString() != data.ForwarderServiceNodeGroups[ni].ServiceNodes[nci].AddressVariable.ValueString() {
+										keyMatchC = false
+									}
+								} else if keyMatchC {
 									if oldCItem.Address.ValueString() != data.ForwarderServiceNodeGroups[ni].ServiceNodes[nci].Address.ValueString() {
 										keyMatchC = false
 									}

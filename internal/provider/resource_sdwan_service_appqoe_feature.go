@@ -168,6 +168,10 @@ func (r *ServiceAppQoEProfileParcelResource) Schema(ctx context.Context, req res
 										MarkdownDescription: helpers.NewAttributeDescription("IP Address").String,
 										Optional:            true,
 									},
+									"address_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+										Optional:            true,
+									},
 								},
 							},
 						},
