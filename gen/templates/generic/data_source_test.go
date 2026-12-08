@@ -222,7 +222,9 @@ func testAccDataSourceSdwan{{camelCase .Name}}Config() string {
 			{{.TfName}} = {{if .TestValue}}{{.TestValue}}{{else}}{{if eq .Type "String"}}"{{.Example}}"{{else if isStringListSet .}}["{{.Example}}"]{{else if isInt64ListSet .}}[{{.Example}}]{{else}}{{.Example}}{{end}}{{end}}
 			{{- end}}
 			{{- end}}
-			{{- if not .RemoveId}}
+			{{- if and .GetFromList .DataSourceNameQuery}}
+			name = sdwan_{{snakeCase $name}}.test.name
+			{{- else if not .RemoveId}}
 			id = sdwan_{{snakeCase $name}}.test.id
 			{{- else if and (not .NoResource) (not (contains .SkipTemplates "resource.go"))}}
 			depends_on = [sdwan_{{snakeCase $name}}.test]

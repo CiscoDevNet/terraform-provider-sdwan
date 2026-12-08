@@ -219,6 +219,7 @@ type YamlConfig struct {
 	ParcelType               string                `yaml:"parcel_type"`
 	FullUpdate               bool                  `yaml:"full_update"`
 	CreateMutex              bool                  `yaml:"create_mutex"`
+	GetFromList              bool                  `yaml:"get_from_list"`
 	DataSourceFilters        []DataSourceFilter    `yaml:"data_source_filters"`
 }
 

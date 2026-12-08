@@ -34,6 +34,7 @@ skip_minimum_test: bool(required=False) # Set to true to prevent "minimum" resou
 parcel_type: enum('feature', 'policy', 'policy_object', required=False) # Type of profile parcel
 full_update: bool(required=False) # Set to true to always do a full read: the Read method calls fromBody with fullRead=true on every refresh (not just import), skipping the nested-list reorder/encrypted-restore pass. Used by parcels that are fully replaced on update (e.g. policy objects)
 create_mutex: bool(required=False) # Set to true if CREATE operation is mutually exclusive with other CREATE operations
+get_from_list: bool(required=False) # (Generic only) Set to true if the API has no single-object GET: Read GETs the list endpoint (no ID appended) and selects the entry "<id_from_query_path>.#(<id_from_query_path_attribute>==ID)". A missing entry removes the resource from state (resource) or returns an error (data source)
 ---
 attribute:
   model_name: str(required=False) # Name of the attribute in the model (payload)

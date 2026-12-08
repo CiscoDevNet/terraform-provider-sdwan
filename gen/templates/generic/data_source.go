@@ -43,6 +43,9 @@ import (
 	{{- if hasMinVersionCondition .Attributes}}
 	"github.com/hashicorp/go-version"
 	{{- end}}
+	{{- if .GetFromList}}
+	"strconv"
+	{{- end}}
 )
 // End of section. //template:end imports
 
@@ -258,7 +261,7 @@ func (d *{{camelCase .Name}}DataSource) Read(ctx context.Context, req datasource
 			return
 		}
 		found := false
-		res.ForEach(func(_, v gjson.Result) bool {
+		res{{if .GetFromList}}.Get("{{.IdFromQueryPath}}"){{end}}.ForEach(func(_, v gjson.Result) bool {
 			if v.Get("{{getListNameAttribute .Attributes}}").String() == config.Name.ValueString() {
 				config.Id = types.StringValue(v.Get("{{getListIdAttribute .}}").String())
 				found = true
@@ -285,6 +288,9 @@ func (d *{{camelCase .Name}}DataSource) Read(ctx context.Context, req datasource
 	{{- end}}
 	{{- end}}
 	res, err := d.client.Get({{if .GetRestEndpoint}}"{{.GetRestEndpoint}}"{{else}}config.getPath(){{end}} +  params)
+	{{- else if .GetFromList}}
+	// The API has no single-object GET: read the list and select this object by ID.
+	res, err := d.client.Get({{if .GetRestEndpoint}}"{{.GetRestEndpoint}}"{{else}}config.getPath(){{end}})
 	{{- else}}
 	res, err := d.client.Get({{if .GetRestEndpoint}}"{{.GetRestEndpoint}}"{{else}}config.getPath(){{end}} + url.QueryEscape(config.Id.ValueString()))
 	{{- end}}
@@ -292,6 +298,13 @@ func (d *{{camelCase .Name}}DataSource) Read(ctx context.Context, req datasource
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve object, got error: %s", err))
 		return
 	}
+	{{- if and .GetFromList (not .RemoveId)}}
+	res = res.Get("{{.IdFromQueryPath}}.#({{if .IdFromQueryPathAttribute}}{{.IdFromQueryPathAttribute}}{{else}}id{{end}}==" + strconv.Quote(config.Id.ValueString()) + ")")
+	if !res.Exists() {
+		resp.Diagnostics.AddError("Not Found", fmt.Sprintf("No object found with ID: %s", config.Id.ValueString()))
+		return
+	}
+	{{- end}}
 
 	{{if hasMinVersionCondition .Attributes}}
 		ver := version.Must(version.NewVersion(d.client.ManagerVersion))

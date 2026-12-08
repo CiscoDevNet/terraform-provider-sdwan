@@ -46,6 +46,9 @@ import (
 	{{- if hasMinVersionCondition .Attributes}}
 	"github.com/hashicorp/go-version"
 	{{- end}}
+	{{- if .GetFromList}}
+	"strconv"
+	{{- end}}
 )
 // End of section. //template:end imports
 
@@ -875,6 +878,19 @@ func (r *{{camelCase .Name}}Resource) Read(ctx context.Context, req resource.Rea
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Read", {{if hasName .Attributes}}state.Name.ValueString(){{else}}state.Id.ValueString(){{end}}))
 
+	{{if .GetFromList}}
+	// The API has no single-object GET: read the list and select this object by ID.
+	res, err := r.client.Get({{if .GetRestEndpoint}}"{{.GetRestEndpoint}}"{{else}}state.getPath(){{end}})
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve object (GET), got error: %s, %s", err, res.String()))
+		return
+	}
+	res = res.Get("{{.IdFromQueryPath}}.#({{if .IdFromQueryPathAttribute}}{{.IdFromQueryPathAttribute}}{{else}}id{{end}}==" + strconv.Quote(state.Id.ValueString()) + ")")
+	if !res.Exists() {
+		resp.State.RemoveResource(ctx)
+		return
+	}
+	{{- else}}
 	res, err := r.client.Get({{if .GetRestEndpoint}}"{{.GetRestEndpoint}}"{{else}}state.getPath(){{end}}{{if not .RemoveId}} + url.QueryEscape(state.Id.ValueString()){{end}})
 	if strings.Contains(res.Get("error.message").String(), "Failed to find specified resource") || strings.Contains(res.Get("error.message").String(), "Invalid template type") || strings.Contains(res.Get("error.message").String(), "Template definition not found") || strings.Contains(res.Get("error.message").String(), "Invalid Profile Id") || strings.Contains(res.Get("error.message").String(), "Invalid feature Id") || strings.Contains(res.Get("error.message").String(), "Invalid config group passed") {
 		resp.State.RemoveResource(ctx)
@@ -883,6 +899,7 @@ func (r *{{camelCase .Name}}Resource) Read(ctx context.Context, req resource.Rea
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve object (GET), got error: %s, %s", err, res.String()))
 		return
 	}
+	{{- end}}
 
 	{{if hasMinVersionCondition .Attributes}}
 		ver := version.Must(version.NewVersion(r.client.ManagerVersion))
