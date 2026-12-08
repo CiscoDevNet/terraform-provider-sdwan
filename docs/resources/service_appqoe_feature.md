@@ -161,7 +161,8 @@ Optional:
 
 Optional:
 
-- `address` (String) IP Address
+- `address` (String) IP Address, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address` being set
+- `address_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address` being set
 
 
 

@@ -7,6 +7,11 @@ description: |-
 
 # Changelog
 
+## 0.12.2 (unreleased)
+
+- Add `address_variable` attribute to `forwarder_service_node_groups[].service_nodes` of `sdwan_service_appqoe_feature` resource and data source (device-specific service node address, SD-WAN Manager 20.18.5+). On earlier versions only `address` is sent
+- Update `sdwan_service_appqoe_feature` JSON model to 20.18.5 schema
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
