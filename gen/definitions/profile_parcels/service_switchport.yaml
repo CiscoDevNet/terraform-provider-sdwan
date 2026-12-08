@@ -20,6 +20,14 @@ attributes:
       tf_name: interface_name
       id: true
       example: GigabitEthernet
+    - model_name: description
+      tf_name: interface_description
+      example: switchport1
+      test_tags: [SDWAN_2018]
+      conditional_attribute:
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
     - model_name: mode
       example: access
     - model_name: shutdown
@@ -36,6 +44,10 @@ attributes:
       example: 1
     - model_name: enableDot1x
       example: false
+      # SD-WAN Manager 20.18.5 changed the default to false and rejects true
+      version_defaults:
+        - min_version: 20.18.5
+          value: false
     - model_name: portControl
       example: auto
     - model_name: voiceVlan
