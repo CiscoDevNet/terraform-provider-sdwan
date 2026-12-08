@@ -25,6 +25,7 @@ import (
 	"strings"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -131,7 +132,7 @@ func (data ServiceAppQoE) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data ServiceAppQoE) toBody(ctx context.Context) string {
+func (data ServiceAppQoE) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -243,12 +244,12 @@ func (data ServiceAppQoE) toBody(ctx context.Context) string {
 					itemChildBody := ""
 
 					if !childItem.AddressVariable.IsNull() {
-						if true {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.Address.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.AddressVariable.ValueString())
 						}
 					} else if !childItem.Address.IsNull() {
-						if true {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.Address.IsNull())) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.Address.ValueString())
 						}
