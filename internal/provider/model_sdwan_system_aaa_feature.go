@@ -113,6 +113,7 @@ type SystemAAAUsersPublicKeys struct {
 
 type SystemAAARadiusGroupsServers struct {
 	Address            types.String `tfsdk:"address"`
+	AddressVariable    types.String `tfsdk:"address_variable"`
 	AuthPort           types.Int64  `tfsdk:"auth_port"`
 	AuthPortVariable   types.String `tfsdk:"auth_port_variable"`
 	AcctPort           types.Int64  `tfsdk:"acct_port"`
@@ -136,6 +137,7 @@ type SystemAAARadiusGroupsServers struct {
 
 type SystemAAATacacsGroupsServers struct {
 	Address            types.String `tfsdk:"address"`
+	AddressVariable    types.String `tfsdk:"address_variable"`
 	Port               types.Int64  `tfsdk:"port"`
 	PortVariable       types.String `tfsdk:"port_variable"`
 	Timeout            types.Int64  `tfsdk:"timeout"`
@@ -342,8 +344,14 @@ func (data SystemAAA) toBody(ctx context.Context, ver *version.Version) string {
 				itemBody, _ = sjson.Set(itemBody, "server", []interface{}{})
 				for _, childItem := range item.Servers {
 					itemChildBody := ""
-					if !childItem.Address.IsNull() {
-						if true {
+
+					if !childItem.AddressVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.AddressVariable.ValueString())
+						}
+					} else if !childItem.Address.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.Address.ValueString())
 						}
@@ -567,8 +575,14 @@ func (data SystemAAA) toBody(ctx context.Context, ver *version.Version) string {
 				itemBody, _ = sjson.Set(itemBody, "server", []interface{}{})
 				for _, childItem := range item.Servers {
 					itemChildBody := ""
-					if !childItem.Address.IsNull() {
-						if true {
+
+					if !childItem.AddressVariable.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
+							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "variable")
+							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.AddressVariable.ValueString())
+						}
+					} else if !childItem.Address.IsNull() {
+						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.Address.ValueString())
 						}
@@ -1011,10 +1025,12 @@ func (data *SystemAAA) fromBody(ctx context.Context, res gjson.Result, fullRead 
 				cValue.ForEach(func(ck, cv gjson.Result) bool {
 					cItem := SystemAAARadiusGroupsServers{}
 					cItem.Address = types.StringNull()
-
+					cItem.AddressVariable = types.StringNull()
 					if t := cv.Get("address.optionType"); t.Exists() {
 						va := cv.Get("address.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.AddressVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.Address = types.StringValue(va.String())
 						}
 					}
@@ -1137,7 +1153,11 @@ func (data *SystemAAA) fromBody(ctx context.Context, res gjson.Result, fullRead 
 									continue
 								}
 								keyMatchC := true
-								if keyMatchC {
+								if keyMatchC && (oldCItem.AddressVariable.ValueString() != "" || data.RadiusGroups[ni].Servers[nci].AddressVariable.ValueString() != "") {
+									if oldCItem.AddressVariable.ValueString() != data.RadiusGroups[ni].Servers[nci].AddressVariable.ValueString() {
+										keyMatchC = false
+									}
+								} else if keyMatchC {
 									if oldCItem.Address.ValueString() != data.RadiusGroups[ni].Servers[nci].Address.ValueString() {
 										keyMatchC = false
 									}
@@ -1232,10 +1252,12 @@ func (data *SystemAAA) fromBody(ctx context.Context, res gjson.Result, fullRead 
 				cValue.ForEach(func(ck, cv gjson.Result) bool {
 					cItem := SystemAAATacacsGroupsServers{}
 					cItem.Address = types.StringNull()
-
+					cItem.AddressVariable = types.StringNull()
 					if t := cv.Get("address.optionType"); t.Exists() {
 						va := cv.Get("address.value")
-						if t.String() == "global" {
+						if t.String() == "variable" {
+							cItem.AddressVariable = types.StringValue(va.String())
+						} else if t.String() == "global" {
 							cItem.Address = types.StringValue(va.String())
 						}
 					}
@@ -1328,7 +1350,11 @@ func (data *SystemAAA) fromBody(ctx context.Context, res gjson.Result, fullRead 
 									continue
 								}
 								keyMatchC := true
-								if keyMatchC {
+								if keyMatchC && (oldCItem.AddressVariable.ValueString() != "" || data.TacacsGroups[ni].Servers[nci].AddressVariable.ValueString() != "") {
+									if oldCItem.AddressVariable.ValueString() != data.TacacsGroups[ni].Servers[nci].AddressVariable.ValueString() {
+										keyMatchC = false
+									}
+								} else if keyMatchC {
 									if oldCItem.Address.ValueString() != data.TacacsGroups[ni].Servers[nci].Address.ValueString() {
 										keyMatchC = false
 									}

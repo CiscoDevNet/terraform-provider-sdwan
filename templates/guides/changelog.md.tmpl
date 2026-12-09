@@ -7,6 +7,10 @@ description: |-
 
 # Changelog
 
+## 0.12.2 (unreleased)
+
+- Add `address_variable` attribute to `radius_groups[].servers` and `tacacs_groups[].servers` of `sdwan_system_aaa_feature` resource and data source (device-specific server address, SD-WAN Manager 20.18.5+). On earlier versions it is not sent
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group

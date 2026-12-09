@@ -189,7 +189,8 @@ Optional:
   - Range: `1`-`65534`
   - Default value: `1813`
 - `acct_port_variable` (String) Variable name
-- `address` (String) Set IP address of Radius server
+- `address` (String) Set IP address of Radius server, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set
+- `address_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set
 - `auth_port` (Number) Set Authentication port to use to connect to Radius server
   - Range: `1`-`65534`
   - Default value: `1812`
@@ -244,7 +245,8 @@ Optional:
 
 Optional:
 
-- `address` (String) Set IP address of TACACS server
+- `address` (String) Set IP address of TACACS server, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set
+- `address_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set
 - `key` (String, Sensitive) Set the TACACS server shared key [Note: Catalyst SD-WAN Manager will encrypt this field before saving. Cleartext strings will not be returned back to the user in GET responses for sensitive fields.]
   - Only one of `key`, `key_variable` and `key_wo` can be set.
   - This attribute stores the secret in Terraform state. Prefer `key_wo` together with `key_wo_version`, which keeps it out of state.
