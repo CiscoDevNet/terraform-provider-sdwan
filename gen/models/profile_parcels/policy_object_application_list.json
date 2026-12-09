@@ -12,9 +12,7 @@
         "minLength": 1,
         "maxLength": 32
       },
-      "description": {
-        "type": "string"
-      },
+      "description": { "type": "string" },
       "data": {
         "type": "object",
         "properties": {
@@ -32,20 +30,12 @@
                   "oneOf": [
                     {
                       "properties": {
-                        "optionType": {
-                          "type": "string",
-                          "enum": [
-                            "global"
-                          ]
-                        },
+                        "optionType": { "type": "string", "enum": ["global"] },
                         "value": {
                           "type": "string"
                         }
                       },
-                      "required": [
-                        "optionType",
-                        "value"
-                      ],
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -56,47 +46,25 @@
                   "oneOf": [
                     {
                       "properties": {
-                        "optionType": {
-                          "type": "string",
-                          "enum": [
-                            "global"
-                          ]
-                        },
+                        "optionType": { "type": "string", "enum": ["global"] },
                         "value": {
                           "type": "string"
                         }
                       },
-                      "required": [
-                        "optionType",
-                        "value"
-                      ],
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
                 }
               },
-              "oneOf": [
-                {
-                  "required": [
-                    "app"
-                  ]
-                },
-                {
-                  "required": [
-                    "appFamily"
-                  ]
-                }
-              ],
+              "oneOf": [{ "required": ["app"] }, { "required": ["appFamily"] }],
               "additionalProperties": false
             }
           },
-          "saasApp": {
-            "type": "boolean"
-          }
+          "saasApp": { "type": "boolean" },
+          "standardCorAppListEndpoint": { "type": "string" }
         },
-        "required": [
-          "entries"
-        ],
+        "required": ["entries"],
         "additionalProperties": false
       },
       "documentation": {
@@ -109,38 +77,18 @@
           {
             "data": {
               "entries": [
-                {
-                  "app": {
-                    "optionType": "global",
-                    "value": "3com-amp3"
-                  }
-                },
-                {
-                  "appFamily": {
-                    "optionType": "global",
-                    "value": "web"
-                  }
-                }
+                { "app": { "optionType": "global", "value": "3com-amp3" } },
+                { "appFamily": { "optionType": "global", "value": "web" } }
               ]
             },
             "name": "CentralizedAppList"
           }
         ]
       },
-      "metadata": {
-        "minVManageVersion": "20.18.1"
-      }
+      "metadata": { "minVManageVersion": "20.18.3" }
     },
-    "required": [
-      "data",
-      "name"
-    ],
-    "not": {
-      "required": [
-        "documentation",
-        "metadata"
-      ]
-    },
+    "required": ["data", "name"],
+    "not": { "required": ["documentation", "metadata"] },
     "additionalProperties": false
   }
 }
