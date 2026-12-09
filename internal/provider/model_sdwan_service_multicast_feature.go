@@ -410,12 +410,17 @@ func (data ServiceMulticast) toBody(ctx context.Context, ver *version.Version) s
 			}
 
 			if !item.AccessListVariable.IsNull() {
-				if true {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.AccessList.IsNull()) || !(item.AccessListVariable.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "accessList.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "accessList.value", item.AccessListVariable.ValueString())
 				}
-			} else if !item.AccessList.IsNull() {
-				if true {
+			} else if item.AccessList.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.AccessList.IsNull()) || !(item.AccessListVariable.IsNull())) {
+					itemBody, _ = sjson.Set(itemBody, "accessList.optionType", "default")
+
+				}
+			} else {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.AccessList.IsNull()) || !(item.AccessListVariable.IsNull())) {
 					itemBody, _ = sjson.Set(itemBody, "accessList.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "accessList.value", item.AccessList.ValueString())
 				}
