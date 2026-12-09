@@ -1111,6 +1111,20 @@
                                                         "value"
                                                     ],
                                                     "additionalProperties": false
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "optionType": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "default"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "optionType"
+                                                    ],
+                                                    "additionalProperties": false
                                                 }
                                             ]
                                         },

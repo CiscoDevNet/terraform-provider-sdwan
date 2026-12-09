@@ -290,8 +290,8 @@ Optional:
 
 Optional:
 
-- `access_list` (String) Set Static RP Access List
-- `access_list_variable` (String) Variable name
+- `access_list` (String) Set Static RP Access List, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `access_list` being set or `access_list_variable` being set
+- `access_list_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `access_list` being set or `access_list_variable` being set
 - `ip_address` (String) Set Static RP IP Address
 - `ip_address_variable` (String) Variable name
 - `override` (Boolean) Set override flag

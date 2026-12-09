@@ -1,3 +1,7 @@
+## 0.12.2 (unreleased)
+
+- Update `sdwan_service_multicast_feature` JSON model to 20.18.5 schema: `static_rp_addresses[].access_list` can be left unset on SD-WAN Manager 20.18.5+ (sent as default). On earlier versions nothing is sent when it is unset, as before, and SD-WAN Manager 20.15 still requires it
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group

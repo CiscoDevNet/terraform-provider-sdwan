@@ -261,14 +261,14 @@ func (r *ServiceMulticastProfileParcelResource) Schema(ctx context.Context, req 
 							Optional:            true,
 						},
 						"access_list": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set Static RP Access List").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set Static RP Access List, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `access_list` being set or `access_list_variable` being set").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthBetween(1, 32),
 							},
 						},
 						"access_list_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `access_list` being set or `access_list_variable` being set").String,
 							Optional:            true,
 						},
 						"override": schema.BoolAttribute{

@@ -75,6 +75,19 @@ attributes:
       example: 1.2.3.4
     - model_name: accessList
       example: 1
+      # SD-WAN Manager 20.18.5 accepts an unset access list (sent as default); earlier versions
+      # do not, so the default is only sent from 20.18.5 while a value or variable is always sent
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: access_list
+            value: ''
+            negate: true
+          - name: access_list_variable
+            value: ''
+            negate: true
     - model_name: override
       example: false
   - model_name: enableAutoRPFlag
