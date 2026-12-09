@@ -155,6 +155,17 @@ attributes:
     description: Source IP address for Tracker
     minimum_test_value: '"2.2.2.2"'
     example: 1.2.3.4
+  - model_name: ntgName
+    tf_name: network_tunnel_group_name
+    description: Network Tunnel Group name, set a device-specific name with `network_tunnel_group_name_variable`
+    type: String
+    write_as_default: true
+    default_value_present: true
+    exclude_test: true
+    conditional_attribute:
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
   - model_name: tracker
     tf_name: trackers
     attributes:

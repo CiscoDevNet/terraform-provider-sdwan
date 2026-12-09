@@ -281,6 +281,14 @@ func (d *SSECiscoProfileParcelDataSource) Schema(ctx context.Context, req dataso
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
+			"network_tunnel_group_name": schema.StringAttribute{
+				MarkdownDescription: "Network Tunnel Group Name",
+				Computed:            true,
+			},
+			"network_tunnel_group_name_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Computed:            true,
+			},
 			"trackers": schema.ListNestedAttribute{
 				MarkdownDescription: "Tracker configuration",
 				Computed:            true,
