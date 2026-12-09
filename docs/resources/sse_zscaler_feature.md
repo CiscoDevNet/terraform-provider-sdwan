@@ -185,11 +185,11 @@ Optional:
 
 - `auto` (Boolean) Auto Tunnel Mode
 - `dpd_interval` (Number) IKE keepalive interval (seconds)
-  - Range: `10`-`3600`
+  - Range: `0`-`65535`
   - Default value: `10`
 - `dpd_interval_variable` (String) Variable name
 - `dpd_retries` (Number) IKE keepalive retries
-  - Range: `2`-`60`
+  - Range: `0`-`255`
   - Default value: `3`
 - `dpd_retries_variable` (String) Variable name
 - `ike_ciphersuite` (String) IKE identity the IKE preshared secret belongs to
@@ -203,7 +203,7 @@ Optional:
 - `ike_local_id` (String) IKE ID for the local endpoint. Input IPv4 address, domain name, or email address
 - `ike_local_id_variable` (String) Variable name
 - `ike_rekey_interval` (Number) IKE rekey interval <300..1209600> seconds
-  - Range: `300`-`86400`
+  - Range: `300`-`1209600`
   - Default value: `14400`
 - `ike_rekey_interval_variable` (String) Variable name
 - `ike_remote_id` (String) IKE ID for the remote endpoint. Input IPv4 address, domain name, or email address
@@ -224,6 +224,7 @@ Optional:
   - Default value: `3600`
 - `ipsec_rekey_interval_variable` (String) Variable name
 - `ipsec_replay_window` (Number) Replay window size 32..8192 (must be a power of 2)
+  - Range: `64`-`4096`
   - Default value: `512`
 - `ipsec_replay_window_variable` (String) Variable name
 - `ipv4_address` (String) Assign IPv4 address
@@ -244,8 +245,9 @@ Optional:
 - `pre_shared_secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Use preshared key to authenticate IKE peer
   - Only one of `pre_shared_secret`, `pre_shared_secret_variable` and `pre_shared_secret_wo` can be set.
 - `pre_shared_secret_wo_version` (Number) Rotation trigger for `pre_shared_secret_wo`. Increment this integer whenever the write-only value changes so that Terraform sends the new secret. The value is stored in state; the secret is not.
-- `shutdown` (Boolean) Administrative state
+- `shutdown` (Boolean) Administrative state, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set
   - Default value: `false`
+- `shutdown_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set
 - `tcp_mss_adjust` (Number) TCP MSS on SYN packets, in bytes
   - Range: `500`-`1460`
 - `tcp_mss_adjust_variable` (String) Variable name

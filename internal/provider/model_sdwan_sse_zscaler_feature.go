@@ -24,6 +24,7 @@ import (
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -95,6 +96,7 @@ type SSEZscalerInterfaces struct {
 	InterfaceName                 types.String `tfsdk:"interface_name"`
 	Auto                          types.Bool   `tfsdk:"auto"`
 	Shutdown                      types.Bool   `tfsdk:"shutdown"`
+	ShutdownVariable              types.String `tfsdk:"shutdown_variable"`
 	InterfaceDescription          types.String `tfsdk:"interface_description"`
 	InterfaceDescriptionVariable  types.String `tfsdk:"interface_description_variable"`
 	Unnumbered                    types.Bool   `tfsdk:"unnumbered"`
@@ -230,7 +232,7 @@ func (data SSEZscaler) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data SSEZscaler) toBody(ctx context.Context) string {
+func (data SSEZscaler) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -266,13 +268,19 @@ func (data SSEZscaler) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "auto.value", item.Auto.ValueBool())
 				}
 			}
-			if item.Shutdown.IsNull() {
-				if true {
+
+			if !item.ShutdownVariable.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || item.ShutdownVariable.IsNull()) {
+					itemBody, _ = sjson.Set(itemBody, "shutdown.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "shutdown.value", item.ShutdownVariable.ValueString())
+				}
+			} else if item.Shutdown.IsNull() {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || item.ShutdownVariable.IsNull()) {
 					itemBody, _ = sjson.Set(itemBody, "shutdown.optionType", "default")
 					itemBody, _ = sjson.Set(itemBody, "shutdown.value", false)
 				}
 			} else {
-				if true {
+				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || item.ShutdownVariable.IsNull()) {
 					itemBody, _ = sjson.Set(itemBody, "shutdown.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "shutdown.value", item.Shutdown.ValueBool())
 				}
@@ -1516,10 +1524,12 @@ func (data *SSEZscaler) fromBody(ctx context.Context, res gjson.Result, fullRead
 				}
 			}
 			item.Shutdown = types.BoolNull()
-
+			item.ShutdownVariable = types.StringNull()
 			if t := v.Get("shutdown.optionType"); t.Exists() {
 				va := v.Get("shutdown.value")
-				if t.String() == "global" {
+				if t.String() == "variable" {
+					item.ShutdownVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
 					item.Shutdown = types.BoolValue(va.Bool())
 				}
 			}

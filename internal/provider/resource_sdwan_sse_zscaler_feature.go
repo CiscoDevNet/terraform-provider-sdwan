@@ -27,6 +27,7 @@ import (
 	"sync"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -115,7 +116,11 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 						},
 						"shutdown": schema.BoolAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Administrative state").AddDefaultValueDescription("false").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Administrative state, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set").AddDefaultValueDescription("false").String,
+							Optional:            true,
+						},
+						"shutdown_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set").String,
 							Optional:            true,
 						},
 						"interface_description": schema.StringAttribute{
@@ -217,10 +222,10 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 						},
 						"dpd_interval": schema.Int64Attribute{
-							MarkdownDescription: helpers.NewAttributeDescription("IKE keepalive interval (seconds)").AddIntegerRangeDescription(10, 3600).AddDefaultValueDescription("10").String,
+							MarkdownDescription: helpers.NewAttributeDescription("IKE keepalive interval (seconds)").AddIntegerRangeDescription(0, 65535).AddDefaultValueDescription("10").String,
 							Optional:            true,
 							Validators: []validator.Int64{
-								int64validator.Between(10, 3600),
+								int64validator.AtMost(65535),
 							},
 						},
 						"dpd_interval_variable": schema.StringAttribute{
@@ -228,10 +233,10 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 						},
 						"dpd_retries": schema.Int64Attribute{
-							MarkdownDescription: helpers.NewAttributeDescription("IKE keepalive retries").AddIntegerRangeDescription(2, 60).AddDefaultValueDescription("3").String,
+							MarkdownDescription: helpers.NewAttributeDescription("IKE keepalive retries").AddIntegerRangeDescription(0, 255).AddDefaultValueDescription("3").String,
 							Optional:            true,
 							Validators: []validator.Int64{
-								int64validator.Between(2, 60),
+								int64validator.AtMost(255),
 							},
 						},
 						"dpd_retries_variable": schema.StringAttribute{
@@ -275,10 +280,10 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 						},
 						"ike_rekey_interval": schema.Int64Attribute{
-							MarkdownDescription: helpers.NewAttributeDescription("IKE rekey interval <300..1209600> seconds").AddIntegerRangeDescription(300, 86400).AddDefaultValueDescription("14400").String,
+							MarkdownDescription: helpers.NewAttributeDescription("IKE rekey interval <300..1209600> seconds").AddIntegerRangeDescription(300, 1209600).AddDefaultValueDescription("14400").String,
 							Optional:            true,
 							Validators: []validator.Int64{
-								int64validator.Between(300, 86400),
+								int64validator.Between(300, 1209600),
 							},
 						},
 						"ike_rekey_interval_variable": schema.StringAttribute{
@@ -345,8 +350,11 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 						},
 						"ipsec_replay_window": schema.Int64Attribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Replay window size 32..8192 (must be a power of 2)").AddDefaultValueDescription("512").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Replay window size 32..8192 (must be a power of 2)").AddIntegerRangeDescription(64, 4096).AddDefaultValueDescription("512").String,
 							Optional:            true,
+							Validators: []validator.Int64{
+								int64validator.Between(64, 4096),
+							},
 						},
 						"ipsec_replay_window_variable": schema.StringAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
@@ -850,7 +858,7 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthBetween(1, 128),
-								stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z0-9\._-]+)*$`), ""),
+								stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9._!#$%&'()*+,\-/:=@\[\\\]^{}~?<>"\x60]+$`), ""),
 							},
 						},
 						"endpoint_api_url": schema.StringAttribute{
@@ -858,7 +866,7 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthAtMost(512),
-								stringvalidator.RegexMatches(regexp.MustCompile(`^http\:\/\/[0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*(:(0-9)*)*(\/?)([a-zA-Z0-9\-\.\?\,\'\/\\\+&%\$#_]*)?$`), ""),
+								stringvalidator.RegexMatches(regexp.MustCompile(`(?:^http\:\/\/[0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*(:(0-9)*)*(\/?)([a-zA-Z0-9\-\.\?\,\'\/\\\+&%\$#_]*)?$)|(?:^http://[0-9A-Za-z](?:[-.\w]*?[0-9A-Za-z])?(?::[0-9]+)?(?:[/?#][A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%\-]*)?$)`), ""),
 							},
 						},
 						"endpoint_api_url_variable": schema.StringAttribute{
@@ -1007,7 +1015,9 @@ func (r *SSEZscalerProfileParcelResource) Create(ctx context.Context, req resour
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.Name.ValueString()))
 
 	// Create object
-	body := plan.toBody(ctx)
+
+	ver := version.Must(version.NewVersion(r.client.ManagerVersion))
+	body := plan.toBody(ctx, ver)
 
 	res, err := r.client.Post(plan.getPath(), body)
 	if err != nil {
@@ -1107,7 +1117,8 @@ func (r *SSEZscalerProfileParcelResource) Update(ctx context.Context, req resour
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.Name.ValueString()))
 
-	body := plan.toBody(ctx)
+	ver := version.Must(version.NewVersion(r.client.ManagerVersion))
+	body := plan.toBody(ctx, ver)
 
 	// Opting a secret into its write-only twin moves the same value from "x" to
 	// "x_wo". Both spellings serialise to the same payload path, so the body built
@@ -1118,7 +1129,7 @@ func (r *SSEZscalerProfileParcelResource) Update(ctx context.Context, req resour
 	//
 	// Only this migration case can produce equal bodies. Rotating the secret, or
 	// changing any other attribute, yields a different body and still PUTs.
-	if helpers.JSONEqual(body, state.toBody(ctx)) {
+	if helpers.JSONEqual(body, state.toBody(ctx, ver)) {
 		plan.Version = state.Version
 		tflog.Debug(ctx, fmt.Sprintf("%s: Update is a no-op, skipping PUT to avoid a version bump", plan.Name.ValueString()))
 		diags = resp.State.Set(ctx, &plan)

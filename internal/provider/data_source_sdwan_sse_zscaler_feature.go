@@ -106,6 +106,10 @@ func (d *SSEZscalerProfileParcelDataSource) Schema(ctx context.Context, req data
 							MarkdownDescription: "Administrative state",
 							Computed:            true,
 						},
+						"shutdown_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
 						"interface_description": schema.StringAttribute{
 							MarkdownDescription: "Interface description",
 							Computed:            true,
