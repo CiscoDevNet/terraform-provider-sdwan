@@ -58,6 +58,15 @@ attributes:
           - model_name: address
             id: true
             example: 1.2.3.4
+            # address_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted,
+            # while address is still sent
+            conditional_attribute:
+              operator: or
+              conditions:
+                - type: MinVersion
+                  value: 20.18.5
+                - name: address_variable
+                  value: ''
           - model_name: authPort
             example: 1812
           - model_name: acctPort
@@ -112,6 +121,15 @@ attributes:
           - model_name: address
             id: true
             example: 1.2.3.4
+            # address_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted,
+            # while address is still sent
+            conditional_attribute:
+              operator: or
+              conditions:
+                - type: MinVersion
+                  value: 20.18.5
+                - name: address_variable
+                  value: ''
           - model_name: port
             example: 49
           - model_name: timeout
