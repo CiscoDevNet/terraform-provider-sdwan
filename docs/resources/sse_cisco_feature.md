@@ -71,6 +71,9 @@ resource "sdwan_sse_cisco_feature" "example" {
 - `context_sharing_for_vpn` (Boolean) Enable/disable Cisco SSE context sharing for vpn
   - Default value: `false`
 - `description` (String) The description of the Feature
+- `network_tunnel_group_name` (String) Network Tunnel Group Name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
+  - Default value: `auto`
+- `network_tunnel_group_name_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
 - `region_variable` (String) Variable name
 - `tracker_source_ip` (String) Source IP address for Tracker
 - `tracker_source_ip_variable` (String) Variable name

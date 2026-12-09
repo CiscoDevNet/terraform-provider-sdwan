@@ -27,6 +27,7 @@ import (
 	"sync"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -360,6 +361,14 @@ func (r *SSECiscoProfileParcelResource) Schema(ctx context.Context, req resource
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
+			"network_tunnel_group_name": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Network Tunnel Group Name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").AddDefaultValueDescription("auto").String,
+				Optional:            true,
+			},
+			"network_tunnel_group_name_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
+				Optional:            true,
+			},
 			"trackers": schema.ListNestedAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Tracker configuration").String,
 				Optional:            true,
@@ -377,7 +386,7 @@ func (r *SSECiscoProfileParcelResource) Schema(ctx context.Context, req resource
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthAtMost(512),
-								stringvalidator.RegexMatches(regexp.MustCompile(`^http\:\/\/[0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*(:(0-9)*)*(\/?)([a-zA-Z0-9\-\.\?\,\'\/\\\+&%\$#_]*)?$`), ""),
+								stringvalidator.RegexMatches(regexp.MustCompile(`(?:^http\:\/\/[0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*(:(0-9)*)*(\/?)([a-zA-Z0-9\-\.\?\,\'\/\\\+&%\$#_]*)?$)|(?:^http://[0-9A-Za-z](?:[-.\w]*?[0-9A-Za-z])?(?::[0-9]+)?(?:[/?#][A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%\-]*)?$)`), ""),
 							},
 						},
 						"endpoint_api_url_variable": schema.StringAttribute{
@@ -449,7 +458,9 @@ func (r *SSECiscoProfileParcelResource) Create(ctx context.Context, req resource
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.Name.ValueString()))
 
 	// Create object
-	body := plan.toBody(ctx)
+
+	ver := version.Must(version.NewVersion(r.client.ManagerVersion))
+	body := plan.toBody(ctx, ver)
 
 	res, err := r.client.Post(plan.getPath(), body)
 	if err != nil {
@@ -532,7 +543,8 @@ func (r *SSECiscoProfileParcelResource) Update(ctx context.Context, req resource
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.Name.ValueString()))
 
-	body := plan.toBody(ctx)
+	ver := version.Must(version.NewVersion(r.client.ManagerVersion))
+	body := plan.toBody(ctx, ver)
 	res, err := r.client.Put(plan.getPath()+"/"+url.QueryEscape(plan.Id.ValueString()), body)
 	if err != nil {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to configure object (PUT), got error: %s, %s", err, res.String()))
