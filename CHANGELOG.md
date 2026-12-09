@@ -1,3 +1,8 @@
+## 0.12.2 (unreleased)
+
+- Add `shutdown_variable` attribute to `interfaces` of `sdwan_sse_zscaler_feature` resource and data source (device-specific shutdown, SD-WAN Manager 20.18.5+). On earlier versions it is not sent
+- Update `sdwan_sse_zscaler_feature` JSON model to 20.18.5 schema: `interfaces[].dpd_interval` (0-65535), `interfaces[].dpd_retries` (0-255), `interfaces[].ike_rekey_interval` (300-1209600) and `interfaces[].ipsec_replay_window` (64-4096) accept wider ranges, `trackers[].name` accepts more characters and `trackers[].endpoint_api_url` also accepts URLs with a port. SD-WAN Manager 20.15 still enforces its own narrower limits
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
