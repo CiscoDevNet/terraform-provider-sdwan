@@ -24,6 +24,7 @@ import (
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -33,50 +34,54 @@ import (
 
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 type ServiceLANVPNInterfaceSVI struct {
-	Id                           types.String                                      `tfsdk:"id"`
-	Version                      types.Int64                                       `tfsdk:"version"`
-	Name                         types.String                                      `tfsdk:"name"`
-	Description                  types.String                                      `tfsdk:"description"`
-	FeatureProfileId             types.String                                      `tfsdk:"feature_profile_id"`
-	ServiceLanVpnFeatureId       types.String                                      `tfsdk:"service_lan_vpn_feature_id"`
-	Shutdown                     types.Bool                                        `tfsdk:"shutdown"`
-	ShutdownVariable             types.String                                      `tfsdk:"shutdown_variable"`
-	InterfaceName                types.String                                      `tfsdk:"interface_name"`
-	InterfaceNameVariable        types.String                                      `tfsdk:"interface_name_variable"`
-	InterfaceDescription         types.String                                      `tfsdk:"interface_description"`
-	InterfaceDescriptionVariable types.String                                      `tfsdk:"interface_description_variable"`
-	InterfaceMtu                 types.Int64                                       `tfsdk:"interface_mtu"`
-	InterfaceMtuVariable         types.String                                      `tfsdk:"interface_mtu_variable"`
-	IpMtu                        types.Int64                                       `tfsdk:"ip_mtu"`
-	IpMtuVariable                types.String                                      `tfsdk:"ip_mtu_variable"`
-	Ipv4Address                  types.String                                      `tfsdk:"ipv4_address"`
-	Ipv4AddressVariable          types.String                                      `tfsdk:"ipv4_address_variable"`
-	Ipv4SubnetMask               types.String                                      `tfsdk:"ipv4_subnet_mask"`
-	Ipv4SubnetMaskVariable       types.String                                      `tfsdk:"ipv4_subnet_mask_variable"`
-	Ipv4SecondaryAddresses       []ServiceLANVPNInterfaceSVIIpv4SecondaryAddresses `tfsdk:"ipv4_secondary_addresses"`
-	Ipv4DhcpHelpers              types.Set                                         `tfsdk:"ipv4_dhcp_helpers"`
-	Ipv4DhcpHelpersVariable      types.String                                      `tfsdk:"ipv4_dhcp_helpers_variable"`
-	Ipv6Address                  types.String                                      `tfsdk:"ipv6_address"`
-	Ipv6AddressVariable          types.String                                      `tfsdk:"ipv6_address_variable"`
-	Ipv6SecondaryAddresses       []ServiceLANVPNInterfaceSVIIpv6SecondaryAddresses `tfsdk:"ipv6_secondary_addresses"`
-	Ipv6DhcpHelpers              []ServiceLANVPNInterfaceSVIIpv6DhcpHelpers        `tfsdk:"ipv6_dhcp_helpers"`
-	AclIpv4EgressFeatureId       types.String                                      `tfsdk:"acl_ipv4_egress_feature_id"`
-	AclIpv4IngressFeatureId      types.String                                      `tfsdk:"acl_ipv4_ingress_feature_id"`
-	AclIpv6EgressFeatureId       types.String                                      `tfsdk:"acl_ipv6_egress_feature_id"`
-	AclIpv6IngressFeatureId      types.String                                      `tfsdk:"acl_ipv6_ingress_feature_id"`
-	Arps                         []ServiceLANVPNInterfaceSVIArps                   `tfsdk:"arps"`
-	Ipv4Vrrps                    []ServiceLANVPNInterfaceSVIIpv4Vrrps              `tfsdk:"ipv4_vrrps"`
-	Ipv6Vrrps                    []ServiceLANVPNInterfaceSVIIpv6Vrrps              `tfsdk:"ipv6_vrrps"`
-	EnableDhcpv6                 types.Bool                                        `tfsdk:"enable_dhcpv6"`
-	EnableDhcpv6Variable         types.String                                      `tfsdk:"enable_dhcpv6_variable"`
-	TcpMss                       types.Int64                                       `tfsdk:"tcp_mss"`
-	TcpMssVariable               types.String                                      `tfsdk:"tcp_mss_variable"`
-	ArpTimeout                   types.Int64                                       `tfsdk:"arp_timeout"`
-	ArpTimeoutVariable           types.String                                      `tfsdk:"arp_timeout_variable"`
-	IpDirectedBroadcast          types.Bool                                        `tfsdk:"ip_directed_broadcast"`
-	IpDirectedBroadcastVariable  types.String                                      `tfsdk:"ip_directed_broadcast_variable"`
-	IcmpRedirectDisable          types.Bool                                        `tfsdk:"icmp_redirect_disable"`
-	IcmpRedirectDisableVariable  types.String                                      `tfsdk:"icmp_redirect_disable_variable"`
+	Id                              types.String                                      `tfsdk:"id"`
+	Version                         types.Int64                                       `tfsdk:"version"`
+	Name                            types.String                                      `tfsdk:"name"`
+	Description                     types.String                                      `tfsdk:"description"`
+	FeatureProfileId                types.String                                      `tfsdk:"feature_profile_id"`
+	ServiceLanVpnFeatureId          types.String                                      `tfsdk:"service_lan_vpn_feature_id"`
+	Shutdown                        types.Bool                                        `tfsdk:"shutdown"`
+	ShutdownVariable                types.String                                      `tfsdk:"shutdown_variable"`
+	InterfaceName                   types.String                                      `tfsdk:"interface_name"`
+	InterfaceNameVariable           types.String                                      `tfsdk:"interface_name_variable"`
+	InterfaceDescription            types.String                                      `tfsdk:"interface_description"`
+	InterfaceDescriptionVariable    types.String                                      `tfsdk:"interface_description_variable"`
+	InterfaceMtu                    types.Int64                                       `tfsdk:"interface_mtu"`
+	InterfaceMtuVariable            types.String                                      `tfsdk:"interface_mtu_variable"`
+	IpMtu                           types.Int64                                       `tfsdk:"ip_mtu"`
+	IpMtuVariable                   types.String                                      `tfsdk:"ip_mtu_variable"`
+	Ipv4Address                     types.String                                      `tfsdk:"ipv4_address"`
+	Ipv4AddressVariable             types.String                                      `tfsdk:"ipv4_address_variable"`
+	Ipv4SubnetMask                  types.String                                      `tfsdk:"ipv4_subnet_mask"`
+	Ipv4SubnetMaskVariable          types.String                                      `tfsdk:"ipv4_subnet_mask_variable"`
+	Ipv4SecondaryAddresses          []ServiceLANVPNInterfaceSVIIpv4SecondaryAddresses `tfsdk:"ipv4_secondary_addresses"`
+	Ipv4DhcpHelpers                 types.Set                                         `tfsdk:"ipv4_dhcp_helpers"`
+	Ipv4DhcpHelpersVariable         types.String                                      `tfsdk:"ipv4_dhcp_helpers_variable"`
+	Ipv6Address                     types.String                                      `tfsdk:"ipv6_address"`
+	Ipv6AddressVariable             types.String                                      `tfsdk:"ipv6_address_variable"`
+	Ipv6SecondaryAddresses          []ServiceLANVPNInterfaceSVIIpv6SecondaryAddresses `tfsdk:"ipv6_secondary_addresses"`
+	Ipv6DhcpHelpers                 []ServiceLANVPNInterfaceSVIIpv6DhcpHelpers        `tfsdk:"ipv6_dhcp_helpers"`
+	AclIpv4EgressFeatureId          types.String                                      `tfsdk:"acl_ipv4_egress_feature_id"`
+	AclIpv4EgressFeatureIdVariable  types.String                                      `tfsdk:"acl_ipv4_egress_feature_id_variable"`
+	AclIpv4IngressFeatureId         types.String                                      `tfsdk:"acl_ipv4_ingress_feature_id"`
+	AclIpv4IngressFeatureIdVariable types.String                                      `tfsdk:"acl_ipv4_ingress_feature_id_variable"`
+	AclIpv6EgressFeatureId          types.String                                      `tfsdk:"acl_ipv6_egress_feature_id"`
+	AclIpv6EgressFeatureIdVariable  types.String                                      `tfsdk:"acl_ipv6_egress_feature_id_variable"`
+	AclIpv6IngressFeatureId         types.String                                      `tfsdk:"acl_ipv6_ingress_feature_id"`
+	AclIpv6IngressFeatureIdVariable types.String                                      `tfsdk:"acl_ipv6_ingress_feature_id_variable"`
+	Arps                            []ServiceLANVPNInterfaceSVIArps                   `tfsdk:"arps"`
+	Ipv4Vrrps                       []ServiceLANVPNInterfaceSVIIpv4Vrrps              `tfsdk:"ipv4_vrrps"`
+	Ipv6Vrrps                       []ServiceLANVPNInterfaceSVIIpv6Vrrps              `tfsdk:"ipv6_vrrps"`
+	EnableDhcpv6                    types.Bool                                        `tfsdk:"enable_dhcpv6"`
+	EnableDhcpv6Variable            types.String                                      `tfsdk:"enable_dhcpv6_variable"`
+	TcpMss                          types.Int64                                       `tfsdk:"tcp_mss"`
+	TcpMssVariable                  types.String                                      `tfsdk:"tcp_mss_variable"`
+	ArpTimeout                      types.Int64                                       `tfsdk:"arp_timeout"`
+	ArpTimeoutVariable              types.String                                      `tfsdk:"arp_timeout_variable"`
+	IpDirectedBroadcast             types.Bool                                        `tfsdk:"ip_directed_broadcast"`
+	IpDirectedBroadcastVariable     types.String                                      `tfsdk:"ip_directed_broadcast_variable"`
+	IcmpRedirectDisable             types.Bool                                        `tfsdk:"icmp_redirect_disable"`
+	IcmpRedirectDisableVariable     types.String                                      `tfsdk:"icmp_redirect_disable_variable"`
 }
 
 type ServiceLANVPNInterfaceSVIIpv4SecondaryAddresses struct {
@@ -182,7 +187,7 @@ func (data ServiceLANVPNInterfaceSVI) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data ServiceLANVPNInterfaceSVI) toBody(ctx context.Context) string {
+func (data ServiceLANVPNInterfaceSVI) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -418,26 +423,50 @@ func (data ServiceLANVPNInterfaceSVI) toBody(ctx context.Context) string {
 			body, _ = sjson.SetRaw(body, path+"ipv6.dhcpHelperV6.-1", itemBody)
 		}
 	}
-	if !data.AclIpv4EgressFeatureId.IsNull() {
-		if true {
+
+	if !data.AclIpv4EgressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4EgressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.value", data.AclIpv4EgressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv4EgressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4EgressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.value", data.AclIpv4EgressFeatureId.ValueString())
 		}
 	}
-	if !data.AclIpv4IngressFeatureId.IsNull() {
-		if true {
+
+	if !data.AclIpv4IngressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4IngressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.value", data.AclIpv4IngressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv4IngressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4IngressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.value", data.AclIpv4IngressFeatureId.ValueString())
 		}
 	}
-	if !data.AclIpv6EgressFeatureId.IsNull() {
-		if true {
+
+	if !data.AclIpv6EgressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6EgressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.value", data.AclIpv6EgressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv6EgressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6EgressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.value", data.AclIpv6EgressFeatureId.ValueString())
 		}
 	}
-	if !data.AclIpv6IngressFeatureId.IsNull() {
-		if true {
+
+	if !data.AclIpv6IngressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6IngressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.value", data.AclIpv6IngressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv6IngressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6IngressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.value", data.AclIpv6IngressFeatureId.ValueString())
 		}
@@ -1174,34 +1203,42 @@ func (data *ServiceLANVPNInterfaceSVI) fromBody(ctx context.Context, res gjson.R
 		data.Ipv6DhcpHelpers = resultIpv6DhcpHelpers
 	}
 	data.AclIpv4EgressFeatureId = types.StringNull()
-
+	data.AclIpv4EgressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv4AclEgress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv4AclEgress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv4EgressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv4EgressFeatureId = types.StringValue(va.String())
 		}
 	}
 	data.AclIpv4IngressFeatureId = types.StringNull()
-
+	data.AclIpv4IngressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv4AclIngress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv4AclIngress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv4IngressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv4IngressFeatureId = types.StringValue(va.String())
 		}
 	}
 	data.AclIpv6EgressFeatureId = types.StringNull()
-
+	data.AclIpv6EgressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv6AclEgress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv6AclEgress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv6EgressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv6EgressFeatureId = types.StringValue(va.String())
 		}
 	}
 	data.AclIpv6IngressFeatureId = types.StringNull()
-
+	data.AclIpv6IngressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv6AclIngress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv6AclIngress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv6IngressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv6IngressFeatureId = types.StringValue(va.String())
 		}
 	}
