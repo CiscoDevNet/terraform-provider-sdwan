@@ -92,10 +92,14 @@ resource "sdwan_transport_wan_vpn_interface_t1_e1_serial_feature" "example" {
 
 ### Optional
 
-- `acl_ipv4_egress_feature_id` (String)
-- `acl_ipv4_ingress_feature_id` (String)
-- `acl_ipv6_egress_feature_id` (String)
-- `acl_ipv6_ingress_feature_id` (String)
+- `acl_ipv4_egress_feature_id` (String) IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
+- `acl_ipv4_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
+- `acl_ipv4_ingress_feature_id` (String) IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
+- `acl_ipv4_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
+- `acl_ipv6_egress_feature_id` (String) IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
+- `acl_ipv6_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
+- `acl_ipv6_ingress_feature_id` (String) IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
+- `acl_ipv6_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
 - `bandwidth` (Number) Interface bandwidth capacity, in kbps
   - Range: `1`-`200000000`
 - `bandwidth_downstream` (Number) Interface downstream bandwidth capacity, in kbps
