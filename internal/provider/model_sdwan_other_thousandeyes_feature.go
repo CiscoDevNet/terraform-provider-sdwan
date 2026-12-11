@@ -24,6 +24,7 @@ import (
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -42,29 +43,31 @@ type OtherThousandEyes struct {
 }
 
 type OtherThousandEyesVirtualApplication struct {
-	AccountGroupToken            types.String `tfsdk:"account_group_token"`
-	AccountGroupTokenVariable    types.String `tfsdk:"account_group_token_variable"`
-	AccountGroupTokenWo          types.String `tfsdk:"account_group_token_wo"`
-	AccountGroupTokenWoVersion   types.Int64  `tfsdk:"account_group_token_wo_version"`
-	Vpn                          types.Int64  `tfsdk:"vpn"`
-	VpnVariable                  types.String `tfsdk:"vpn_variable"`
-	ManagementIp                 types.String `tfsdk:"management_ip"`
-	ManagementIpVariable         types.String `tfsdk:"management_ip_variable"`
-	ManagementSubnetMask         types.String `tfsdk:"management_subnet_mask"`
-	ManagementSubnetMaskVariable types.String `tfsdk:"management_subnet_mask_variable"`
-	AgentDefaultGateway          types.String `tfsdk:"agent_default_gateway"`
-	AgentDefaultGatewayVariable  types.String `tfsdk:"agent_default_gateway_variable"`
-	NameServerIp                 types.String `tfsdk:"name_server_ip"`
-	NameServerIpVariable         types.String `tfsdk:"name_server_ip_variable"`
-	Hostname                     types.String `tfsdk:"hostname"`
-	HostnameVariable             types.String `tfsdk:"hostname_variable"`
-	ProxyType                    types.String `tfsdk:"proxy_type"`
-	ProxyHost                    types.String `tfsdk:"proxy_host"`
-	ProxyHostVariable            types.String `tfsdk:"proxy_host_variable"`
-	ProxyPort                    types.Int64  `tfsdk:"proxy_port"`
-	ProxyPortVariable            types.String `tfsdk:"proxy_port_variable"`
-	PacUrl                       types.String `tfsdk:"pac_url"`
-	PacUrlVariable               types.String `tfsdk:"pac_url_variable"`
+	AccountGroupToken             types.String `tfsdk:"account_group_token"`
+	AccountGroupTokenVariable     types.String `tfsdk:"account_group_token_variable"`
+	AccountGroupTokenWo           types.String `tfsdk:"account_group_token_wo"`
+	AccountGroupTokenWoVersion    types.Int64  `tfsdk:"account_group_token_wo_version"`
+	Vpn                           types.Int64  `tfsdk:"vpn"`
+	VpnVariable                   types.String `tfsdk:"vpn_variable"`
+	ManagementIp                  types.String `tfsdk:"management_ip"`
+	ManagementIpVariable          types.String `tfsdk:"management_ip_variable"`
+	ManagementSubnetMask          types.String `tfsdk:"management_subnet_mask"`
+	ManagementSubnetMaskVariable  types.String `tfsdk:"management_subnet_mask_variable"`
+	AgentDefaultGateway           types.String `tfsdk:"agent_default_gateway"`
+	AgentDefaultGatewayVariable   types.String `tfsdk:"agent_default_gateway_variable"`
+	NameServerIp                  types.String `tfsdk:"name_server_ip"`
+	NameServerIpVariable          types.String `tfsdk:"name_server_ip_variable"`
+	SecondaryNameServerIp         types.String `tfsdk:"secondary_name_server_ip"`
+	SecondaryNameServerIpVariable types.String `tfsdk:"secondary_name_server_ip_variable"`
+	Hostname                      types.String `tfsdk:"hostname"`
+	HostnameVariable              types.String `tfsdk:"hostname_variable"`
+	ProxyType                     types.String `tfsdk:"proxy_type"`
+	ProxyHost                     types.String `tfsdk:"proxy_host"`
+	ProxyHostVariable             types.String `tfsdk:"proxy_host_variable"`
+	ProxyPort                     types.Int64  `tfsdk:"proxy_port"`
+	ProxyPortVariable             types.String `tfsdk:"proxy_port_variable"`
+	PacUrl                        types.String `tfsdk:"pac_url"`
+	PacUrlVariable                types.String `tfsdk:"pac_url_variable"`
 }
 
 // End of section. //template:end types
@@ -84,7 +87,7 @@ func (data OtherThousandEyes) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data OtherThousandEyes) toBody(ctx context.Context) string {
+func (data OtherThousandEyes) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -117,12 +120,7 @@ func (data OtherThousandEyes) toBody(ctx context.Context) string {
 					itemBody, _ = sjson.Set(itemBody, "vpn.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "vpn.value", item.VpnVariable.ValueString())
 				}
-			} else if item.Vpn.IsNull() {
-				if true {
-					itemBody, _ = sjson.Set(itemBody, "vpn.optionType", "default")
-
-				}
-			} else {
+			} else if !item.Vpn.IsNull() {
 				if true {
 					itemBody, _ = sjson.Set(itemBody, "vpn.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "vpn.value", item.Vpn.ValueInt64())
@@ -179,6 +177,23 @@ func (data OtherThousandEyes) toBody(ctx context.Context) string {
 				if true {
 					itemBody, _ = sjson.Set(itemBody, "nameServer.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "nameServer.value", item.NameServerIp.ValueString())
+				}
+			}
+
+			if !item.SecondaryNameServerIpVariable.IsNull() {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+					itemBody, _ = sjson.Set(itemBody, "nameServer1.optionType", "variable")
+					itemBody, _ = sjson.Set(itemBody, "nameServer1.value", item.SecondaryNameServerIpVariable.ValueString())
+				}
+			} else if item.SecondaryNameServerIp.IsNull() {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+					itemBody, _ = sjson.Set(itemBody, "nameServer1.optionType", "default")
+
+				}
+			} else {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+					itemBody, _ = sjson.Set(itemBody, "nameServer1.optionType", "global")
+					itemBody, _ = sjson.Set(itemBody, "nameServer1.value", item.SecondaryNameServerIp.ValueString())
 				}
 			}
 
@@ -323,6 +338,16 @@ func (data *OtherThousandEyes) fromBody(ctx context.Context, res gjson.Result, f
 					item.NameServerIpVariable = types.StringValue(va.String())
 				} else if t.String() == "global" {
 					item.NameServerIp = types.StringValue(va.String())
+				}
+			}
+			item.SecondaryNameServerIp = types.StringNull()
+			item.SecondaryNameServerIpVariable = types.StringNull()
+			if t := v.Get("nameServer1.optionType"); t.Exists() {
+				va := v.Get("nameServer1.value")
+				if t.String() == "variable" {
+					item.SecondaryNameServerIpVariable = types.StringValue(va.String())
+				} else if t.String() == "global" {
+					item.SecondaryNameServerIp = types.StringValue(va.String())
 				}
 			}
 			item.Hostname = types.StringNull()
