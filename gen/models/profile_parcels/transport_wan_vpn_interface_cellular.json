@@ -4672,118 +4672,466 @@
                             "ipv4AclEgress": {
                                 "description": "ipv4 acl egress",
                                 "type": "object",
-                                "properties": {
-                                    "refId": {
+                                "oneOf": [
+                                    {
                                         "properties": {
                                             "optionType": {
                                                 "type": "string",
                                                 "enum": [
-                                                    "global"
+                                                    "default"
                                                 ]
-                                            },
-                                            "value": {
-                                                "type": "string",
-                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
                                             }
                                         },
                                         "required": [
-                                            "optionType",
-                                            "value"
+                                            "optionType"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "properties": {
+                                            "refId": {
+                                                "oneOf": [
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "default"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "global"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "variable"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                "minLength": 1,
+                                                                "maxLength": 128
+                                                            },
+                                                            "default": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 2048
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "description": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "refId"
                                         ],
                                         "additionalProperties": false
                                     }
-                                },
-                                "required": [
-                                    "refId"
-                                ],
-                                "additionalProperties": false
+                                ]
                             },
                             "ipv4AclIngress": {
                                 "description": "ipv4 acl ingress",
                                 "type": "object",
-                                "properties": {
-                                    "refId": {
+                                "oneOf": [
+                                    {
                                         "properties": {
                                             "optionType": {
                                                 "type": "string",
                                                 "enum": [
-                                                    "global"
+                                                    "default"
                                                 ]
-                                            },
-                                            "value": {
-                                                "type": "string",
-                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
                                             }
                                         },
                                         "required": [
-                                            "optionType",
-                                            "value"
+                                            "optionType"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "properties": {
+                                            "refId": {
+                                                "oneOf": [
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "default"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "global"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "variable"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                "minLength": 1,
+                                                                "maxLength": 128
+                                                            },
+                                                            "default": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 2048
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "description": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "refId"
                                         ],
                                         "additionalProperties": false
                                     }
-                                },
-                                "required": [
-                                    "refId"
-                                ],
-                                "additionalProperties": false
+                                ]
                             },
                             "ipv6AclEgress": {
                                 "description": "ipv6 acl egress",
                                 "type": "object",
-                                "properties": {
-                                    "refId": {
+                                "oneOf": [
+                                    {
                                         "properties": {
                                             "optionType": {
                                                 "type": "string",
                                                 "enum": [
-                                                    "global"
+                                                    "default"
                                                 ]
-                                            },
-                                            "value": {
-                                                "type": "string",
-                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
                                             }
                                         },
                                         "required": [
-                                            "optionType",
-                                            "value"
+                                            "optionType"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "properties": {
+                                            "refId": {
+                                                "oneOf": [
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "default"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "global"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "variable"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                "minLength": 1,
+                                                                "maxLength": 128
+                                                            },
+                                                            "default": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 2048
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "description": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "refId"
                                         ],
                                         "additionalProperties": false
                                     }
-                                },
-                                "required": [
-                                    "refId"
-                                ],
-                                "additionalProperties": false
+                                ]
                             },
                             "ipv6AclIngress": {
                                 "description": "ipv6 acl ingress",
                                 "type": "object",
-                                "properties": {
-                                    "refId": {
+                                "oneOf": [
+                                    {
                                         "properties": {
                                             "optionType": {
                                                 "type": "string",
                                                 "enum": [
-                                                    "global"
+                                                    "default"
                                                 ]
-                                            },
-                                            "value": {
-                                                "type": "string",
-                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
                                             }
                                         },
                                         "required": [
-                                            "optionType",
-                                            "value"
+                                            "optionType"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "properties": {
+                                            "refId": {
+                                                "oneOf": [
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "default"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "global"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "optionType": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "variable"
+                                                                ]
+                                                            },
+                                                            "value": {
+                                                                "type": "string",
+                                                                "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                "minLength": 1,
+                                                                "maxLength": 128
+                                                            },
+                                                            "default": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 2048
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "description": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 128
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            ""
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "optionType",
+                                                            "value"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "refId"
                                         ],
                                         "additionalProperties": false
                                     }
-                                },
-                                "required": [
-                                    "refId"
-                                ],
-                                "additionalProperties": false
+                                ]
                             }
                         },
                         "required": [
@@ -5535,6 +5883,32 @@
                     "ir1101",
                     "ir8340",
                     "ir8100"
+                ],
+                "parcelRefDefinition": [
+                    {
+                        "refIdPath": "data.aclQos.ipv4AclEgress.refId",
+                        "parcelType": [
+                            "ipv4-acl"
+                        ]
+                    },
+                    {
+                        "refIdPath": "data.aclQos.ipv4AclIngress.refId",
+                        "parcelType": [
+                            "ipv4-acl"
+                        ]
+                    },
+                    {
+                        "refIdPath": "data.aclQos.ipv6AclEgress.refId",
+                        "parcelType": [
+                            "ipv6-acl"
+                        ]
+                    },
+                    {
+                        "refIdPath": "data.aclQos.ipv6AclIngress.refId",
+                        "parcelType": [
+                            "ipv6-acl"
+                        ]
+                    }
                 ],
                 "minVManageVersion": "20.18.1"
             },
