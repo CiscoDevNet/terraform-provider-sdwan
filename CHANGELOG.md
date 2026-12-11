@@ -1,3 +1,7 @@
+## 0.12.2 (unreleased)
+
+- Add `acl_ipv4_egress_feature_id_variable`, `acl_ipv4_ingress_feature_id_variable`, `acl_ipv6_egress_feature_id_variable` and `acl_ipv6_ingress_feature_id_variable` attributes to `sdwan_transport_wan_vpn_interface_t1_e1_serial_feature` resource and data source (SD-WAN Manager 20.18.5+). On earlier versions they are not sent
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
