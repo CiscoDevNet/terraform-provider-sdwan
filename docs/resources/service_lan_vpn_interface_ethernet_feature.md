@@ -130,10 +130,14 @@ resource "sdwan_service_lan_vpn_interface_ethernet_feature" "example" {
 
 ### Optional
 
-- `acl_ipv4_egress_policy_id` (String)
-- `acl_ipv4_ingress_policy_id` (String)
-- `acl_ipv6_egress_policy_id` (String)
-- `acl_ipv6_ingress_policy_id` (String)
+- `acl_ipv4_egress_policy_id` (String) IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_policy_id_variable` not being set
+- `acl_ipv4_egress_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_policy_id_variable` not being set
+- `acl_ipv4_ingress_policy_id` (String) IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_policy_id_variable` not being set
+- `acl_ipv4_ingress_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_policy_id_variable` not being set
+- `acl_ipv6_egress_policy_id` (String) IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_policy_id_variable` not being set
+- `acl_ipv6_egress_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_policy_id_variable` not being set
+- `acl_ipv6_ingress_policy_id` (String) IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_policy_id_variable` not being set
+- `acl_ipv6_ingress_policy_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_policy_id_variable` not being set
 - `acl_shaping_rate` (Number) Shaping Rate (Kbps), Attribute conditional on `port_channel_member_interface` not equal to `true`
   - Range: `8`-`100000000`
 - `acl_shaping_rate_variable` (String) Variable name, Attribute conditional on `port_channel_member_interface` not equal to `true`
@@ -264,7 +268,7 @@ resource "sdwan_service_lan_vpn_interface_ethernet_feature" "example" {
 - `shutdown` (Boolean) - Default value: `true`
 - `shutdown_variable` (String) Variable name
 - `speed` (String) Set interface speed, Attribute conditional on `port_channel_interface` not equal to `true`
-  - Choices: `10`, `100`, `1000`, `2500`, `5000`, `10000`, `25000`
+  - Choices: `10`, `100`, `1000`, `2500`, `5000`, `10000`, `25000`, `40000`
 - `speed_variable` (String) Variable name, Attribute conditional on `port_channel_interface` not equal to `true`
 - `static_nats` (Attributes List) static NAT, Attribute conditional on `port_channel_member_interface` not equal to `true` (see [below for nested schema](#nestedatt--static_nats))
 - `tcp_mss` (Number) TCP MSS on SYN packets, in bytes, Attribute conditional on `port_channel_member_interface` not equal to `true`
@@ -338,8 +342,9 @@ Optional:
   - Range: `100`-`40950`
   - Default value: `1000`
 - `timer_variable` (String) Variable name
-- `tloc_pref_change_value` (Number) Timer interval for successive advertisements, in milliseconds
+- `tloc_pref_change_value` (Number) Timer interval for successive advertisements, in milliseconds, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `tloc_pref_change_value_variable` not being set
   - Range: `1`-`4294967295`
+- `tloc_pref_change_value_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `tloc_pref_change_value_variable` not being set
 - `tloc_prefix_change` (Boolean) Timer interval for successive advertisements, in milliseconds
   - Default value: `false`
 - `track_omp` (Boolean) Track OMP status

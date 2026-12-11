@@ -518,28 +518,64 @@ attributes:
           negate: true
   - model_name: refId
     tf_name: acl_ipv4_egress_policy_id
+    description: IPv4 ACL egress feature ID
     data_path: [aclQos, ipv4AclEgress]
     optional: true
     exclude_test: true
     example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+    # acl_ipv4_egress_policy_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
+    conditional_attribute:
+      operator: or
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
+        - name: acl_ipv4_egress_policy_id_variable
+          value: ''
   - model_name: refId
     tf_name: acl_ipv4_ingress_policy_id
+    description: IPv4 ACL ingress feature ID
     data_path: [aclQos, ipv4AclIngress]
     optional: true
     exclude_test: true
     example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+    # acl_ipv4_ingress_policy_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
+    conditional_attribute:
+      operator: or
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
+        - name: acl_ipv4_ingress_policy_id_variable
+          value: ''
   - model_name: refId
     tf_name: acl_ipv6_egress_policy_id
+    description: IPv6 ACL egress feature ID
     data_path: [aclQos, ipv6AclEgress]
     optional: true
     exclude_test: true
     example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+    # acl_ipv6_egress_policy_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
+    conditional_attribute:
+      operator: or
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
+        - name: acl_ipv6_egress_policy_id_variable
+          value: ''
   - model_name: refId
     tf_name: acl_ipv6_ingress_policy_id
+    description: IPv6 ACL ingress feature ID
     data_path: [aclQos, ipv6AclIngress]
     optional: true
     exclude_test: true
     example: 1b270f6d-479b-47e3-ab0b-51bc6811a303
+    # acl_ipv6_ingress_policy_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
+    conditional_attribute:
+      operator: or
+      conditions:
+        - type: MinVersion
+          value: 20.18.5
+        - name: acl_ipv6_ingress_policy_id_variable
+          value: ''
   - model_name: vrrpIpv6
     tf_name: ipv6_vrrps
     conditional_attribute:
@@ -609,6 +645,14 @@ attributes:
       example: true
     - model_name: tlocPrefChangeValue
       example: 100
+      # tloc_pref_change_value_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
+      conditional_attribute:
+        operator: or
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
+          - name: tloc_pref_change_value_variable
+            value: ''
     - model_name: trackingObject
       tf_name: tracking_objects
       attributes:

@@ -629,32 +629,48 @@ func (r *ServiceLANVPNInterfaceEthernetProfileParcelResource) Schema(ctx context
 				Optional:            true,
 			},
 			"acl_ipv4_egress_policy_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_policy_id_variable` not being set").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
+			},
+			"acl_ipv4_egress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_policy_id_variable` not being set").String,
+				Optional:            true,
 			},
 			"acl_ipv4_ingress_policy_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_policy_id_variable` not being set").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
+			},
+			"acl_ipv4_ingress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_policy_id_variable` not being set").String,
+				Optional:            true,
 			},
 			"acl_ipv6_egress_policy_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_policy_id_variable` not being set").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
+			"acl_ipv6_egress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_policy_id_variable` not being set").String,
+				Optional:            true,
+			},
 			"acl_ipv6_ingress_policy_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_policy_id_variable` not being set").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
+			},
+			"acl_ipv6_ingress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_policy_id_variable` not being set").String,
+				Optional:            true,
 			},
 			"ipv6_vrrps": schema.ListNestedAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Enable VRRP Ipv6, Attribute conditional on `port_channel_member_interface` not equal to `true`").String,
@@ -843,11 +859,15 @@ func (r *ServiceLANVPNInterfaceEthernetProfileParcelResource) Schema(ctx context
 							Optional:            true,
 						},
 						"tloc_pref_change_value": schema.Int64Attribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Timer interval for successive advertisements, in milliseconds").AddIntegerRangeDescription(1, 4294967295).String,
+							MarkdownDescription: helpers.NewAttributeDescription("Timer interval for successive advertisements, in milliseconds, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `tloc_pref_change_value_variable` not being set").AddIntegerRangeDescription(1, 4294967295).String,
 							Optional:            true,
 							Validators: []validator.Int64{
 								int64validator.Between(1, 4294967295),
 							},
+						},
+						"tloc_pref_change_value_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `tloc_pref_change_value_variable` not being set").String,
+							Optional:            true,
 						},
 						"tracking_objects": schema.ListNestedAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Tracking object for VRRP configuration").String,
@@ -1019,10 +1039,10 @@ func (r *ServiceLANVPNInterfaceEthernetProfileParcelResource) Schema(ctx context
 				Optional:            true,
 			},
 			"speed": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Set interface speed, Attribute conditional on `port_channel_interface` not equal to `true`").AddStringEnumDescription("10", "100", "1000", "2500", "5000", "10000", "25000").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Set interface speed, Attribute conditional on `port_channel_interface` not equal to `true`").AddStringEnumDescription("10", "100", "1000", "2500", "5000", "10000", "25000", "40000").String,
 				Optional:            true,
 				Validators: []validator.String{
-					stringvalidator.OneOf("10", "100", "1000", "2500", "5000", "10000", "25000"),
+					stringvalidator.OneOf("10", "100", "1000", "2500", "5000", "10000", "25000", "40000"),
 				},
 			},
 			"speed_variable": schema.StringAttribute{
