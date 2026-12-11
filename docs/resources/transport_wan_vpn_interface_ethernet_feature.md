@@ -181,10 +181,14 @@ resource "sdwan_transport_wan_vpn_interface_ethernet_feature" "example" {
 
 ### Optional
 
-- `acl_ipv4_egress_feature_id` (String)
-- `acl_ipv4_ingress_feature_id` (String)
-- `acl_ipv6_egress_feature_id` (String)
-- `acl_ipv6_ingress_feature_id` (String)
+- `acl_ipv4_egress_feature_id` (String) IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
+- `acl_ipv4_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
+- `acl_ipv4_ingress_feature_id` (String) IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
+- `acl_ipv4_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
+- `acl_ipv6_egress_feature_id` (String) IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
+- `acl_ipv6_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
+- `acl_ipv6_ingress_feature_id` (String) IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
+- `acl_ipv6_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
 - `arp_timeout` (Number) Timeout value for dynamically learned ARP entries, <0..2678400> seconds, Attribute conditional on `port_channel_member_interface` not equal to `true`
   - Range: `0`-`2147483`
   - Default value: `1200`
@@ -393,7 +397,7 @@ resource "sdwan_transport_wan_vpn_interface_ethernet_feature" "example" {
 - `shutdown` (Boolean) - Default value: `true`
 - `shutdown_variable` (String) Variable name
 - `speed` (String) Set interface speed, Attribute conditional on `port_channel_interface` not equal to `true`
-  - Choices: `10`, `100`, `1000`, `2500`, `5000`, `10000`, `25000`
+  - Choices: `10`, `100`, `1000`, `2500`, `5000`, `10000`, `25000`, `40000`
 - `speed_variable` (String) Variable name, Attribute conditional on `port_channel_interface` not equal to `true`
 - `static_nat66` (Attributes List) static NAT66, Attribute conditional on `nat_ipv6` equal to `true` (see [below for nested schema](#nestedatt--static_nat66))
 - `static_port_forwards` (Attributes List) Configure Port Forward entries, Attribute conditional on `nat_ipv4` equal to `true` (see [below for nested schema](#nestedatt--static_port_forwards))
