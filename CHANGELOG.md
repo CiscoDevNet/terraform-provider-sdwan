@@ -1,3 +1,9 @@
+## 0.12.2 (unreleased)
+
+- Add `secondary_name_server_ip` and `secondary_name_server_ip_variable` attributes to `virtual_application` of `sdwan_other_thousandeyes_feature` resource and data source (SD-WAN Manager 20.18.5+). On earlier versions they are not sent
+- Update `sdwan_other_thousandeyes_feature` JSON model to 20.18.5 schema: `virtual_application[].management_ip`, `management_subnet_mask` and `agent_default_gateway` also accept `AUTO` (SD-WAN Manager 20.18.5+), and `management_subnet_mask` accepts `255.248.0.0`
+- Fix `sdwan_other_thousandeyes_feature` sending an unset `virtual_application[].vpn` as a default that SD-WAN Manager rejects. It is now omitted: SD-WAN Manager 20.15 accepts that, 20.18.5 requires `vpn` (or `vpn_variable`) to be set
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
