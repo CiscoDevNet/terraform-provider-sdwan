@@ -584,19 +584,35 @@ func (d *TransportWANVPNInterfaceCellularProfileParcelDataSource) Schema(ctx con
 				Computed:            true,
 			},
 			"acl_ipv4_egress_feature_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv4 ACL egress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv4_egress_feature_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"acl_ipv4_ingress_feature_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv4 ACL ingress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv4_ingress_feature_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"acl_ipv6_egress_feature_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv6 ACL egress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv6_egress_feature_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"acl_ipv6_ingress_feature_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv6 ACL ingress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv6_ingress_feature_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"arps": schema.ListNestedAttribute{

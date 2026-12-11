@@ -103,10 +103,14 @@ resource "sdwan_transport_wan_vpn_interface_cellular_feature" "example" {
 
 ### Optional
 
-- `acl_ipv4_egress_feature_id` (String)
-- `acl_ipv4_ingress_feature_id` (String)
-- `acl_ipv6_egress_feature_id` (String)
-- `acl_ipv6_ingress_feature_id` (String)
+- `acl_ipv4_egress_feature_id` (String) IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
+- `acl_ipv4_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
+- `acl_ipv4_ingress_feature_id` (String) IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
+- `acl_ipv4_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
+- `acl_ipv6_egress_feature_id` (String) IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
+- `acl_ipv6_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
+- `acl_ipv6_ingress_feature_id` (String) IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
+- `acl_ipv6_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
 - `arps` (Attributes List) Configure ARP entries (see [below for nested schema](#nestedatt--arps))
 - `bandwidth_downstream` (Number) Interface downstream bandwidth capacity, in kbps
   - Range: `1`-`2147483647`
@@ -232,6 +236,7 @@ resource "sdwan_transport_wan_vpn_interface_cellular_feature" "example" {
 - `tunnel_interface_allow_snmp_variable` (String) Variable name
 - `tunnel_interface_allow_ssh` (Boolean) Allow/Deny SSH
   - Default value: `true`
+  - Default value from SD-WAN Manager version `20.18.5`: `false`
 - `tunnel_interface_allow_ssh_variable` (String) Variable name
 - `tunnel_interface_allow_stun` (Boolean) Allow/Deny STUN
   - Default value: `false`
