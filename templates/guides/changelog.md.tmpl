@@ -7,6 +7,11 @@ description: |-
 
 # Changelog
 
+## 0.12.2 (unreleased)
+
+- Add `acl_ipv4_egress_policy_id_variable`, `acl_ipv4_ingress_policy_id_variable`, `acl_ipv6_egress_policy_id_variable`, `acl_ipv6_ingress_policy_id_variable` and `ipv4_vrrps[].tloc_pref_change_value_variable` attributes to `sdwan_service_lan_vpn_interface_ethernet_feature` resource and data source (SD-WAN Manager 20.18.5+). On earlier versions they are not sent
+- Update `sdwan_service_lan_vpn_interface_ethernet_feature` JSON model to 20.18.5 schema, `speed` accepts `40000`
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group

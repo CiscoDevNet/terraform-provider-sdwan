@@ -503,19 +503,35 @@ func (d *ServiceLANVPNInterfaceEthernetProfileParcelDataSource) Schema(ctx conte
 				Computed:            true,
 			},
 			"acl_ipv4_egress_policy_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv4 ACL egress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv4_egress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"acl_ipv4_ingress_policy_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv4 ACL ingress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv4_ingress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"acl_ipv6_egress_policy_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv6 ACL egress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv6_egress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"acl_ipv6_ingress_policy_id": schema.StringAttribute{
-				MarkdownDescription: "",
+				MarkdownDescription: "IPv6 ACL ingress feature ID",
+				Computed:            true,
+			},
+			"acl_ipv6_ingress_policy_id_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"ipv6_vrrps": schema.ListNestedAttribute{
@@ -661,6 +677,10 @@ func (d *ServiceLANVPNInterfaceEthernetProfileParcelDataSource) Schema(ctx conte
 						},
 						"tloc_pref_change_value": schema.Int64Attribute{
 							MarkdownDescription: "Timer interval for successive advertisements, in milliseconds",
+							Computed:            true,
+						},
+						"tloc_pref_change_value_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"tracking_objects": schema.ListNestedAttribute{
