@@ -35,10 +35,14 @@ data "sdwan_transport_wan_vpn_interface_ethernet_feature" "example" {
 
 ### Read-Only
 
-- `acl_ipv4_egress_feature_id` (String)
-- `acl_ipv4_ingress_feature_id` (String)
-- `acl_ipv6_egress_feature_id` (String)
-- `acl_ipv6_ingress_feature_id` (String)
+- `acl_ipv4_egress_feature_id` (String) IPv4 ACL egress feature ID
+- `acl_ipv4_egress_feature_id_variable` (String) Variable name
+- `acl_ipv4_ingress_feature_id` (String) IPv4 ACL ingress feature ID
+- `acl_ipv4_ingress_feature_id_variable` (String) Variable name
+- `acl_ipv6_egress_feature_id` (String) IPv6 ACL egress feature ID
+- `acl_ipv6_egress_feature_id_variable` (String) Variable name
+- `acl_ipv6_ingress_feature_id` (String) IPv6 ACL ingress feature ID
+- `acl_ipv6_ingress_feature_id_variable` (String) Variable name
 - `arp_timeout` (Number) Timeout value for dynamically learned ARP entries, <0..2678400> seconds
 - `arp_timeout_variable` (String) Variable name
 - `arps` (Attributes List) Configure ARP entries (see [below for nested schema](#nestedatt--arps))

@@ -236,9 +236,13 @@ type TransportWANVPNInterfaceEthernet struct {
 	QosShapingRate                                     types.Int64                                                     `tfsdk:"qos_shaping_rate"`
 	QosShapingRateVariable                             types.String                                                    `tfsdk:"qos_shaping_rate_variable"`
 	AclIpv4EgressFeatureId                             types.String                                                    `tfsdk:"acl_ipv4_egress_feature_id"`
+	AclIpv4EgressFeatureIdVariable                     types.String                                                    `tfsdk:"acl_ipv4_egress_feature_id_variable"`
 	AclIpv4IngressFeatureId                            types.String                                                    `tfsdk:"acl_ipv4_ingress_feature_id"`
+	AclIpv4IngressFeatureIdVariable                    types.String                                                    `tfsdk:"acl_ipv4_ingress_feature_id_variable"`
 	AclIpv6EgressFeatureId                             types.String                                                    `tfsdk:"acl_ipv6_egress_feature_id"`
+	AclIpv6EgressFeatureIdVariable                     types.String                                                    `tfsdk:"acl_ipv6_egress_feature_id_variable"`
 	AclIpv6IngressFeatureId                            types.String                                                    `tfsdk:"acl_ipv6_ingress_feature_id"`
+	AclIpv6IngressFeatureIdVariable                    types.String                                                    `tfsdk:"acl_ipv6_ingress_feature_id_variable"`
 	Arps                                               []TransportWANVPNInterfaceEthernetArps                          `tfsdk:"arps"`
 	EnableSgtPropagation                               types.Bool                                                      `tfsdk:"enable_sgt_propagation"`
 	Propagate                                          types.Bool                                                      `tfsdk:"propagate"`
@@ -2512,26 +2516,46 @@ func (data TransportWANVPNInterfaceEthernet) toBody(ctx context.Context, ver *ve
 			body, _ = sjson.Set(body, path+"aclQos.shapingRate.value", data.QosShapingRate.ValueInt64())
 		}
 	}
-	if !data.AclIpv4EgressFeatureId.IsNull() {
-		if true {
+	if !data.AclIpv4EgressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4EgressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.value", data.AclIpv4EgressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv4EgressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4EgressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclEgress.refId.value", data.AclIpv4EgressFeatureId.ValueString())
 		}
 	}
-	if !data.AclIpv4IngressFeatureId.IsNull() {
-		if true {
+	if !data.AclIpv4IngressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4IngressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.value", data.AclIpv4IngressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv4IngressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv4IngressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv4AclIngress.refId.value", data.AclIpv4IngressFeatureId.ValueString())
 		}
 	}
-	if !data.AclIpv6EgressFeatureId.IsNull() {
-		if true {
+	if !data.AclIpv6EgressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6EgressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.value", data.AclIpv6EgressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv6EgressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6EgressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclEgress.refId.value", data.AclIpv6EgressFeatureId.ValueString())
 		}
 	}
-	if !data.AclIpv6IngressFeatureId.IsNull() {
-		if true {
+	if !data.AclIpv6IngressFeatureIdVariable.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6IngressFeatureIdVariable.IsNull()) {
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.optionType", "variable")
+			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.value", data.AclIpv6IngressFeatureIdVariable.ValueString())
+		}
+	} else if !data.AclIpv6IngressFeatureId.IsNull() {
+		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || data.AclIpv6IngressFeatureIdVariable.IsNull()) {
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"aclQos.ipv6AclIngress.refId.value", data.AclIpv6IngressFeatureId.ValueString())
 		}
@@ -4859,34 +4883,42 @@ func (data *TransportWANVPNInterfaceEthernet) fromBody(ctx context.Context, res 
 		}
 	}
 	data.AclIpv4EgressFeatureId = types.StringNull()
-
+	data.AclIpv4EgressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv4AclEgress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv4AclEgress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv4EgressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv4EgressFeatureId = types.StringValue(va.String())
 		}
 	}
 	data.AclIpv4IngressFeatureId = types.StringNull()
-
+	data.AclIpv4IngressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv4AclIngress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv4AclIngress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv4IngressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv4IngressFeatureId = types.StringValue(va.String())
 		}
 	}
 	data.AclIpv6EgressFeatureId = types.StringNull()
-
+	data.AclIpv6EgressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv6AclEgress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv6AclEgress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv6EgressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv6EgressFeatureId = types.StringValue(va.String())
 		}
 	}
 	data.AclIpv6IngressFeatureId = types.StringNull()
-
+	data.AclIpv6IngressFeatureIdVariable = types.StringNull()
 	if t := res.Get(path + "aclQos.ipv6AclIngress.refId.optionType"); t.Exists() {
 		va := res.Get(path + "aclQos.ipv6AclIngress.refId.value")
-		if t.String() == "global" {
+		if t.String() == "variable" {
+			data.AclIpv6IngressFeatureIdVariable = types.StringValue(va.String())
+		} else if t.String() == "global" {
 			data.AclIpv6IngressFeatureId = types.StringValue(va.String())
 		}
 	}
