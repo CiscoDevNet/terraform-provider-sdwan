@@ -19,7 +19,11 @@ package provider
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net/url"
+	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -124,7 +128,7 @@ func (r *ConfigurationGroupDevicesResource) Schema(ctx context.Context, req reso
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
 									"value": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable value. For a variable used as a route policy reference in a service or transport feature (a `*route_policy_id_variable` or `redistribution_policy_id_variable` attribute of an OSPF, OSPFv3, BGP, service EIGRP or service LAN VPN feature), set the route policy name; the provider sends the ID of the route policy with that name in the same feature profile").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable value. For a variable that SD-WAN Manager marks as a reference to another feature (from SD-WAN Manager 20.18.5, e.g. a `*route_policy_id_variable` attribute), set the name of the referenced feature, e.g. the route policy name; the provider sends its ID").String,
 										Optional:            true,
 									},
 									"list_value": schema.ListAttribute{
@@ -235,8 +239,8 @@ func (r *ConfigurationGroupDevicesResource) Create(ctx context.Context, req reso
 
 	// Set device variables
 	if len(plan.Devices) > 0 && plan.hasConfigGroupDeviceVariables(ctx) {
-		varTypes := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
-		withIDs, err := r.withReferenceIDs(ctx, plan)
+		varTypes, refs := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
+		withIDs, err := withReferenceIDs(plan, refs, r.referenceParcels())
 		if err != nil {
 			addReferenceVariablesError(&resp.Diagnostics, err)
 			r.disassociateDevices(ctx, newDevices, &resp.Diagnostics) // not the adopted ones
@@ -287,21 +291,24 @@ func (r *ConfigurationGroupDevicesResource) adoptedPriorState(ctx context.Contex
 	}
 	// Encrypted values can't be compared and keep the planned value (as in Read).
 	prior.fromBodyConfigGroupDeviceVariables(ctx, res, &plan)
-	if err := r.withReferenceNames(ctx, &prior, &plan); err != nil {
+	if err := r.withReferenceNames(ctx, &prior, &plan, false); err != nil {
 		return nil, nil, err
 	}
 	return &prior, helpers.EncryptedVariables(res, adopted), nil
 }
 
-// getDeviceVariableTypes fetches the variable schema from the API and extracts type information
-func (r *ConfigurationGroupDevicesResource) getDeviceVariableTypes(ctx context.Context, configGroupId string) map[string]string {
+// getDeviceVariableTypes reads the variable schema of the configuration group. It returns the value
+// type of each variable and, for the variables SD-WAN Manager marks as parcel references (from
+// 20.18.5, e.g. a route policy set by a device variable), the parcels they can reference.
+func (r *ConfigurationGroupDevicesResource) getDeviceVariableTypes(ctx context.Context, configGroupId string) (map[string]string, map[string][]referenceTarget) {
 	varTypes := make(map[string]string)
+	refs := make(map[string][]referenceTarget)
 
 	path := fmt.Sprintf("/v1/config-group/%v/device/variables/schema", configGroupId)
 	res, err := r.client.Get(path)
 	if err != nil {
 		tflog.Debug(ctx, fmt.Sprintf("Failed to fetch variable schema: %s", err))
-		return varTypes
+		return varTypes, refs
 	}
 
 	for _, item := range res.Array() {
@@ -324,12 +331,199 @@ func (r *ConfigurationGroupDevicesResource) getDeviceVariableTypes(ctx context.C
 					}
 					varTypes[varName.String()] = typeStr
 				}
+				varSchema.Get("properties.metadata.paths").ForEach(func(_, path gjson.Result) bool {
+					if !path.Get("isParcelReference").Bool() {
+						return true
+					}
+					for _, parcelType := range path.Get("parcelReferenceType").Array() {
+						target := referenceTarget{path.Get("profile_type").String(), path.Get("profileId").String(), path.Get("profile_name").String(), parcelType.String()}
+						if !slices.Contains(refs[varName.String()], target) {
+							refs[varName.String()] = append(refs[varName.String()], target)
+						}
+					}
+					return true
+				})
 				return true
 			})
 		}
 	}
 
-	return varTypes
+	return varTypes, refs
+}
+
+var uuidRegex = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
+
+// isUUID reports whether s is a UUID, the format of SD-WAN Manager parcel IDs.
+func isUUID(s string) bool {
+	return uuidRegex.MatchString(s)
+}
+
+// referenceTarget is a feature profile and the type of parcel in it that a reference variable
+// names, e.g. the route policies of a service profile.
+type referenceTarget struct {
+	profileType, profileId, profileName, parcelType string
+}
+
+func (t referenceTarget) String() string {
+	return fmt.Sprintf("%s in %s profile %q", t.parcelType, t.profileType, t.profileName)
+}
+
+// referenceLookupError is a failure to read the Manager while resolving reference variables, as
+// opposed to a variable value that can't be resolved.
+type referenceLookupError struct{ err error }
+
+func (e referenceLookupError) Error() string { return e.err.Error() }
+func (e referenceLookupError) Unwrap() error { return e.err }
+
+// referenceParcels returns a function listing the parcels of a reference target, {"parcelId",
+// "payload": {"name"}}, that reads each target from the Manager only once.
+func (r *ConfigurationGroupDevicesResource) referenceParcels() func(referenceTarget) ([]gjson.Result, error) {
+	lists := make(map[referenceTarget][]gjson.Result)
+	return func(target referenceTarget) ([]gjson.Result, error) {
+		if list, ok := lists[target]; ok {
+			return list, nil
+		}
+		path := fmt.Sprintf("/v1/feature-profile/sdwan/%s/%s/%s", target.profileType, url.QueryEscape(target.profileId), target.parcelType)
+		res, err := r.client.Get(path)
+		if err != nil {
+			return nil, referenceLookupError{fmt.Errorf("failed to retrieve %s: %s, %s", path, err, res.String())}
+		}
+		lists[target] = res.Get("data").Array()
+		return lists[target], nil
+	}
+}
+
+// referenceID returns the ID of the parcel named value among the targets of a reference variable.
+// The name must match exactly one parcel.
+func referenceID(variable, value string, targets []referenceTarget, parcels func(referenceTarget) ([]gjson.Result, error)) (string, error) {
+	var ids, names, places []string
+	for _, target := range targets {
+		list, err := parcels(target)
+		if err != nil {
+			return "", err
+		}
+		for _, parcel := range list {
+			if name := parcel.Get("payload.name").String(); name == value {
+				ids = append(ids, parcel.Get("parcelId").String())
+			} else {
+				names = append(names, name)
+			}
+		}
+		places = append(places, target.String())
+	}
+	switch len(ids) {
+	case 1:
+		return ids[0], nil
+	case 0:
+		slices.Sort(names)
+		return "", fmt.Errorf("device variable %q has value %q, which is not the name of a %s; available: %s", variable, value, strings.Join(places, " or "), strings.Join(slices.Compact(names), ", "))
+	default:
+		return "", fmt.Errorf("device variable %q has value %q, which is the name of %d parcels (%s); the name must be unique", variable, value, len(ids), strings.Join(places, " or "))
+	}
+}
+
+// referenceName returns the name of the parcel with ID value among the targets of a reference
+// variable, or value when no parcel has that ID.
+func referenceName(value string, targets []referenceTarget, parcels func(referenceTarget) ([]gjson.Result, error)) (string, error) {
+	for _, target := range targets {
+		list, err := parcels(target)
+		if err != nil {
+			return "", err
+		}
+		for _, parcel := range list {
+			if parcel.Get("parcelId").String() == value {
+				return parcel.Get("payload.name").String(), nil
+			}
+		}
+	}
+	return value, nil
+}
+
+// withReferenceIDs returns a copy of data where the value of each reference variable that is a
+// parcel name is replaced by the parcel's ID, as the Manager requires. Values that are already IDs
+// and variables that are not references are unchanged and cost no request. Values that can't be
+// resolved are kept and reported in the error.
+func withReferenceIDs(data ConfigurationGroupDevices, refs map[string][]referenceTarget, parcels func(referenceTarget) ([]gjson.Result, error)) (ConfigurationGroupDevices, error) {
+	out := data
+	out.Devices = make([]ConfigurationGroupDevicesDevices, len(data.Devices))
+	var errs []error
+	for i, device := range data.Devices {
+		device.Variables = slices.Clone(device.Variables)
+		for j, variable := range device.Variables {
+			targets, value := refs[variable.Name.ValueString()], variable.Value.ValueString()
+			if len(targets) == 0 || variable.Value.IsNull() || variable.Value.IsUnknown() || isUUID(value) {
+				continue
+			}
+			id, err := referenceID(variable.Name.ValueString(), value, targets, parcels)
+			if err != nil {
+				errs = append(errs, fmt.Errorf("device %s: %w", device.Id.ValueString(), err))
+				continue
+			}
+			device.Variables[j].Value = types.StringValue(id)
+		}
+		out.Devices[i] = device
+	}
+	return out, errors.Join(errs...)
+}
+
+// withReferenceNames replaces in data, read from the Manager, a parcel ID by the parcel's name
+// where original (the state or plan) holds a name for that variable. Nothing is read otherwise.
+// On import there is no state or plan yet, so every reference ID is replaced, as the configuration
+// usually names the parcels.
+func (r *ConfigurationGroupDevicesResource) withReferenceNames(ctx context.Context, data *ConfigurationGroupDevices, original *ConfigurationGroupDevices, importing bool) error {
+	originalValue := func(deviceId, name string) string {
+		for _, device := range original.Devices {
+			if device.Id.ValueString() == deviceId {
+				for _, variable := range device.Variables {
+					if variable.Name.ValueString() == name {
+						return variable.Value.ValueString()
+					}
+				}
+			}
+		}
+		return ""
+	}
+	needsName := func(deviceId string, variable ConfigurationGroupDevicesDevicesVariables) bool {
+		value := variable.Value.ValueString()
+		if importing {
+			return isUUID(value)
+		}
+		name := originalValue(deviceId, variable.Name.ValueString())
+		return isUUID(value) && name != "" && name != value && !isUUID(name)
+	}
+
+	if (original == nil && !importing) || !slices.ContainsFunc(data.Devices, func(device ConfigurationGroupDevicesDevices) bool {
+		return slices.ContainsFunc(device.Variables, func(variable ConfigurationGroupDevicesDevicesVariables) bool {
+			return needsName(device.Id.ValueString(), variable)
+		})
+	}) {
+		return nil
+	}
+	_, refs := r.getDeviceVariableTypes(ctx, data.ConfigurationGroupId.ValueString())
+	parcels := r.referenceParcels()
+	for i, device := range data.Devices {
+		for j, variable := range device.Variables {
+			if targets := refs[variable.Name.ValueString()]; len(targets) > 0 && needsName(device.Id.ValueString(), variable) {
+				name, err := referenceName(variable.Value.ValueString(), targets, parcels)
+				if err != nil {
+					return err
+				}
+				data.Devices[i].Variables[j].Value = types.StringValue(name)
+			}
+		}
+	}
+	return nil
+}
+
+// addReferenceVariablesError reports a failure of withReferenceIDs: a Manager read failure as a
+// client error, a value that can't be resolved as invalid device variables.
+func addReferenceVariablesError(diags *diag.Diagnostics, err error) {
+	var lookup referenceLookupError
+	if errors.As(err, &lookup) {
+		diags.AddError("Client Error", fmt.Sprintf("Failed to read the parcels referenced by device variables: %s", err))
+		return
+	}
+	diags.AddError("Invalid Device Variables", fmt.Sprintf("Failed to resolve reference device variables: %s", err))
 }
 
 // disassociateDevices disassociates all of this resource's own devices from the configuration group.
@@ -529,6 +723,11 @@ func (r *ConfigurationGroupDevicesResource) Read(ctx context.Context, req resour
 	associateRes := res
 	state.fromBodyConfigGroupDevices(ctx, res)
 
+	imp, diags := helpers.IsFlagImporting(ctx, req)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
+		return
+	}
+
 	// Read config group device variables (fromBody only updates devices we own)
 	var variablesRes sdwan.Res
 	if len(state.Devices) > 0 {
@@ -542,7 +741,7 @@ func (r *ConfigurationGroupDevicesResource) Read(ctx context.Context, req resour
 			return
 		}
 		state.fromBodyConfigGroupDeviceVariables(ctx, res, &oldState)
-		if err := r.withReferenceNames(ctx, &state, &oldState); err != nil {
+		if err := r.withReferenceNames(ctx, &state, &oldState, imp); err != nil {
 			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to resolve reference device variables: %s", err))
 			return
 		}
@@ -570,10 +769,6 @@ func (r *ConfigurationGroupDevicesResource) Read(ctx context.Context, req resour
 		}
 	}
 
-	imp, diags := helpers.IsFlagImporting(ctx, req)
-	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
-		return
-	}
 	importEncrypted, diags := helpers.GetImportEncrypted(ctx, req.Private)
 	resp.Diagnostics.Append(diags...)
 	if imp {
@@ -778,13 +973,20 @@ func (r *ConfigurationGroupDevicesResource) Update(ctx context.Context, req reso
 	}
 
 	// Update device variables
+	deployPlan := plan
 	if len(plan.Devices) > 0 && plan.hasConfigGroupDeviceVariables(ctx) {
-		varTypes := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
-		withIDs, err := r.withReferenceIDs(ctx, plan)
+		varTypes, refs := r.getDeviceVariableTypes(ctx, plan.ConfigurationGroupId.ValueString())
+		parcels := r.referenceParcels()
+		withIDs, err := withReferenceIDs(plan, refs, parcels)
 		if err != nil {
 			addReferenceVariablesError(&resp.Diagnostics, err)
 			return
 		}
+		// A reference variable can hold the parcel's name or its ID, so the deploy compares IDs: a
+		// change between a name and its ID (e.g. right after an import) doesn't redeploy the device.
+		// A state value that no longer resolves is kept, so it counts as a change.
+		deployPlan = withIDs
+		deployState, _ = withReferenceIDs(deployState, refs, parcels)
 		body := withIDs.toBodyConfigGroupDeviceVariables(ctx, varTypes)
 		path := fmt.Sprintf("/v1/config-group/%v/device/variables/", plan.ConfigurationGroupId.ValueString())
 		res, err = r.client.Put(path, body)
@@ -798,7 +1000,7 @@ func (r *ConfigurationGroupDevicesResource) Update(ctx context.Context, req reso
 	importEncrypted, diags := helpers.GetImportEncrypted(ctx, req.Private)
 	resp.Diagnostics.Append(diags...)
 	if len(plan.Devices) > 0 {
-		r.Deploy(ctx, plan, &deployState, associated, importEncrypted, &resp.Diagnostics)
+		r.Deploy(ctx, deployPlan, &deployState, associated, importEncrypted, &resp.Diagnostics)
 	}
 	// From here the state holds the config values, so the import exception is used up.
 	resp.Diagnostics.Append(helpers.SetImportEncrypted(ctx, resp.Private, nil)...)

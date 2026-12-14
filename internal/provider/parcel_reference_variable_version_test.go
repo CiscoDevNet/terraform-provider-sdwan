@@ -26,9 +26,9 @@ import (
 	"github.com/tidwall/gjson"
 )
 
-// Route policy references (refId) accept a device variable from SD-WAN Manager 20.18.5. On older
+// Parcel references (refId), such as route policies, accept a device variable from SD-WAN Manager 20.18.5. On older
 // Managers the variable must not be sent; the global ID is sent on every version.
-func TestRoutePolicyVariableVersion(t *testing.T) {
+func TestParcelReferenceVariableVersion(t *testing.T) {
 	tests := []struct {
 		name       string
 		manager    string
