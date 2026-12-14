@@ -166,11 +166,11 @@ func (r *ServiceAppQoEProfileParcelResource) Schema(ctx context.Context, req res
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
 									"address": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("IP Address, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("IP Address").String,
 										Optional:            true,
 									},
 									"address_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 								},

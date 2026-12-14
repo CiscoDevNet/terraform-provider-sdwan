@@ -50,6 +50,7 @@ attribute:
   id: bool(required=False) # Set to true if the attribute is part of the ID
   reference: bool(required=False) # Indicates that the attribute is being used in the url path
   variable: bool(required=False) # Indicates that this attribute can be provided as a feature template or profile parcel variable
+  variable_min_version: str(required=False) # Minimum SD-WAN Manager version for the "<attr>_variable" twin only; the attribute itself stays ungated. Below it the variable is not sent
   mandatory: bool(required=False) # Set to true if the attribute is mandatory
   ignore_mandatory: bool(required=False) # Set to true if schema mandatory value should be ignored
   optional: bool(required=False) # Set to true if the attribute is optional

@@ -128,15 +128,7 @@ attributes:
           - model_name: address
             id: true
             example: 192.168.2.2
-            description: Address Variable references require Manager 20.18.5 or later
-            conditional_attribute:
-              operator: or
-              conditions:
-                - type: MinVersion
-                  value: 20.18.5
-                - name: address
-                  value: ''
-                  negate: true
+            variable_min_version: 20.18.5
   - model_name: appqoe
     tf_name: forwarder_service_contexts
     data_path: [forwarder, serviceContext]
