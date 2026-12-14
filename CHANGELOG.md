@@ -1,3 +1,7 @@
+## 0.12.2 (unreleased)
+
+- Update `sdwan_topology_custom_control_feature` JSON model to 20.18.5 schema (no behavioral changes). SD-WAN Manager 20.18.5 rejects a `set` affinity action in `sequences` when the target uses outbound sites, outbound hierarchy UUIDs or an outbound site rule
+
 ## 0.12.1
 
 - Add `wan/vpn/interface/dsl-ipoe` to the allowed `parcel_type` values of `topology_devices.unsupported_features` in `sdwan_configuration_group`, so a `sdwan_transport_wan_vpn_interface_dsl_ipoe_feature` can be excluded from one device of a dual device configuration group
