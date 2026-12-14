@@ -2451,7 +2451,199 @@
               }
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "target": {
+                  "properties": {
+                    "outboundSites": {
+                      "properties": {
+                        "value": {
+                          "type": "array",
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "outboundSites"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ]
+            },
+            "then": {
+              "type": "object",
+              "properties": {
+                "sequences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "set": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "affinity": {
+                                    "not": {
+                                      "description": "Affinity action cannot be configured when custom control policy target uses outbound sites."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "target": {
+                  "properties": {
+                    "outboundHierarchyUuid": {
+                      "properties": {
+                        "value": {
+                          "type": "array",
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "outboundHierarchyUuid"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ]
+            },
+            "then": {
+              "type": "object",
+              "properties": {
+                "sequences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "set": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "affinity": {
+                                    "not": {
+                                      "description": "Affinity action cannot be configured when custom control policy target uses outbound hierarchy."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "target": {
+                  "properties": {
+                    "outboundSiteRule": {
+                      "properties": {
+                        "ruleId": {
+                          "properties": {
+                            "value": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "ruleId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "outboundSiteRule"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ]
+            },
+            "then": {
+              "type": "object",
+              "properties": {
+                "sequences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "set": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "affinity": {
+                                    "not": {
+                                      "description": "Affinity action cannot be configured when custom control policy target uses outbound site rule."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "metadata": {
         "minVManageVersion": "20.18.1"
@@ -2645,12 +2837,6 @@
                         "preference": {
                           "optionType": "global",
                           "value": 123
-                        }
-                      },
-                      {
-                        "affinity": {
-                          "optionType": "global",
-                          "value": 12
                         }
                       },
                       {
