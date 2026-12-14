@@ -295,8 +295,8 @@ func TestReferenceVariablesToIDs(t *testing.T) {
 	r, requests := referenceServer(t, lists)
 	_, refs := r.getDeviceVariableTypes(context.Background(), "cg-id")
 
-	out, err := r.withReferenceIDs(referenceDevices(map[string]string{
-		"host_name": "router1", "rp_ospf": "RP1", "rp_bgp": "RP2", "rp_tr": "TRP1", "acl": "ACL1"}), refs)
+	out, err := withReferenceIDs(referenceDevices(map[string]string{
+		"host_name": "router1", "rp_ospf": "RP1", "rp_bgp": "RP2", "rp_tr": "TRP1", "acl": "ACL1"}), refs, r.referenceParcels())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -311,7 +311,7 @@ func TestReferenceVariablesToIDs(t *testing.T) {
 
 	// IDs and variables that are not references are sent unchanged, without listing anything.
 	r, requests = referenceServer(t, lists)
-	out, err = r.withReferenceIDs(referenceDevices(map[string]string{"host_name": "RP1", "rp_ospf": refRP2}), refs)
+	out, err = withReferenceIDs(referenceDevices(map[string]string{"host_name": "RP1", "rp_ospf": refRP2}), refs, r.referenceParcels())
 	if got := referenceValues(out); err != nil || got["host_name"] != "RP1" || got["rp_ospf"] != refRP2 || len(requests) != 0 {
 		t.Errorf("got %v, %v and %d requests; want the values unchanged and no request", got, err, len(requests))
 	}
@@ -333,7 +333,7 @@ func TestReferenceVariablesToIDsErrors(t *testing.T) {
 		}
 		r, _ := referenceServer(t, lists)
 		_, refs := r.getDeviceVariableTypes(context.Background(), "cg-id")
-		_, err := r.withReferenceIDs(referenceDevices(map[string]string{"rp_ospf": c.value}), refs)
+		_, err := withReferenceIDs(referenceDevices(map[string]string{"rp_ospf": c.value}), refs, r.referenceParcels())
 		var lookup referenceLookupError
 		if err == nil || !strings.Contains(err.Error(), c.want) || errors.As(err, &lookup) != c.lookup {
 			t.Errorf("%s: got %v, want an error containing %q (lookup error: %v)", c.name, err, c.want, c.lookup)
@@ -350,7 +350,7 @@ func TestReferenceVariablesToNames(t *testing.T) {
 	// The state holds names: the IDs read from the Manager become names again.
 	r, _ := referenceServer(t, lists)
 	data := read()
-	if err := r.withReferenceNames(context.Background(), &data, &ConfigurationGroupDevices{Devices: referenceDevices(map[string]string{"rp_ospf": "RP1", "rp_bgp": "RP2"}).Devices}); err != nil {
+	if err := r.withReferenceNames(context.Background(), &data, &ConfigurationGroupDevices{Devices: referenceDevices(map[string]string{"rp_ospf": "RP1", "rp_bgp": "RP2"}).Devices}, false); err != nil {
 		t.Fatal(err)
 	}
 	if got := referenceValues(data); got["rp_ospf"] != "RP1" || got["rp_bgp"] != "RP2" || got["host_name"] != "router1" {
@@ -361,8 +361,48 @@ func TestReferenceVariablesToNames(t *testing.T) {
 	for _, original := range []*ConfigurationGroupDevices{nil, {}, {Devices: referenceDevices(map[string]string{"rp_ospf": refRP1}).Devices}} {
 		r, requests := referenceServer(t, lists)
 		data := read()
-		if err := r.withReferenceNames(context.Background(), &data, original); err != nil || referenceValues(data)["rp_ospf"] != refRP1 || len(requests) != 0 {
+		if err := r.withReferenceNames(context.Background(), &data, original, false); err != nil || referenceValues(data)["rp_ospf"] != refRP1 || len(requests) != 0 {
 			t.Errorf("original %v: got %v, %v and %d requests; want the ID kept and no request", original, referenceValues(data), err, len(requests))
+		}
+	}
+}
+
+func TestReferenceVariablesToNamesOnImport(t *testing.T) {
+	// On import there is no state: every reference ID becomes a name, other values are kept.
+	r, _ := referenceServer(t, map[string]string{spRoutePolicies: referenceList(refRP1, "RP1", refRP2, "RP2")})
+	data := referenceDevices(map[string]string{"host_name": refRP1, "rp_ospf": refRP1, "rp_bgp": refRP2})
+	if err := r.withReferenceNames(context.Background(), &data, &ConfigurationGroupDevices{}, true); err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"host_name": refRP1, "rp_ospf": "RP1", "rp_bgp": "RP2"}
+	if got := referenceValues(data); !maps.Equal(got, want) {
+		t.Errorf("got %v, want %v", got, want)
+	}
+}
+
+func TestReferenceVariablesDeployCompare(t *testing.T) {
+	// Update compares IDs for the deploy, so a name and its ID are the same value, and another
+	// policy, or a name that no longer resolves, is a change.
+	r, _ := referenceServer(t, map[string]string{spRoutePolicies: referenceList(refRP1, "RP1", refRP2, "RP2")})
+	_, refs := r.getDeviceVariableTypes(context.Background(), "cg-id")
+	cases := []struct {
+		name, plan, state string
+		deploy            bool
+	}{
+		{"name in plan, ID in state", "RP1", refRP1, false},
+		{"ID in plan, name in state", refRP1, "RP1", false},
+		{"other policy", "RP2", refRP1, true},
+		{"state name no longer resolves", "RP1", "GONE", true},
+	}
+	for _, c := range cases {
+		parcels := r.referenceParcels()
+		plan, err := withReferenceIDs(referenceDevices(map[string]string{"host_name": "router1", "rp_ospf": c.plan}), refs, parcels)
+		if err != nil {
+			t.Fatal(err)
+		}
+		state, _ := withReferenceIDs(referenceDevices(map[string]string{"host_name": "router1", "rp_ospf": c.state}), refs, parcels)
+		if got := len(plan.getUpdatedDevices(context.Background(), &state)) > 0; got != c.deploy {
+			t.Errorf("%s: deploy %v, want %v", c.name, got, c.deploy)
 		}
 	}
 }
