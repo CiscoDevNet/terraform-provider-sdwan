@@ -256,3 +256,124 @@ func testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_all() string 
 }
 
 // End of section. //template:end testAccConfigAll
+
+// The ACL and TLOC preference change value variables are only sent to SD-WAN Manager 20.18.5 and later,
+// on earlier versions they are left out of the payload, so this test needs a 20.18.5 Manager.
+func TestAccSdwanServiceLANVPNInterfaceEthernetProfileParcelVariables(t *testing.T) {
+	if os.Getenv("SDWAN_2018") == "" {
+		t.Skip("skipping test, set environment variable SDWAN_2018")
+	}
+	const res = "sdwan_service_lan_vpn_interface_ethernet_feature.test"
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSdwanServiceLANVPNInterfaceEthernetPrerequisitesProfileParcelConfig + testAccSdwanServiceLANVPNInterfaceEthernetAclPrerequisitesConfig + testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_variables(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(res, "acl_ipv4_egress_policy_id_variable", "{{acl_ipv4_egress}}"),
+					resource.TestCheckResourceAttr(res, "acl_ipv4_ingress_policy_id_variable", "{{acl_ipv4_ingress}}"),
+					resource.TestCheckResourceAttr(res, "acl_ipv6_egress_policy_id_variable", "{{acl_ipv6_egress}}"),
+					resource.TestCheckResourceAttr(res, "acl_ipv6_ingress_policy_id_variable", "{{acl_ipv6_ingress}}"),
+					resource.TestCheckResourceAttr(res, "ipv4_vrrps.0.tloc_pref_change_value_variable", "{{tloc_pref_change_value}}"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_egress_policy_id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_ingress_policy_id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_egress_policy_id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_ingress_policy_id"),
+					resource.TestCheckNoResourceAttr(res, "ipv4_vrrps.0.tloc_pref_change_value"),
+				),
+			},
+			{
+				Config: testAccSdwanServiceLANVPNInterfaceEthernetPrerequisitesProfileParcelConfig + testAccSdwanServiceLANVPNInterfaceEthernetAclPrerequisitesConfig + testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_globals(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrPair(res, "acl_ipv4_egress_policy_id", "sdwan_service_ipv4_acl_feature.test", "id"),
+					resource.TestCheckResourceAttrPair(res, "acl_ipv4_ingress_policy_id", "sdwan_service_ipv4_acl_feature.test", "id"),
+					resource.TestCheckResourceAttrPair(res, "acl_ipv6_egress_policy_id", "sdwan_service_ipv6_acl_feature.test", "id"),
+					resource.TestCheckResourceAttrPair(res, "acl_ipv6_ingress_policy_id", "sdwan_service_ipv6_acl_feature.test", "id"),
+					resource.TestCheckResourceAttr(res, "ipv4_vrrps.0.tloc_pref_change_value", "100"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_egress_policy_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_ingress_policy_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_egress_policy_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_ingress_policy_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "ipv4_vrrps.0.tloc_pref_change_value_variable"),
+				),
+			},
+		},
+	})
+}
+
+const testAccSdwanServiceLANVPNInterfaceEthernetAclPrerequisitesConfig = `
+resource "sdwan_service_ipv4_acl_feature" "test" {
+  name               = "TF_TEST_ACL_IPV4"
+  feature_profile_id = sdwan_service_feature_profile.test.id
+  default_action     = "drop"
+  sequences = [{
+    sequence_id   = 1
+    sequence_name = "AccessControlList1"
+    match_entries = [{
+      dscps = [16]
+    }]
+    actions = [{
+      accept_set_dscp = 60
+    }]
+  }]
+}
+
+resource "sdwan_service_ipv6_acl_feature" "test" {
+  name               = "TF_TEST_ACL_IPV6"
+  feature_profile_id = sdwan_service_feature_profile.test.id
+  default_action     = "drop"
+  sequences = [{
+    sequence_id   = 1
+    sequence_name = "AccessControlList1"
+    match_entries = [{
+      next_header = 10
+    }]
+    actions = [{
+      accept_traffic_class = 10
+    }]
+  }]
+}
+`
+
+func testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_vrrpACL(acl, tloc string) string {
+	config := `resource "sdwan_service_lan_vpn_interface_ethernet_feature" "test" {` + "\n"
+	config += ` name = "TF_TEST_VAR"` + "\n"
+	config += ` description = "Terraform integration test"` + "\n"
+	config += `	feature_profile_id = sdwan_service_feature_profile.test.id` + "\n"
+	config += `	service_lan_vpn_feature_id = sdwan_service_lan_vpn_feature.test.id` + "\n"
+	config += `	interface_name = "GigabitEthernet3"` + "\n"
+	config += `	ipv4_address_type = "static"` + "\n"
+	config += `	ipv4_address = "1.2.3.4"` + "\n"
+	config += `	ipv4_subnet_mask = "0.0.0.0"` + "\n"
+	config += acl
+	config += `	ipv4_vrrps = [{` + "\n"
+	config += `	  group_id = 1` + "\n"
+	config += `	  priority = 100` + "\n"
+	config += `	  timer = 1000` + "\n"
+	config += `	  track_omp = false` + "\n"
+	config += `	  address = "1.2.3.4"` + "\n"
+	config += `	  tloc_prefix_change = true` + "\n"
+	config += tloc
+	config += `	}]` + "\n"
+	config += `}` + "\n"
+	return config
+}
+
+func testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_variables() string {
+	acl := `	acl_ipv4_egress_policy_id_variable = "{{acl_ipv4_egress}}"` + "\n"
+	acl += `	acl_ipv4_ingress_policy_id_variable = "{{acl_ipv4_ingress}}"` + "\n"
+	acl += `	acl_ipv6_egress_policy_id_variable = "{{acl_ipv6_egress}}"` + "\n"
+	acl += `	acl_ipv6_ingress_policy_id_variable = "{{acl_ipv6_ingress}}"` + "\n"
+	tloc := `	  tloc_pref_change_value_variable = "{{tloc_pref_change_value}}"` + "\n"
+	return testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_vrrpACL(acl, tloc)
+}
+
+func testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_globals() string {
+	acl := `	acl_ipv4_egress_policy_id = sdwan_service_ipv4_acl_feature.test.id` + "\n"
+	acl += `	acl_ipv4_ingress_policy_id = sdwan_service_ipv4_acl_feature.test.id` + "\n"
+	acl += `	acl_ipv6_egress_policy_id = sdwan_service_ipv6_acl_feature.test.id` + "\n"
+	acl += `	acl_ipv6_ingress_policy_id = sdwan_service_ipv6_acl_feature.test.id` + "\n"
+	tloc := `	  tloc_pref_change_value = 100` + "\n"
+	return testAccSdwanServiceLANVPNInterfaceEthernetProfileParcelConfig_vrrpACL(acl, tloc)
+}
