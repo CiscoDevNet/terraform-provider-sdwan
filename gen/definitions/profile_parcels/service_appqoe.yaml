@@ -128,6 +128,7 @@ attributes:
           - model_name: address
             id: true
             example: 192.168.2.2
+            variable_min_version: 20.18.5
   - model_name: appqoe
     tf_name: forwarder_service_contexts
     data_path: [forwarder, serviceContext]

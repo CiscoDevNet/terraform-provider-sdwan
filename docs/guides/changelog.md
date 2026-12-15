@@ -12,6 +12,8 @@ description: |-
 - Add `secondary_name_server_ip` and `secondary_name_server_ip_variable` attributes to `virtual_application` of `sdwan_other_thousandeyes_feature` resource and data source (SD-WAN Manager 20.18.5+). On earlier versions they are not sent
 - Update `sdwan_other_thousandeyes_feature` JSON model to 20.18.5 schema: `virtual_application[].management_ip`, `management_subnet_mask` and `agent_default_gateway` also accept `AUTO` (SD-WAN Manager 20.18.5+), and `management_subnet_mask` accepts `255.248.0.0`
 - Fix `sdwan_other_thousandeyes_feature` sending an unset `virtual_application[].vpn` as a default that SD-WAN Manager rejects. It is now omitted: SD-WAN Manager 20.15 accepts that, 20.18.5 requires `vpn` (or `vpn_variable`) to be set
+- Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
+- Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 
 ## 0.12.1
 
