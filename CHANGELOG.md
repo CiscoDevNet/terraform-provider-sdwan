@@ -1,6 +1,6 @@
 ## 0.12.2 (unreleased)
 
-- Add `network_tunnel_group_name` and `network_tunnel_group_name_variable` attributes to `sdwan_sse_cisco_feature` resource and data source (Network Tunnel Group name, SD-WAN Manager 20.18.5+). They are only sent to Managers running 20.18.5 or later
+- Add `network_tunnel_group_name` and `network_tunnel_group_name_variable` attributes to `sdwan_sse_cisco_feature` resource and data source (Network Tunnel Group name, SD-WAN Manager 20.18.5+). They are only sent to Managers running 20.18.5 or later. `network_tunnel_group_name` only accepts `auto`, a custom name is rejected by SD-WAN Manager and has to be set with `network_tunnel_group_name_variable`
 - Update `sdwan_sse_cisco_feature` JSON model to 20.18.5 schema, `trackers[].endpoint_api_url` now also accepts URLs with a port
 - Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
 - Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version

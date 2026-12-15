@@ -362,8 +362,11 @@ func (r *SSECiscoProfileParcelResource) Schema(ctx context.Context, req resource
 				Optional:            true,
 			},
 			"network_tunnel_group_name": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Network Tunnel Group Name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").AddDefaultValueDescription("auto").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Network Tunnel Group Name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").AddStringEnumDescription("auto").AddDefaultValueDescription("auto").String,
 				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.OneOf("auto"),
+				},
 			},
 			"network_tunnel_group_name_variable": schema.StringAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,

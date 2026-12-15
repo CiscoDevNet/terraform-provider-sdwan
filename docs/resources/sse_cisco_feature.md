@@ -72,6 +72,7 @@ resource "sdwan_sse_cisco_feature" "example" {
   - Default value: `false`
 - `description` (String) The description of the Feature
 - `network_tunnel_group_name` (String) Network Tunnel Group Name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
+  - Choices: `auto`
   - Default value: `auto`
 - `network_tunnel_group_name_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
 - `region_variable` (String) Variable name
