@@ -245,9 +245,9 @@ Optional:
 - `pre_shared_secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Use preshared key to authenticate IKE peer
   - Only one of `pre_shared_secret`, `pre_shared_secret_variable` and `pre_shared_secret_wo` can be set.
 - `pre_shared_secret_wo_version` (Number) Rotation trigger for `pre_shared_secret_wo`. Increment this integer whenever the write-only value changes so that Terraform sends the new secret. The value is stored in state; the secret is not.
-- `shutdown` (Boolean) Administrative state, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set
+- `shutdown` (Boolean) Administrative state
   - Default value: `false`
-- `shutdown_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set
+- `shutdown_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
 - `tcp_mss_adjust` (Number) TCP MSS on SYN packets, in bytes
   - Range: `500`-`1460`
 - `tcp_mss_adjust_variable` (String) Variable name

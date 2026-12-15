@@ -270,17 +270,17 @@ func (data SSEZscaler) toBody(ctx context.Context, ver *version.Version) string 
 			}
 
 			if !item.ShutdownVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || item.ShutdownVariable.IsNull()) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "shutdown.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "shutdown.value", item.ShutdownVariable.ValueString())
 				}
 			} else if item.Shutdown.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || item.ShutdownVariable.IsNull()) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "shutdown.optionType", "default")
 					itemBody, _ = sjson.Set(itemBody, "shutdown.value", false)
 				}
 			} else {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || item.ShutdownVariable.IsNull()) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "shutdown.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "shutdown.value", item.Shutdown.ValueBool())
 				}

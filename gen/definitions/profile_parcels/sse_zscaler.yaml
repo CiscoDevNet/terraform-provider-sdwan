@@ -40,15 +40,7 @@ attributes:
       description: Administrative state
       default_value_present: true
       exclude_test: true
-      # shutdown_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted,
-      # while shutdown (or its default) is still sent
-      conditional_attribute:
-        operator: or
-        conditions:
-          - type: MinVersion
-            value: 20.18.5
-          - name: shutdown_variable
-            value: ''
+      variable_min_version: 20.18.5
     - model_name: description
       tf_name: interface_description
       description: Interface description

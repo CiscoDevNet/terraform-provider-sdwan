@@ -116,11 +116,11 @@ func (r *SSEZscalerProfileParcelResource) Schema(ctx context.Context, req resour
 							Optional:            true,
 						},
 						"shutdown": schema.BoolAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Administrative state, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set").AddDefaultValueDescription("false").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Administrative state").AddDefaultValueDescription("false").String,
 							Optional:            true,
 						},
 						"shutdown_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `shutdown_variable` not being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"interface_description": schema.StringAttribute{
