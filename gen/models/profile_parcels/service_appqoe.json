@@ -316,7 +316,7 @@
                                                                         "oneOf": [
                                                                             {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)(\\.(?!$)|$)){4}$"
+                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
                                                                             },
                                                                             {
                                                                                 "type": "string",
@@ -349,7 +349,7 @@
                                                                         "oneOf": [
                                                                             {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)(\\.(?!$)|$)){4}$"
+                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
                                                                             },
                                                                             {
                                                                                 "type": "string",
@@ -515,13 +515,51 @@
                                                                         "oneOf": [
                                                                             {
                                                                                 "type": "string",
-                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)(\\.(?!$)|$)){4}$"
+                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
                                                                             },
                                                                             {
                                                                                 "type": "string",
                                                                                 "format": "ipv6"
                                                                             }
                                                                         ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "optionType",
+                                                                    "value"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "properties": {
+                                                                    "optionType": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "variable"
+                                                                        ]
+                                                                    },
+                                                                    "value": {
+                                                                        "type": "string",
+                                                                        "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                        "minLength": 1,
+                                                                        "maxLength": 128
+                                                                    },
+                                                                    "default": {
+                                                                        "oneOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                                                                            },
+                                                                            {
+                                                                                "type": "string",
+                                                                                "format": "ipv6"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "description": {
+                                                                        "minLength": 1,
+                                                                        "type": "string",
+                                                                        "maxLength": 128
                                                                     }
                                                                 },
                                                                 "required": [
@@ -544,51 +582,7 @@
                                         "name"
                                     ],
                                     "additionalProperties": false
-                                },
-                                "oneOf": [
-                                    {
-                                        "if": {
-                                            "items": {
-                                                "properties": {
-                                                    "serviceNode": {
-                                                        "items": {
-                                                            "properties": {
-                                                                "address": {
-                                                                    "properties": {
-                                                                        "value": {
-                                                                            "type": "string",
-                                                                            "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)(\\.(?!$)|$)){4}$"
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        },
-                                        "else": {
-                                            "items": {
-                                                "properties": {
-                                                    "serviceNode": {
-                                                        "items": {
-                                                            "properties": {
-                                                                "address": {
-                                                                    "properties": {
-                                                                        "value": {
-                                                                            "type": "string",
-                                                                            "format": "ipv6"
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                ]
+                                }
                             },
                             "serviceContext": {
                                 "description": "Service Context",
@@ -830,7 +824,7 @@
                                                             "properties": {
                                                                 "address": {
                                                                     "properties": {
-                                                                        "objectType": {
+                                                                        "optionType": {
                                                                             "type": "string",
                                                                             "enum": [
                                                                                 "global"
@@ -838,7 +832,7 @@
                                                                         },
                                                                         "value": {
                                                                             "type": "string",
-                                                                            "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)(\\.(?!$)|$)){4}$"
+                                                                            "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
                                                                         }
                                                                     }
                                                                 }
@@ -862,12 +856,58 @@
                                                         "items": {
                                                             "properties": {
                                                                 "address": {
-                                                                    "properties": {
-                                                                        "value": {
-                                                                            "type": "string",
-                                                                            "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)(\\.(?!$)|$)){4}$"
+                                                                    "oneOf": [
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "global"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "variable"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 128
+                                                                                },
+                                                                                "default": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 2048
+                                                                                },
+                                                                                "description": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 128
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
                                                                         }
-                                                                    }
+                                                                    ]
                                                                 }
                                                             }
                                                         }
@@ -892,7 +932,7 @@
                                                             "properties": {
                                                                 "address": {
                                                                     "properties": {
-                                                                        "objectType": {
+                                                                        "optionType": {
                                                                             "type": "string",
                                                                             "enum": [
                                                                                 "global"
@@ -924,12 +964,296 @@
                                                         "items": {
                                                             "properties": {
                                                                 "address": {
+                                                                    "oneOf": [
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "global"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "format": "ipv6"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "variable"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 128
+                                                                                },
+                                                                                "default": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 2048
+                                                                                },
+                                                                                "description": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 128
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "serviceNodeGroup"
+                                    ]
+                                }
+                            },
+                            {
+                                "if": {
+                                    "properties": {
+                                        "serviceNodeGroup": {
+                                            "contains": {
+                                                "properties": {
+                                                    "serviceNode": {
+                                                        "contains": {
+                                                            "properties": {
+                                                                "address": {
                                                                     "properties": {
+                                                                        "optionType": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "global"
+                                                                            ]
+                                                                        },
+                                                                        "value": {
+                                                                            "type": "string",
+                                                                            "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "optionType",
+                                                                        "value"
+                                                                    ],
+                                                                    "additionalProperties": false
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "address"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "serviceNode"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "serviceNodeGroup"
+                                    ]
+                                },
+                                "then": {
+                                    "properties": {
+                                        "serviceNodeGroup": {
+                                            "items": {
+                                                "properties": {
+                                                    "serviceNode": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "address": {
+                                                                    "oneOf": [
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "global"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "variable"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 128
+                                                                                },
+                                                                                "default": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 2048
+                                                                                },
+                                                                                "description": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 128
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "serviceNodeGroup"
+                                    ]
+                                }
+                            },
+                            {
+                                "if": {
+                                    "properties": {
+                                        "serviceNodeGroup": {
+                                            "contains": {
+                                                "properties": {
+                                                    "serviceNode": {
+                                                        "contains": {
+                                                            "properties": {
+                                                                "address": {
+                                                                    "properties": {
+                                                                        "optionType": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "global"
+                                                                            ]
+                                                                        },
                                                                         "value": {
                                                                             "type": "string",
                                                                             "format": "ipv6"
                                                                         }
-                                                                    }
+                                                                    },
+                                                                    "required": [
+                                                                        "optionType",
+                                                                        "value"
+                                                                    ],
+                                                                    "additionalProperties": false
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "address"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "serviceNode"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "serviceNodeGroup"
+                                    ]
+                                },
+                                "then": {
+                                    "properties": {
+                                        "serviceNodeGroup": {
+                                            "items": {
+                                                "properties": {
+                                                    "serviceNode": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "address": {
+                                                                    "oneOf": [
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "global"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "format": "ipv6"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "properties": {
+                                                                                "optionType": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "variable"
+                                                                                    ]
+                                                                                },
+                                                                                "value": {
+                                                                                    "type": "string",
+                                                                                    "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                                                                    "minLength": 1,
+                                                                                    "maxLength": 128
+                                                                                },
+                                                                                "default": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 2048
+                                                                                },
+                                                                                "description": {
+                                                                                    "minLength": 1,
+                                                                                    "type": "string",
+                                                                                    "maxLength": 128
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "optionType",
+                                                                                "value"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        }
+                                                                    ]
                                                                 }
                                                             }
                                                         }
@@ -1523,12 +1847,21 @@
                     "vedge-ISR1100-4GLTENA-XE",
                     "vedge-C1131-8PLTEPW",
                     "vedge-C8500-12X4QC",
+                    "vedge-C8530-12X4QC",
                     "vedge-C8570-G2",
                     "vedge-C1121X-8PLTEP",
                     "vedge-C8200-1N-4T",
                     "vedge-C1121X-8P",
                     "vedge-C1131X-8PW",
                     "vedge-C8300-1N1S-4T2X",
+                    "vedge-C8230E-8TM2X",
+                    "vedge-C8231-G2",
+                    "vedge-C8230X-8M2X",
+                    "vedge-C8235-G2",
+                    "vedge-C8230-1N-2M2X",
+                    "vedge-C8231-E-G2",
+                    "vedge-C8230X-1N-2M2X",
+                    "vedge-C8235-E-G2",
                     "vedge-C8300-2N2S-6T",
                     "vedge-C1131-8PW",
                     "vedge-ISR1100X-6G-XE",
@@ -1541,6 +1874,7 @@
                     "vedge-ISRv",
                     "vedge-C8500-20X6C",
                     "vedge-C8500-12X",
+                    "vedge-C8530-12X",
                     "vedge-C8550-G2",
                     "vedge-C1127X-8PMLTEP",
                     "vedge-CSR-1000v",
@@ -1551,6 +1885,10 @@
                     "vedge-ISR1100-6G-XE",
                     "vedge-C8300-2N2S-4T2X",
                     "vedge-C1131X-8PLTEPW",
+                    "vedge-C8131X-1C-8T2S",
+                    "vedge-C8151-G2",
+                    "vedge-C8131X-1C-8P2S",
+                    "vedge-C8161-G2",
                     "vedge-C1127X-8PLTEP",
                     "vedge-ASR-1001-X",
                     "vedge-ISR-4461",
@@ -1565,13 +1903,22 @@
                     "vedge-ISR1100-4G-XE",
                     "vedge-C1161X-8P",
                     "vedge-C8500L-8S4X",
+                    "vedge-C8530L-8S8X4Y",
                     "vedge-C8475-G2",
                     "vedge-C1161X-8PLTEP",
-                    "vedge-ISR1100X-4G-XE",
+                    "vedge-C8530L-8S2X2Y",
+                    "vedge-C8455-G2",
+                    "vedge-C8330-1N1S-4M2X",
                     "vedge-C8375-E-G2",
-                    "vedge-C8455-G2"
+                    "vedge-C8330-6TM4SX",
+                    "vedge-C8330-6TM4X",
+                    "vedge-C8351-G2",
+                    "vedge-C8330X-6TM4SX",
+                    "vedge-C8330X-6TM4X",
+                    "vedge-C8355-G2",
+                    "vedge-ISR1100X-4G-XE"
                 ],
-                "minVManageVersion": "20.15.1"
+                "minVManageVersion": "20.18.3"
             },
             "documentation": {
                 "description": "This is the documentation for request schema for appqoe profile feature",

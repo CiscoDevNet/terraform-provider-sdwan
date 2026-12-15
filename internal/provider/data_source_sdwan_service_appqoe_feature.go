@@ -151,6 +151,10 @@ func (d *ServiceAppQoEProfileParcelDataSource) Schema(ctx context.Context, req d
 										MarkdownDescription: "IP Address",
 										Computed:            true,
 									},
+									"address_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+										Computed:            true,
+									},
 								},
 							},
 						},
