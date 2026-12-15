@@ -2,6 +2,8 @@
 
 - Add `acl_ipv4_egress_policy_id_variable`, `acl_ipv4_ingress_policy_id_variable`, `acl_ipv6_egress_policy_id_variable`, `acl_ipv6_ingress_policy_id_variable` and `ipv4_vrrps[].tloc_pref_change_value_variable` attributes to `sdwan_service_lan_vpn_interface_ethernet_feature` resource and data source (SD-WAN Manager 20.18.5+). On earlier versions they are not sent
 - Update `sdwan_service_lan_vpn_interface_ethernet_feature` JSON model to 20.18.5 schema, `speed` accepts `40000`
+- Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
+- Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 
 ## 0.12.1
 

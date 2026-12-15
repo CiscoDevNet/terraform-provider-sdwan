@@ -112,3 +112,52 @@ func testAccSdwanServiceAppQoEProfileParcelConfig_all() string {
 }
 
 // End of section. //template:end testAccConfigAll
+
+// Verifies the service node address can be given as a variable, accepted by SD-WAN Manager 20.18.5 and later.
+func TestAccSdwanServiceAppQoEProfileParcelServiceNodeAddressVariable(t *testing.T) {
+	if os.Getenv("SDWAN_2015") == "" || os.Getenv("SDWAN_2018") == "" {
+		t.Skip("skipping test, set environment variables SDWAN_2015 and SDWAN_2018")
+	}
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSdwanServiceAppQoEPrerequisitesProfileParcelConfig + testAccSdwanServiceAppQoEProfileParcelConfig_serviceNodeAddressVariable(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet("sdwan_service_appqoe_feature.test", "id"),
+					resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_node_groups.0.service_nodes.0.address_variable", "{{service_node_address_var1}}"),
+					resource.TestCheckNoResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_node_groups.0.service_nodes.0.address"),
+				),
+			},
+		},
+	})
+}
+
+func testAccSdwanServiceAppQoEProfileParcelConfig_serviceNodeAddressVariable() string {
+	config := `resource "sdwan_service_appqoe_feature" "test" {` + "\n"
+	config += ` name = "TF_TEST_SN_ADDR_VAR"` + "\n"
+	config += ` description = "Terraform integration test"` + "\n"
+	config += `	feature_profile_id = sdwan_service_feature_profile.test.id` + "\n"
+	config += `	appqoe_device_role = "forwarder"` + "\n"
+	config += `	forwarder_controller_groups = [{` + "\n"
+	config += `	  appnav_controllers = [{` + "\n"
+	config += `		address = "192.168.2.1"` + "\n"
+	config += `		vpn = 1` + "\n"
+	config += `	}]` + "\n"
+	config += `	}]` + "\n"
+	config += `	forwarder_service_node_groups = [{` + "\n"
+	config += `	  service_nodes = [{` + "\n"
+	config += `		address_variable = "{{service_node_address_var1}}"` + "\n"
+	config += `	}]` + "\n"
+	config += `	}]` + "\n"
+	config += `	forwarder_service_contexts = [{` + "\n"
+	config += `	  appnav_controller_group = "ACG-APPQOE"` + "\n"
+	config += `	  service_node_group = "SNG-APPQOE"` + "\n"
+	config += `	  service_node_groups = ["SNG-APPQOE"]` + "\n"
+	config += `	  enable = true` + "\n"
+	config += `	  vpn = 0` + "\n"
+	config += `	}]` + "\n"
+	config += `}` + "\n"
+	return config
+}
