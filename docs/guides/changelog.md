@@ -11,6 +11,8 @@ description: |-
 
 - Add `acl_ipv4_egress_feature_id_variable`, `acl_ipv4_ingress_feature_id_variable`, `acl_ipv6_egress_feature_id_variable` and `acl_ipv6_ingress_feature_id_variable` attributes to `sdwan_transport_wan_vpn_interface_cellular_feature` resource and data source (SD-WAN Manager 20.18.5+). On earlier versions they are not sent
 - Update `sdwan_transport_wan_vpn_interface_cellular_feature` JSON model to 20.18.5 schema. The documented default of `tunnel_interface_allow_ssh` is `false` from SD-WAN Manager 20.18.5 (`true` before); it is still not sent when unset
+- Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
+- Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 
 ## 0.12.1
 
