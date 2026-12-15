@@ -1394,47 +1394,47 @@ func (r *TransportWANVPNInterfaceEthernetProfileParcelResource) Schema(ctx conte
 				Optional:            true,
 			},
 			"acl_ipv4_egress_feature_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv4 ACL egress feature ID").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
 			"acl_ipv4_egress_feature_id_variable": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 				Optional:            true,
 			},
 			"acl_ipv4_ingress_feature_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv4 ACL ingress feature ID").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
 			"acl_ipv4_ingress_feature_id_variable": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 				Optional:            true,
 			},
 			"acl_ipv6_egress_feature_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv6 ACL egress feature ID").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
 			"acl_ipv6_egress_feature_id_variable": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 				Optional:            true,
 			},
 			"acl_ipv6_ingress_feature_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("IPv6 ACL ingress feature ID").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
 			"acl_ipv6_ingress_feature_id_variable": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 				Optional:            true,
 			},
 			"arps": schema.ListNestedAttribute{

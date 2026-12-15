@@ -1174,14 +1174,7 @@ attributes:
     ignore_mandatory: true
     example: f6dd22c8-0b4f-496c-9a0b-6813d1f8b8ac
     test_value: sdwan_transport_ipv4_acl_feature.test.id
-    # acl_ipv4_egress_feature_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
-    conditional_attribute:
-      operator: or
-      conditions:
-        - type: MinVersion
-          value: 20.18.5
-        - name: acl_ipv4_egress_feature_id_variable
-          value: ''
+    variable_min_version: 20.18.5
   - model_name: refId
     tf_name: acl_ipv4_ingress_feature_id
     description: IPv4 ACL ingress feature ID
@@ -1190,14 +1183,7 @@ attributes:
     exclude_test: true
     ignore_mandatory: true
     example: f6dd22c8-0b4f-496c-9a0b-6813d1f8b8ac
-    # acl_ipv4_ingress_feature_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
-    conditional_attribute:
-      operator: or
-      conditions:
-        - type: MinVersion
-          value: 20.18.5
-        - name: acl_ipv4_ingress_feature_id_variable
-          value: ''
+    variable_min_version: 20.18.5
   - model_name: refId
     tf_name: acl_ipv6_egress_feature_id
     description: IPv6 ACL egress feature ID
@@ -1206,14 +1192,7 @@ attributes:
     exclude_test: true
     ignore_mandatory: true
     example: f6dd22c8-0b4f-496c-9a0b-6813d1f8b8ac
-    # acl_ipv6_egress_feature_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
-    conditional_attribute:
-      operator: or
-      conditions:
-        - type: MinVersion
-          value: 20.18.5
-        - name: acl_ipv6_egress_feature_id_variable
-          value: ''
+    variable_min_version: 20.18.5
   - model_name: refId
     tf_name: acl_ipv6_ingress_feature_id
     description: IPv6 ACL ingress feature ID
@@ -1222,14 +1201,7 @@ attributes:
     ignore_mandatory: true
     example: f6dd22c8-0b4f-496c-9a0b-6813d1f8b8ac
     test_value: sdwan_transport_ipv6_acl_feature.test.id
-    # acl_ipv6_ingress_feature_id_variable requires SD-WAN Manager 20.18.5 or later; on earlier versions it is omitted
-    conditional_attribute:
-      operator: or
-      conditions:
-        - type: MinVersion
-          value: 20.18.5
-        - name: acl_ipv6_ingress_feature_id_variable
-          value: ''
+    variable_min_version: 20.18.5
   - model_name: arp
     tf_name: arps
     attributes:

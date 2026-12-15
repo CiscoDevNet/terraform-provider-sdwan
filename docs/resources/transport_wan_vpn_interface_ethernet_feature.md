@@ -181,14 +181,14 @@ resource "sdwan_transport_wan_vpn_interface_ethernet_feature" "example" {
 
 ### Optional
 
-- `acl_ipv4_egress_feature_id` (String) IPv4 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
-- `acl_ipv4_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_egress_feature_id_variable` not being set
-- `acl_ipv4_ingress_feature_id` (String) IPv4 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
-- `acl_ipv4_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv4_ingress_feature_id_variable` not being set
-- `acl_ipv6_egress_feature_id` (String) IPv6 ACL egress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
-- `acl_ipv6_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_egress_feature_id_variable` not being set
-- `acl_ipv6_ingress_feature_id` (String) IPv6 ACL ingress feature ID, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
-- `acl_ipv6_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `acl_ipv6_ingress_feature_id_variable` not being set
+- `acl_ipv4_egress_feature_id` (String) IPv4 ACL egress feature ID
+- `acl_ipv4_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
+- `acl_ipv4_ingress_feature_id` (String) IPv4 ACL ingress feature ID
+- `acl_ipv4_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
+- `acl_ipv6_egress_feature_id` (String) IPv6 ACL egress feature ID
+- `acl_ipv6_egress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
+- `acl_ipv6_ingress_feature_id` (String) IPv6 ACL ingress feature ID
+- `acl_ipv6_ingress_feature_id_variable` (String) Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher
 - `arp_timeout` (Number) Timeout value for dynamically learned ARP entries, <0..2678400> seconds, Attribute conditional on `port_channel_member_interface` not equal to `true`
   - Range: `0`-`2147483`
   - Default value: `1200`
