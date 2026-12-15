@@ -7,6 +7,11 @@ description: |-
 
 # Changelog
 
+## 0.12.2 (unreleased)
+
+- Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
+- Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
+
 ## 0.12.1
 
 - Add `_variable` attributes for route policy references (device-specific route policy, SD-WAN Manager 20.18.5+; only sent to Managers running 20.18.5 or later): `sdwan_service_routing_bgp_feature` and `sdwan_transport_routing_bgp_feature` (`ipv4_neighbors[].address_families[]` and `ipv6_neighbors[].address_families[]` `in_route_policy_id_variable` and `out_route_policy_id_variable`, `ipv4_table_map_route_policy_id_variable`, `ipv6_table_map_route_policy_id_variable`, `ipv4_redistributes[].route_policy_id_variable`, `ipv6_redistributes[].route_policy_id_variable`), `sdwan_service_routing_eigrp_feature` (`route_policy_id_variable` and `redistributes[].route_policy_id_variable`), `sdwan_service_lan_vpn_feature` (`advertise_omp_ipv4s[]`, `advertise_omp_ipv6s[]`, `route_leak_from_global_vpns[]`, `route_leak_to_global_vpns[]` and `route_leak_from_other_services[]` `route_policy_id_variable`, and their `redistributions[].redistribution_policy_id_variable`), `sdwan_transport_routing_ospf_feature`, `sdwan_transport_routing_ospfv3_ipv4_feature` and `sdwan_transport_routing_ospfv3_ipv6_feature` (`route_policy_id_variable` and `redistributes[].route_policy_id_variable`)

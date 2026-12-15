@@ -301,6 +301,7 @@ type YamlConfigAttribute struct {
 	AlwaysIncludeParent     bool                           `yaml:"always_include_parent"`
 	Attributes              []YamlConfigAttribute          `yaml:"attributes"`
 	ConditionalAttribute    YamlConfigConditionalAttribute `yaml:"conditional_attribute"`
+	VariableMinVersion      string                         `yaml:"variable_min_version"`
 	ConditionalListLength   string                         `yaml:"conditional_list_length"`
 	QueryParam              bool                           `yaml:"query_param"`
 	NoAugmentConfig         bool                           `yaml:"no_augment_config"`
@@ -580,12 +581,24 @@ func resolveConditionTfOnly(attributes []YamlConfigAttribute) {
 	}
 }
 
+// VariableConditional returns the condition guarding the "_variable" twin of an attribute:
+// variable_min_version when set (a single MinVersion condition), otherwise the attribute own conditional_attribute.
+func VariableConditional(attr YamlConfigAttribute) YamlConfigConditionalAttribute {
+	if attr.VariableMinVersion != "" {
+		return YamlConfigConditionalAttribute{Conditions: []YamlConfigCondition{{Type: "MinVersion", Value: attr.VariableMinVersion}}}
+	}
+	return attr.ConditionalAttribute
+}
+
 // HasMinVersionCondition recursively checks if any attribute in the list (or nested attributes)
 // has a conditional_attribute with a condition of type "MinVersion", or version_defaults:
 // both need the Manager version in toBody.
 func HasMinVersionCondition(attributes []YamlConfigAttribute) bool {
 	for _, attr := range attributes {
 		if len(attr.VersionDefaults) > 0 {
+			return true
+		}
+		if attr.VariableMinVersion != "" {
 			return true
 		}
 		for _, cond := range attr.ConditionalAttribute.Conditions {
@@ -1103,6 +1116,7 @@ var functions = template.FuncMap{
 	"buildConditionalLogic":            BuildConditionalLogic,
 	"buildConditionalDescription":      BuildConditionalDescription,
 	"hasMinVersionCondition":           HasMinVersionCondition,
+	"variableConditional": VariableConditional,
 	"defaultValueExpr":                 DefaultValueExpr,
 	"hasStringValidator":               HasStringValidator,
 	"hasRegexpValidator":               HasRegexpValidator,
