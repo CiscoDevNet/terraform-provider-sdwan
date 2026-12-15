@@ -10,6 +10,8 @@ description: |-
 ## 0.12.2 (unreleased)
 
 - Add `address_variable` attribute to `radius_groups[].servers` and `tacacs_groups[].servers` of `sdwan_system_aaa_feature` resource and data source (device-specific server address, SD-WAN Manager 20.18.5+). On earlier versions it is not sent
+- Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
+- Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 
 ## 0.12.1
 
