@@ -492,25 +492,25 @@ func (r *ServiceRoutingBGPProfileParcelResource) Schema(ctx context.Context, req
 										Optional:            true,
 									},
 									"in_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either in_route_policy_id or in_route_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"in_route_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 									"out_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either out_route_policy_id or out_route_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"out_route_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 								},
@@ -780,25 +780,25 @@ func (r *ServiceRoutingBGPProfileParcelResource) Schema(ctx context.Context, req
 										Optional:            true,
 									},
 									"in_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either in_route_policy_id or in_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either in_route_policy_id or in_route_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"in_route_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `in_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 									"out_route_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either out_route_policy_id or out_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either out_route_policy_id or out_route_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"out_route_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `out_route_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 								},
@@ -903,14 +903,14 @@ func (r *ServiceRoutingBGPProfileParcelResource) Schema(ctx context.Context, req
 				Optional:            true,
 			},
 			"ipv4_table_map_route_policy_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Set either ipv4_table_map_route_policy_id or ipv4_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv4_table_map_route_policy_id` being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Set either ipv4_table_map_route_policy_id or ipv4_table_map_route_policy_id_variable, not both").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
 			"ipv4_table_map_route_policy_id_variable": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv4_table_map_route_policy_id` being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 				Optional:            true,
 			},
 			"ipv4_table_map_filter": schema.BoolAttribute{
@@ -941,14 +941,14 @@ func (r *ServiceRoutingBGPProfileParcelResource) Schema(ctx context.Context, req
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"translate_rib_metric": schema.BoolAttribute{
@@ -1059,14 +1059,14 @@ func (r *ServiceRoutingBGPProfileParcelResource) Schema(ctx context.Context, req
 				Optional:            true,
 			},
 			"ipv6_table_map_route_policy_id": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Set either ipv6_table_map_route_policy_id or ipv6_table_map_route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv6_table_map_route_policy_id` being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Set either ipv6_table_map_route_policy_id or ipv6_table_map_route_policy_id_variable, not both").String,
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 				},
 			},
 			"ipv6_table_map_route_policy_id_variable": schema.StringAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `ipv6_table_map_route_policy_id` being set").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 				Optional:            true,
 			},
 			"ipv6_table_map_filter": schema.BoolAttribute{
@@ -1097,14 +1097,14 @@ func (r *ServiceRoutingBGPProfileParcelResource) Schema(ctx context.Context, req
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"translate_rib_metric": schema.BoolAttribute{

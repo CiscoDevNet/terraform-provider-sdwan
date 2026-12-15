@@ -226,14 +226,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"prefixes": schema.ListNestedAttribute{
@@ -304,14 +304,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"protocol_sub_type": schema.StringAttribute{
@@ -1130,14 +1130,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"redistributions": schema.ListNestedAttribute{
@@ -1160,14 +1160,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 										Optional:            true,
 									},
 									"redistribution_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either redistribution_policy_id or redistribution_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"redistribution_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 								},
@@ -1193,14 +1193,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"redistributions": schema.ListNestedAttribute{
@@ -1223,14 +1223,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 										Optional:            true,
 									},
 									"redistribution_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either redistribution_policy_id or redistribution_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"redistribution_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 								},
@@ -1267,14 +1267,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 							Optional:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set either route_policy_id or route_policy_id_variable, not both").String,
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 							},
 						},
 						"route_policy_id_variable": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `route_policy_id` being set").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
 						},
 						"redistributions": schema.ListNestedAttribute{
@@ -1297,14 +1297,14 @@ func (r *ServiceLANVPNProfileParcelResource) Schema(ctx context.Context, req res
 										Optional:            true,
 									},
 									"redistribution_policy_id": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set either redistribution_policy_id or redistribution_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set either redistribution_policy_id or redistribution_policy_id_variable, not both").String,
 										Optional:            true,
 										Validators: []validator.String{
 											stringvalidator.RegexMatches(regexp.MustCompile(`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`), ""),
 										},
 									},
 									"redistribution_policy_id_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `redistribution_policy_id` being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 								},

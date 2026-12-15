@@ -572,12 +572,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -662,12 +662,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1667,12 +1667,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1695,12 +1695,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 					}
 
 					if !childItem.RedistributionPolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyIdVariable.ValueString())
 						}
 					} else if !childItem.RedistributionPolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyId.ValueString())
 						}
@@ -1729,12 +1729,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1757,12 +1757,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 					}
 
 					if !childItem.RedistributionPolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyIdVariable.ValueString())
 						}
 					} else if !childItem.RedistributionPolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyId.ValueString())
 						}
@@ -1803,12 +1803,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1831,12 +1831,12 @@ func (data ServiceLANVPN) toBody(ctx context.Context, ver *version.Version) stri
 					}
 
 					if !childItem.RedistributionPolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyIdVariable.ValueString())
 						}
 					} else if !childItem.RedistributionPolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.RedistributionPolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "policy.refId.value", childItem.RedistributionPolicyId.ValueString())
 						}

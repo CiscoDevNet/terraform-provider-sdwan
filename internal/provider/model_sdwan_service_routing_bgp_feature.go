@@ -928,24 +928,24 @@ func (data ServiceRoutingBGP) toBody(ctx context.Context, ver *version.Version) 
 					}
 
 					if !childItem.InRoutePolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyIdVariable.ValueString())
 						}
 					} else if !childItem.InRoutePolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyId.ValueString())
 						}
 					}
 
 					if !childItem.OutRoutePolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyIdVariable.ValueString())
 						}
 					} else if !childItem.OutRoutePolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyId.ValueString())
 						}
@@ -1336,24 +1336,24 @@ func (data ServiceRoutingBGP) toBody(ctx context.Context, ver *version.Version) 
 					}
 
 					if !childItem.InRoutePolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyIdVariable.ValueString())
 						}
 					} else if !childItem.InRoutePolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.InRoutePolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "inRoutePolicy.refId.value", childItem.InRoutePolicyId.ValueString())
 						}
 					}
 
 					if !childItem.OutRoutePolicyIdVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyIdVariable.ValueString())
 						}
 					} else if !childItem.OutRoutePolicyId.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(childItem.OutRoutePolicyId.IsNull())) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "outRoutePolicy.refId.value", childItem.OutRoutePolicyId.ValueString())
 						}
@@ -1496,14 +1496,14 @@ func (data ServiceRoutingBGP) toBody(ctx context.Context, ver *version.Version) 
 	}
 
 	if !data.Ipv4TableMapRoutePolicyIdVariable.IsNull() {
-		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv4TableMapRoutePolicyId.IsNull())) {
+		if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 			body, _ = sjson.Set(body, path+"addressFamily.name.refId.optionType", "variable")
 			body, _ = sjson.Set(body, path+"addressFamily.name.refId.value", data.Ipv4TableMapRoutePolicyIdVariable.ValueString())
 		}
 	} else if data.Ipv4TableMapRoutePolicyId.IsNull() {
 		body, _ = sjson.Set(body, path+"addressFamily.name.optionType", "default")
 	} else {
-		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv4TableMapRoutePolicyId.IsNull())) {
+		if true {
 			body, _ = sjson.Set(body, path+"addressFamily.name.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"addressFamily.name.refId.value", data.Ipv4TableMapRoutePolicyId.ValueString())
 		}
@@ -1543,12 +1543,12 @@ func (data ServiceRoutingBGP) toBody(ctx context.Context, ver *version.Version) 
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}
@@ -1717,14 +1717,14 @@ func (data ServiceRoutingBGP) toBody(ctx context.Context, ver *version.Version) 
 	}
 
 	if !data.Ipv6TableMapRoutePolicyIdVariable.IsNull() {
-		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv6TableMapRoutePolicyId.IsNull())) {
+		if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.optionType", "variable")
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.value", data.Ipv6TableMapRoutePolicyIdVariable.ValueString())
 		}
 	} else if data.Ipv6TableMapRoutePolicyId.IsNull() {
 		body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.optionType", "default")
 	} else {
-		if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(data.Ipv6TableMapRoutePolicyId.IsNull())) {
+		if true {
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.optionType", "global")
 			body, _ = sjson.Set(body, path+"ipv6AddressFamily.name.refId.value", data.Ipv6TableMapRoutePolicyId.ValueString())
 		}
@@ -1764,12 +1764,12 @@ func (data ServiceRoutingBGP) toBody(ctx context.Context, ver *version.Version) 
 			}
 
 			if !item.RoutePolicyIdVariable.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "variable")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyIdVariable.ValueString())
 				}
 			} else if !item.RoutePolicyId.IsNull() {
-				if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || !(item.RoutePolicyId.IsNull())) {
+				if true {
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.optionType", "global")
 					itemBody, _ = sjson.Set(itemBody, "routePolicy.refId.value", item.RoutePolicyId.ValueString())
 				}

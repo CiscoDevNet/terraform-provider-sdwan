@@ -194,7 +194,7 @@ func (d *TransportRoutingOSPFv3IPv6ProfileParcelDataSource) Schema(ctx context.C
 				Computed:            true,
 			},
 			"route_policy_id": schema.StringAttribute{
-				MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+				MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both",
 				Computed:            true,
 			},
 			"route_policy_id_variable": schema.StringAttribute{
@@ -231,7 +231,7 @@ func (d *TransportRoutingOSPFv3IPv6ProfileParcelDataSource) Schema(ctx context.C
 							Computed:            true,
 						},
 						"route_policy_id": schema.StringAttribute{
-							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later",
+							MarkdownDescription: "Set either route_policy_id or route_policy_id_variable, not both",
 							Computed:            true,
 						},
 						"route_policy_id_variable": schema.StringAttribute{
