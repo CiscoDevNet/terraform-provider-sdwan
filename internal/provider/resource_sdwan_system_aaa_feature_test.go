@@ -186,3 +186,65 @@ func testAccSdwanSystemAAAProfileParcelConfig_all() string {
 }
 
 // End of section. //template:end testAccConfigAll
+
+// Verifies the RADIUS and TACACS server addresses can be given as variables, accepted by SD-WAN Manager 20.18.5 and later.
+func TestAccSdwanSystemAAAProfileParcelServerAddressVariable(t *testing.T) {
+	if os.Getenv("SDWAN_2018") == "" {
+		t.Skip("skipping test, set environment variable SDWAN_2018")
+	}
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSdwanSystemAAAPrerequisitesProfileParcelConfig + testAccSdwanSystemAAAProfileParcelConfig_serverAddressVariable(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet("sdwan_system_aaa_feature.test", "id"),
+					resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "radius_groups.0.servers.0.address_variable", "{{radius_server_address_var1}}"),
+					resource.TestCheckNoResourceAttr("sdwan_system_aaa_feature.test", "radius_groups.0.servers.0.address"),
+					resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "tacacs_groups.0.servers.0.address_variable", "{{tacacs_server_address_var1}}"),
+					resource.TestCheckNoResourceAttr("sdwan_system_aaa_feature.test", "tacacs_groups.0.servers.0.address"),
+				),
+			},
+		},
+	})
+}
+
+func testAccSdwanSystemAAAProfileParcelConfig_serverAddressVariable() string {
+	config := `resource "sdwan_system_aaa_feature" "test" {` + "\n"
+	config += ` name = "TF_TEST_SERVER_ADDR_VAR"` + "\n"
+	config += ` description = "Terraform integration test"` + "\n"
+	config += `	feature_profile_id = sdwan_system_feature_profile.test.id` + "\n"
+	config += `	server_auth_order = ["local"]` + "\n"
+	config += `	radius_groups = [{` + "\n"
+	config += `	  group_name = "RGROUP1"` + "\n"
+	config += `	  vpn = 10` + "\n"
+	config += `	  source_interface = "GigabitEthernet0"` + "\n"
+	config += `	  servers = [{` + "\n"
+	config += `		address_variable = "{{radius_server_address_var1}}"` + "\n"
+	config += `		auth_port = 1812` + "\n"
+	config += `		acct_port = 1813` + "\n"
+	config += `		timeout = 5` + "\n"
+	config += `		retransmit = 3` + "\n"
+	config += `		key = "cisco123"` + "\n"
+	config += `		secret_key = "cisco123"` + "\n"
+	config += `		key_enum = "7"` + "\n"
+	config += `		key_type = "key"` + "\n"
+	config += `	}]` + "\n"
+	config += `	}]` + "\n"
+	config += `	tacacs_groups = [{` + "\n"
+	config += `	  group_name = "TGROUP1"` + "\n"
+	config += `	  vpn = 10` + "\n"
+	config += `	  source_interface = "GigabitEthernet0"` + "\n"
+	config += `	  servers = [{` + "\n"
+	config += `		address_variable = "{{tacacs_server_address_var1}}"` + "\n"
+	config += `		port = 49` + "\n"
+	config += `		timeout = 5` + "\n"
+	config += `		key = "cisco123"` + "\n"
+	config += `		secret_key = "cisco123"` + "\n"
+	config += `		key_enum = "7"` + "\n"
+	config += `	}]` + "\n"
+	config += `	}]` + "\n"
+	config += `}` + "\n"
+	return config
+}

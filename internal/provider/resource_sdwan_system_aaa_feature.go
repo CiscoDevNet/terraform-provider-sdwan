@@ -237,11 +237,11 @@ func (r *SystemAAAProfileParcelResource) Schema(ctx context.Context, req resourc
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
 									"address": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set IP address of Radius server, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set IP address of Radius server").String,
 										Optional:            true,
 									},
 									"address_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 									"auth_port": schema.Int64Attribute{
@@ -421,11 +421,11 @@ func (r *SystemAAAProfileParcelResource) Schema(ctx context.Context, req resourc
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
 									"address": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Set IP address of TACACS server, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Set IP address of TACACS server").String,
 										Optional:            true,
 									},
 									"address_variable": schema.StringAttribute{
-										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher or `address_variable` not being set").String,
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 									"port": schema.Int64Attribute{

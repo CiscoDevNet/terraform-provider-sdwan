@@ -346,12 +346,12 @@ func (data SystemAAA) toBody(ctx context.Context, ver *version.Version) string {
 					itemChildBody := ""
 
 					if !childItem.AddressVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.AddressVariable.ValueString())
 						}
 					} else if !childItem.Address.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.Address.ValueString())
 						}
@@ -577,12 +577,12 @@ func (data SystemAAA) toBody(ctx context.Context, ver *version.Version) string {
 					itemChildBody := ""
 
 					if !childItem.AddressVariable.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
+						if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "variable")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.AddressVariable.ValueString())
 						}
 					} else if !childItem.Address.IsNull() {
-						if true && (ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) || childItem.AddressVariable.IsNull()) {
+						if true {
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.optionType", "global")
 							itemChildBody, _ = sjson.Set(itemChildBody, "address.value", childItem.Address.ValueString())
 						}
