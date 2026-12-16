@@ -9,7 +9,7 @@ description: |-
 
 ## 0.12.2 (unreleased)
 
-- Update `sdwan_service_multicast_feature` JSON model to 20.18.5 schema: `static_rp_addresses[].access_list` can be left unset on SD-WAN Manager 20.18.5+ (sent as default). On earlier versions nothing is sent when it is unset, as before, and SD-WAN Manager 20.15 still requires it
+- Update `sdwan_service_multicast_feature` JSON model to 20.18.5 schema: `static_rp_addresses[].access_list` can be left unset on SD-WAN Manager 20.18.5+ (sent as default). It is now sent as default on earlier versions too, which still require an access list and reject the request, as SD-WAN Manager 20.15 does
 - Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
 - Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 
