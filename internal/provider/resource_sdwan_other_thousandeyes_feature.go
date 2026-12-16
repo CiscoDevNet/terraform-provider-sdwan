@@ -149,10 +149,10 @@ func (r *OtherThousandEyesProfileParcelResource) Schema(ctx context.Context, req
 							Optional:            true,
 						},
 						"management_subnet_mask": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set the Agent SubnetMask").AddStringEnumDescription("255.255.255.255", "255.255.255.254", "255.255.255.252", "255.255.255.248", "255.255.255.240", "255.255.255.224", "255.255.255.192", "255.255.255.128", "255.255.255.0", "255.255.254.0", "255.255.252.0", "255.255.248.0", "255.255.240.0", "255.255.224.0", "255.255.192.0", "255.255.128.0", "255.255.0.0", "255.254.0.0", "255.252.0.0", "255.240.0.0", "255.224.0.0", "255.192.0.0", "255.128.0.0", "255.0.0.0", "254.0.0.0", "252.0.0.0", "248.0.0.0", "240.0.0.0", "224.0.0.0", "192.0.0.0", "128.0.0.0", "0.0.0.0", "255.248.0.0", "AUTO").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set the Agent SubnetMask").AddStringEnumDescription("255.255.255.255", "255.255.255.254", "255.255.255.252", "255.255.255.248", "255.255.255.240", "255.255.255.224", "255.255.255.192", "255.255.255.128", "255.255.255.0", "255.255.254.0", "255.255.252.0", "255.255.248.0", "255.255.240.0", "255.255.224.0", "255.255.192.0", "255.255.128.0", "255.255.0.0", "255.254.0.0", "255.252.0.0", "255.248.0.0", "255.240.0.0", "255.224.0.0", "255.192.0.0", "255.128.0.0", "255.0.0.0", "254.0.0.0", "252.0.0.0", "248.0.0.0", "240.0.0.0", "224.0.0.0", "192.0.0.0", "128.0.0.0", "0.0.0.0", "AUTO").String,
 							Optional:            true,
 							Validators: []validator.String{
-								stringvalidator.OneOf("255.255.255.255", "255.255.255.254", "255.255.255.252", "255.255.255.248", "255.255.255.240", "255.255.255.224", "255.255.255.192", "255.255.255.128", "255.255.255.0", "255.255.254.0", "255.255.252.0", "255.255.248.0", "255.255.240.0", "255.255.224.0", "255.255.192.0", "255.255.128.0", "255.255.0.0", "255.254.0.0", "255.252.0.0", "255.240.0.0", "255.224.0.0", "255.192.0.0", "255.128.0.0", "255.0.0.0", "254.0.0.0", "252.0.0.0", "248.0.0.0", "240.0.0.0", "224.0.0.0", "192.0.0.0", "128.0.0.0", "0.0.0.0", "255.248.0.0", "AUTO"),
+								stringvalidator.OneOf("255.255.255.255", "255.255.255.254", "255.255.255.252", "255.255.255.248", "255.255.255.240", "255.255.255.224", "255.255.255.192", "255.255.255.128", "255.255.255.0", "255.255.254.0", "255.255.252.0", "255.255.248.0", "255.255.240.0", "255.255.224.0", "255.255.192.0", "255.255.128.0", "255.255.0.0", "255.254.0.0", "255.252.0.0", "255.248.0.0", "255.240.0.0", "255.224.0.0", "255.192.0.0", "255.128.0.0", "255.0.0.0", "254.0.0.0", "252.0.0.0", "248.0.0.0", "240.0.0.0", "224.0.0.0", "192.0.0.0", "128.0.0.0", "0.0.0.0", "AUTO"),
 							},
 						},
 						"management_subnet_mask_variable": schema.StringAttribute{
@@ -173,6 +173,9 @@ func (r *OtherThousandEyesProfileParcelResource) Schema(ctx context.Context, req
 						"name_server_ip": schema.StringAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set the name server").String,
 							Optional:            true,
+							Validators: []validator.String{
+								stringvalidator.RegexMatches(regexp.MustCompile(`(^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)\.){3}(25[0-5]|(2[0-4]|1\d|[1-9]|)\d)$)|^AUTO$`), ""),
+							},
 						},
 						"name_server_ip_variable": schema.StringAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
@@ -181,6 +184,9 @@ func (r *OtherThousandEyesProfileParcelResource) Schema(ctx context.Context, req
 						"secondary_name_server_ip": schema.StringAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set the secondary name server, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 							Optional:            true,
+							Validators: []validator.String{
+								stringvalidator.RegexMatches(regexp.MustCompile(`(^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)\.){3}(25[0-5]|(2[0-4]|1\d|[1-9]|)\d)$)|^AUTO$`), ""),
+							},
 						},
 						"secondary_name_server_ip_variable": schema.StringAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
@@ -206,6 +212,7 @@ func (r *OtherThousandEyesProfileParcelResource) Schema(ctx context.Context, req
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthBetween(1, 174),
+								stringvalidator.RegexMatches(regexp.MustCompile(`^[^\s\"]*$`), ""),
 							},
 						},
 						"proxy_host_variable": schema.StringAttribute{
@@ -228,6 +235,7 @@ func (r *OtherThousandEyesProfileParcelResource) Schema(ctx context.Context, req
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthBetween(1, 183),
+								stringvalidator.RegexMatches(regexp.MustCompile(`^[^\s\"]*$`), ""),
 							},
 						},
 						"pac_url_variable": schema.StringAttribute{
