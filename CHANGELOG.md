@@ -1,5 +1,5 @@
 ## 0.12.2 (unreleased)
-
+- Fix `vdsl_configurations`, `tunnel_interface_color_restrict`, `ppp_authentication_protocol_pap` and `pap_password` being sent as an empty node when set to `true`, instead of a value and added IPV6 ACL support on both 20.15 and 20.18 for resource `sdwan_vpn_interface_dsl_ipoe_feature_template`. Also introduced tunnel interface color description and full pot hop parameters as per 20.18 schema
 - Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
 - Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 

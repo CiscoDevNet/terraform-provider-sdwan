@@ -58,10 +58,12 @@ func TestAccDataSourceSdwanVPNInterfaceDSLPPPoEFeatureTemplate(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_encapsulations.0.preference", "4294967"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_encapsulations.0.weight", "250"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_border", "true"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_full_port_hop", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "per_tunnel_qos", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "per_tunnel_qos_aggregator", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_qos_mode", "spoke"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_color", "custom1"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_color_description", "Blue TLOC - Backup Circuit"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_last_resort_circuit", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_low_bandwidth_link", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "tunnel_interface_tunnel_tcp_mss", "1460"))
@@ -111,11 +113,14 @@ func TestAccDataSourceSdwanVPNInterfaceDSLPPPoEFeatureTemplate(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "shaping_rate", "10000000"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "qos_map", "test"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "vpn_qos_map", "test"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "service_provider_name", "ServiceProvider1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "bandwidth_upstream", "214748300"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "bandwidth_downstream", "214748300"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "write_rule", "RULE1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "access_lists.0.direction", "in"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "access_lists.0.acl_name", "ACL1"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "ipv6_access_lists.0.direction", "in"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "ipv6_access_lists.0.acl_name", "ACL1v6"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "policers.0.direction", "in"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "policers.0.policer_name", "example"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_vpn_interface_dsl_pppoe_feature_template.test", "ip_mtu", "1500"))
@@ -178,10 +183,12 @@ func testAccDataSourceSdwanVPNInterfaceDSLPPPoEFeatureTemplateConfig() string {
 	config += `	}]` + "\n"
 	config += `	tunnel_interface_groups = [42949672]` + "\n"
 	config += `	tunnel_interface_border = true` + "\n"
+	config += `	tunnel_interface_full_port_hop = true` + "\n"
 	config += `	per_tunnel_qos = true` + "\n"
 	config += `	per_tunnel_qos_aggregator = false` + "\n"
 	config += `	tunnel_qos_mode = "spoke"` + "\n"
 	config += `	tunnel_interface_color = "custom1"` + "\n"
+	config += `	tunnel_interface_color_description = "Blue TLOC - Backup Circuit"` + "\n"
 	config += `	tunnel_interface_last_resort_circuit = false` + "\n"
 	config += `	tunnel_interface_low_bandwidth_link = false` + "\n"
 	config += `	tunnel_interface_tunnel_tcp_mss = 1460` + "\n"
@@ -234,12 +241,17 @@ func testAccDataSourceSdwanVPNInterfaceDSLPPPoEFeatureTemplateConfig() string {
 	config += `	shaping_rate = 10000000` + "\n"
 	config += `	qos_map = "test"` + "\n"
 	config += `	vpn_qos_map = "test"` + "\n"
+	config += `	service_provider_name = "ServiceProvider1"` + "\n"
 	config += `	bandwidth_upstream = 214748300` + "\n"
 	config += `	bandwidth_downstream = 214748300` + "\n"
 	config += `	write_rule = "RULE1"` + "\n"
 	config += `	access_lists = [{` + "\n"
 	config += `	  direction = "in"` + "\n"
 	config += `	  acl_name = "ACL1"` + "\n"
+	config += `	}]` + "\n"
+	config += `	ipv6_access_lists = [{` + "\n"
+	config += `	  direction = "in"` + "\n"
+	config += `	  acl_name = "ACL1v6"` + "\n"
 	config += `	}]` + "\n"
 	config += `	policers = [{` + "\n"
 	config += `	  direction = "in"` + "\n"
