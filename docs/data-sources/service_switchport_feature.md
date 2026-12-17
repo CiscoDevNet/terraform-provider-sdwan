@@ -62,6 +62,8 @@ Read-Only:
 - `host_mode_variable` (String) Variable name
 - `inactivity` (Number) Periodic Reauthentication Inactivity Timeout (in seconds)
 - `inactivity_variable` (String) Variable name
+- `interface_description` (String) Set Interface description
+- `interface_description_variable` (String) Variable name
 - `interface_name` (String) Set Interface name
 - `interface_name_variable` (String) Variable name
 - `mac_authentication_bypass` (Boolean) MAC Authentication Bypass

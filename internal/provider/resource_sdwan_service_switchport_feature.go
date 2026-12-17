@@ -27,6 +27,7 @@ import (
 	"sync"
 
 	"github.com/CiscoDevNet/terraform-provider-sdwan/internal/provider/helpers"
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -103,6 +104,17 @@ func (r *ServiceSwitchportProfileParcelResource) Schema(ctx context.Context, req
 							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Optional:            true,
 						},
+						"interface_description": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Set Interface description, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
+							Optional:            true,
+							Validators: []validator.String{
+								stringvalidator.LengthBetween(1, 200),
+							},
+						},
+						"interface_description_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
+							Optional:            true,
+						},
 						"mode": schema.StringAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set type of switch port: access/trunk").AddStringEnumDescription("access", "trunk").String,
 							Optional:            true,
@@ -174,7 +186,7 @@ func (r *ServiceSwitchportProfileParcelResource) Schema(ctx context.Context, req
 							Optional:            true,
 						},
 						"enable_dot1x": schema.BoolAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Set 802.1x on off").AddDefaultValueDescription("true").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Set 802.1x on off").AddDefaultValueDescription("true").AddVersionDefaultValueDescription("20.18.5", "false").String,
 							Optional:            true,
 						},
 						"port_control": schema.StringAttribute{
@@ -389,7 +401,9 @@ func (r *ServiceSwitchportProfileParcelResource) Create(ctx context.Context, req
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.Name.ValueString()))
 
 	// Create object
-	body := plan.toBody(ctx)
+
+	ver := version.Must(version.NewVersion(r.client.ManagerVersion))
+	body := plan.toBody(ctx, ver)
 
 	res, err := r.client.Post(plan.getPath(), body)
 	if err != nil {
@@ -472,7 +486,8 @@ func (r *ServiceSwitchportProfileParcelResource) Update(ctx context.Context, req
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.Name.ValueString()))
 
-	body := plan.toBody(ctx)
+	ver := version.Must(version.NewVersion(r.client.ManagerVersion))
+	body := plan.toBody(ctx, ver)
 	res, err := r.client.Put(plan.getPath()+"/"+url.QueryEscape(plan.Id.ValueString()), body)
 	if err != nil {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to configure object (PUT), got error: %s, %s", err, res.String()))

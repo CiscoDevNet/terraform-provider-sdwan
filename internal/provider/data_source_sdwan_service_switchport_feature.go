@@ -98,6 +98,14 @@ func (d *ServiceSwitchportProfileParcelDataSource) Schema(ctx context.Context, r
 							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
+						"interface_description": schema.StringAttribute{
+							MarkdownDescription: "Set Interface description",
+							Computed:            true,
+						},
+						"interface_description_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
 						"mode": schema.StringAttribute{
 							MarkdownDescription: "Set type of switch port: access/trunk",
 							Computed:            true,
