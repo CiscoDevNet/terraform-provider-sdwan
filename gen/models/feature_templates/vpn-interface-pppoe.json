@@ -1091,6 +1091,25 @@
                 "variable", 
                 "ignore"
             ]
+        },
+        {
+            "dataPath": [
+                "tunnel-interface"
+            ],
+            "dataType": {
+                "default": "false",
+                "type": "boolean"
+            },
+            "defaultOption": "ignore",
+            "description": "Full Port Hop",
+            "details": "Enable full port hopping on the tunnel interface.",
+            "key": "full-port-hop",
+            "objectType": "object",
+            "optionType": [
+                "constant",
+                "variable",
+                "ignore"
+            ]
         }, 
         {
             "dataPath": [
@@ -1109,6 +1128,27 @@
             "optionType": [
                 "constant", 
                 "variable", 
+                "ignore"
+            ]
+        },
+        {
+            "dataPath": [
+                "tunnel-interface",
+                "color"
+            ],
+            "dataType": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+            },
+            "defaultOption": "ignore",
+            "description": "Color Description",
+            "details": "Set color Description for TLOC",
+            "key": "description",
+            "objectType": "object",
+            "optionType": [
+                "constant",
+                "variable",
                 "ignore"
             ]
         }, 
@@ -1961,6 +2001,24 @@
                 "variable", 
                 "ignore"
             ]
+        },
+        {
+            "dataPath": [],
+            "dataType": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+            },
+            "defaultOption": "ignore",
+            "description": "Service Provider",
+            "details": "Service Provider Name",
+            "key": "service-provider",
+            "objectType": "object",
+            "optionType": [
+                "constant",
+                "variable",
+                "ignore"
+            ]
         }, 
         {
             "dataPath": [], 
@@ -2017,7 +2075,46 @@
                 "variable", 
                 "ignore"
             ]
-        }, 
+        },
+        {
+             "children": [
+                 {
+                     "dataPath": [], 
+                     "dataType": {
+                         "type": "enum", 
+                         "values": [
+                             {"key": "in", "value": "in"}, 
+                             {"key": "out", "value": "out"}
+                         ]
+                     }, 
+                     "defaultOption": "constant", 
+                     "description": "Direction", 
+                     "details": "Direction", 
+                     "key": "direction", 
+                     "objectType": "object", 
+
+                     "optionType": ["constant"]
+                 }, 
+                 {
+                     "dataPath": [], 
+                     "dataType": {"maxLength": 32, "minLength": 1, "type": "string"}, 
+                     "defaultOption": "constant", 
+                     "description": "IPv6 Access list", 
+                     "details": "Name of IPv6 access list", 
+                     "key": "acl-name", 
+                     "objectType": "object", 
+                     "optionType": ["constant", "variable"]
+                 }
+             ], 
+             "dataPath": ["ipv6"], 
+             "defaultOption": "ignore", 
+             "description": "IPv6 ACL", 
+             "details": "Apply IPv6 ACL", 
+             "key": "access-list", 
+             "objectType": "tree", 
+             "optionType": ["constant", "ignore"], 
+             "primaryKeys": ["direction"]
+        },   
         {
             "children": [
                 {
@@ -2075,7 +2172,7 @@
             "primaryKeys": [
                 "direction"
             ]
-        }, 
+        },
         {
             "children": [
                 {

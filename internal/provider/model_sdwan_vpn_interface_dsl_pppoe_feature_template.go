@@ -57,6 +57,7 @@ type VPNInterfaceDSLPPPoE struct {
 	PppAuthenticationProtocol                          types.String                                        `tfsdk:"ppp_authentication_protocol"`
 	PppAuthenticationProtocolVariable                  types.String                                        `tfsdk:"ppp_authentication_protocol_variable"`
 	PppAuthenticationProtocolPap                       types.Bool                                          `tfsdk:"ppp_authentication_protocol_pap"`
+	PppAuthenticationProtocolPapVariable               types.String                                        `tfsdk:"ppp_authentication_protocol_pap_variable"`
 	ChapHostname                                       types.String                                        `tfsdk:"chap_hostname"`
 	ChapHostnameVariable                               types.String                                        `tfsdk:"chap_hostname_variable"`
 	ChapPppAuthPassword                                types.String                                        `tfsdk:"chap_ppp_auth_password"`
@@ -78,6 +79,8 @@ type VPNInterfaceDSLPPPoE struct {
 	TunnelInterfaceGroupsVariable                      types.String                                        `tfsdk:"tunnel_interface_groups_variable"`
 	TunnelInterfaceBorder                              types.Bool                                          `tfsdk:"tunnel_interface_border"`
 	TunnelInterfaceBorderVariable                      types.String                                        `tfsdk:"tunnel_interface_border_variable"`
+	TunnelInterfaceFullPortHop                         types.Bool                                          `tfsdk:"tunnel_interface_full_port_hop"`
+	TunnelInterfaceFullPortHopVariable                 types.String                                        `tfsdk:"tunnel_interface_full_port_hop_variable"`
 	PerTunnelQos                                       types.Bool                                          `tfsdk:"per_tunnel_qos"`
 	PerTunnelQosVariable                               types.String                                        `tfsdk:"per_tunnel_qos_variable"`
 	PerTunnelQosAggregator                             types.Bool                                          `tfsdk:"per_tunnel_qos_aggregator"`
@@ -86,6 +89,8 @@ type VPNInterfaceDSLPPPoE struct {
 	TunnelQosModeVariable                              types.String                                        `tfsdk:"tunnel_qos_mode_variable"`
 	TunnelInterfaceColor                               types.String                                        `tfsdk:"tunnel_interface_color"`
 	TunnelInterfaceColorVariable                       types.String                                        `tfsdk:"tunnel_interface_color_variable"`
+	TunnelInterfaceColorDescription                    types.String                                        `tfsdk:"tunnel_interface_color_description"`
+	TunnelInterfaceColorDescriptionVariable            types.String                                        `tfsdk:"tunnel_interface_color_description_variable"`
 	TunnelInterfaceLastResortCircuit                   types.Bool                                          `tfsdk:"tunnel_interface_last_resort_circuit"`
 	TunnelInterfaceLastResortCircuitVariable           types.String                                        `tfsdk:"tunnel_interface_last_resort_circuit_variable"`
 	TunnelInterfaceLowBandwidthLink                    types.Bool                                          `tfsdk:"tunnel_interface_low_bandwidth_link"`
@@ -109,6 +114,7 @@ type VPNInterfaceDSLPPPoE struct {
 	TunnelInterfacePortHop                             types.Bool                                          `tfsdk:"tunnel_interface_port_hop"`
 	TunnelInterfacePortHopVariable                     types.String                                        `tfsdk:"tunnel_interface_port_hop_variable"`
 	TunnelInterfaceColorRestrict                       types.Bool                                          `tfsdk:"tunnel_interface_color_restrict"`
+	TunnelInterfaceColorRestrictVariable               types.String                                        `tfsdk:"tunnel_interface_color_restrict_variable"`
 	TunnelInterfaceCarrier                             types.String                                        `tfsdk:"tunnel_interface_carrier"`
 	TunnelInterfaceCarrierVariable                     types.String                                        `tfsdk:"tunnel_interface_carrier_variable"`
 	TunnelInterfaceNatRefreshInterval                  types.Int64                                         `tfsdk:"tunnel_interface_nat_refresh_interval"`
@@ -175,6 +181,8 @@ type VPNInterfaceDSLPPPoE struct {
 	QosMapVariable                                     types.String                                        `tfsdk:"qos_map_variable"`
 	VpnQosMap                                          types.String                                        `tfsdk:"vpn_qos_map"`
 	VpnQosMapVariable                                  types.String                                        `tfsdk:"vpn_qos_map_variable"`
+	ServiceProviderName                                types.String                                        `tfsdk:"service_provider_name"`
+	ServiceProviderNameVariable                        types.String                                        `tfsdk:"service_provider_name_variable"`
 	BandwidthUpstream                                  types.Int64                                         `tfsdk:"bandwidth_upstream"`
 	BandwidthUpstreamVariable                          types.String                                        `tfsdk:"bandwidth_upstream_variable"`
 	BandwidthDownstream                                types.Int64                                         `tfsdk:"bandwidth_downstream"`
@@ -182,6 +190,7 @@ type VPNInterfaceDSLPPPoE struct {
 	WriteRule                                          types.String                                        `tfsdk:"write_rule"`
 	WriteRuleVariable                                  types.String                                        `tfsdk:"write_rule_variable"`
 	AccessLists                                        []VPNInterfaceDSLPPPoEAccessLists                   `tfsdk:"access_lists"`
+	Ipv6AccessLists                                    []VPNInterfaceDSLPPPoEIpv6AccessLists               `tfsdk:"ipv6_access_lists"`
 	Policers                                           []VPNInterfaceDSLPPPoEPolicers                      `tfsdk:"policers"`
 	IpMtu                                              types.Int64                                         `tfsdk:"ip_mtu"`
 	IpMtuVariable                                      types.String                                        `tfsdk:"ip_mtu_variable"`
@@ -200,11 +209,17 @@ type VPNInterfaceDSLPPPoEVdslConfiguration struct {
 	ControllerVdslSlot             types.String `tfsdk:"controller_vdsl_slot"`
 	ControllerVdslSlotVariable     types.String `tfsdk:"controller_vdsl_slot_variable"`
 	Sra                            types.Bool   `tfsdk:"sra"`
+	SraVariable                    types.String `tfsdk:"sra_variable"`
 	ModeAdsl1                      types.Bool   `tfsdk:"mode_adsl1"`
+	ModeAdsl1Variable              types.String `tfsdk:"mode_adsl1_variable"`
 	ModeAdsl2                      types.Bool   `tfsdk:"mode_adsl2"`
+	ModeAdsl2Variable              types.String `tfsdk:"mode_adsl2_variable"`
 	ModeAdsl2plus                  types.Bool   `tfsdk:"mode_adsl2plus"`
+	ModeAdsl2plusVariable          types.String `tfsdk:"mode_adsl2plus_variable"`
 	ModeVdsl2                      types.Bool   `tfsdk:"mode_vdsl2"`
+	ModeVdsl2Variable              types.String `tfsdk:"mode_vdsl2_variable"`
 	ModeAnsi                       types.Bool   `tfsdk:"mode_ansi"`
+	ModeAnsiVariable               types.String `tfsdk:"mode_ansi_variable"`
 	VdslModemConfiguration         types.String `tfsdk:"vdsl_modem_configuration"`
 	VdslModemConfigurationVariable types.String `tfsdk:"vdsl_modem_configuration_variable"`
 }
@@ -230,6 +245,13 @@ type VPNInterfaceDSLPPPoENatPortForwards struct {
 }
 
 type VPNInterfaceDSLPPPoEAccessLists struct {
+	Optional        types.Bool   `tfsdk:"optional"`
+	Direction       types.String `tfsdk:"direction"`
+	AclName         types.String `tfsdk:"acl_name"`
+	AclNameVariable types.String `tfsdk:"acl_name_variable"`
+}
+
+type VPNInterfaceDSLPPPoEIpv6AccessLists struct {
 	Optional        types.Bool   `tfsdk:"optional"`
 	Direction       types.String `tfsdk:"direction"`
 	AclName         types.String `tfsdk:"acl_name"`
@@ -330,70 +352,88 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 			itemBody, _ = sjson.Set(itemBody, "name."+"vipValue", item.ControllerVdslSlot.ValueString())
 		}
 		itemAttributes = append(itemAttributes, "sra")
-		if !item.Sra.IsNull() {
-			if item.Sra.ValueBool() {
-				if !gjson.Get(itemBody, "sra").Exists() {
-					itemBody, _ = sjson.Set(itemBody, "sra", map[string]interface{}{})
-				}
-			} else {
-				itemBody, _ = sjson.Set(itemBody, "sra."+"vipObjectType", "node-only")
-				itemBody, _ = sjson.Set(itemBody, "sra."+"vipType", "ignore")
-			}
+
+		if !item.SraVariable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipVariableName", item.SraVariable.ValueString())
+		} else if item.Sra.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipType", "ignore")
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "sra."+"vipValue", strconv.FormatBool(item.Sra.ValueBool()))
 		}
 		itemAttributes = append(itemAttributes, "operating")
-		if !item.ModeAdsl1.IsNull() {
-			if item.ModeAdsl1.ValueBool() {
-				if !gjson.Get(itemBody, "operating.mode.auto.adsl1").Exists() {
-					itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1", map[string]interface{}{})
-				}
-			} else {
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipObjectType", "node-only")
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipType", "ignore")
-			}
+
+		if !item.ModeAdsl1Variable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipVariableName", item.ModeAdsl1Variable.ValueString())
+		} else if item.ModeAdsl1.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipType", "ignore")
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl1."+"vipValue", strconv.FormatBool(item.ModeAdsl1.ValueBool()))
 		}
 		itemAttributes = append(itemAttributes, "operating")
-		if !item.ModeAdsl2.IsNull() {
-			if item.ModeAdsl2.ValueBool() {
-				if !gjson.Get(itemBody, "operating.mode.auto.adsl2").Exists() {
-					itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2", map[string]interface{}{})
-				}
-			} else {
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipObjectType", "node-only")
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipType", "ignore")
-			}
+
+		if !item.ModeAdsl2Variable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipVariableName", item.ModeAdsl2Variable.ValueString())
+		} else if item.ModeAdsl2.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipType", "ignore")
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2."+"vipValue", strconv.FormatBool(item.ModeAdsl2.ValueBool()))
 		}
 		itemAttributes = append(itemAttributes, "operating")
-		if !item.ModeAdsl2plus.IsNull() {
-			if item.ModeAdsl2plus.ValueBool() {
-				if !gjson.Get(itemBody, "operating.mode.auto.adsl2plus").Exists() {
-					itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus", map[string]interface{}{})
-				}
-			} else {
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipObjectType", "node-only")
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipType", "ignore")
-			}
+
+		if !item.ModeAdsl2plusVariable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipVariableName", item.ModeAdsl2plusVariable.ValueString())
+		} else if item.ModeAdsl2plus.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipType", "ignore")
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.adsl2plus."+"vipValue", strconv.FormatBool(item.ModeAdsl2plus.ValueBool()))
 		}
 		itemAttributes = append(itemAttributes, "operating")
-		if !item.ModeVdsl2.IsNull() {
-			if item.ModeVdsl2.ValueBool() {
-				if !gjson.Get(itemBody, "operating.mode.auto.vdsl2").Exists() {
-					itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2", map[string]interface{}{})
-				}
-			} else {
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipObjectType", "node-only")
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipType", "ignore")
-			}
+
+		if !item.ModeVdsl2Variable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipVariableName", item.ModeVdsl2Variable.ValueString())
+		} else if item.ModeVdsl2.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipType", "ignore")
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.vdsl2."+"vipValue", strconv.FormatBool(item.ModeVdsl2.ValueBool()))
 		}
 		itemAttributes = append(itemAttributes, "operating")
-		if !item.ModeAnsi.IsNull() {
-			if item.ModeAnsi.ValueBool() {
-				if !gjson.Get(itemBody, "operating.mode.auto.ansi").Exists() {
-					itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi", map[string]interface{}{})
-				}
-			} else {
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipObjectType", "node-only")
-				itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipType", "ignore")
-			}
+
+		if !item.ModeAnsiVariable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipVariableName", item.ModeAnsiVariable.ValueString())
+		} else if item.ModeAnsi.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipType", "ignore")
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipObjectType", "node-only")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "operating.mode.auto.ansi."+"vipValue", strconv.FormatBool(item.ModeAnsi.ValueBool()))
 		}
 		itemAttributes = append(itemAttributes, "modem")
 
@@ -492,15 +532,18 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"ppp.authentication.method."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"ppp.authentication.method."+"vipValue", data.PppAuthenticationProtocol.ValueString())
 	}
-	if !data.PppAuthenticationProtocolPap.IsNull() {
-		if data.PppAuthenticationProtocolPap.ValueBool() {
-			if !gjson.Get(body, path+"ppp.authentication.pap").Exists() {
-				body, _ = sjson.Set(body, path+"ppp.authentication.pap", map[string]interface{}{})
-			}
-		} else {
-			body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
-			body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "ignore")
-		}
+
+	if !data.PppAuthenticationProtocolPapVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipVariableName", data.PppAuthenticationProtocolPapVariable.ValueString())
+	} else if data.PppAuthenticationProtocolPap.IsNull() {
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "ignore")
+	} else {
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"ppp.authentication.pap."+"vipValue", strconv.FormatBool(data.PppAuthenticationProtocolPap.ValueBool()))
 	}
 
 	if !data.ChapHostnameVariable.IsNull() {
@@ -544,15 +587,14 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.username-string."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.username-string."+"vipValue", data.PapUsername.ValueString())
 	}
-	if !data.PapPassword.IsNull() {
-		if data.PapPassword.ValueBool() {
-			if !gjson.Get(body, path+"ppp.pap.sent-username.username.password").Exists() {
-				body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password", map[string]interface{}{})
-			}
-		} else {
-			body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipObjectType", "node-only")
-			body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipType", "ignore")
+	if data.PapPassword.IsNull() {
+		if !gjson.Get(body, path+"ppp.pap.sent-username.username").Exists() {
+			body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username", map[string]interface{}{})
 		}
+	} else {
+		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"ppp.pap.sent-username.username.password."+"vipValue", strconv.FormatBool(data.PapPassword.ValueBool()))
 	}
 
 	if !data.PapPppAuthPasswordVariable.IsNull() {
@@ -688,6 +730,17 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"tunnel-interface.border."+"vipValue", strconv.FormatBool(data.TunnelInterfaceBorder.ValueBool()))
 	}
 
+	if !data.TunnelInterfaceFullPortHopVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"tunnel-interface.full-port-hop."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"tunnel-interface.full-port-hop."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"tunnel-interface.full-port-hop."+"vipVariableName", data.TunnelInterfaceFullPortHopVariable.ValueString())
+	} else if data.TunnelInterfaceFullPortHop.IsNull() {
+	} else {
+		body, _ = sjson.Set(body, path+"tunnel-interface.full-port-hop."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"tunnel-interface.full-port-hop."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"tunnel-interface.full-port-hop."+"vipValue", strconv.FormatBool(data.TunnelInterfaceFullPortHop.ValueBool()))
+	}
+
 	if !data.PerTunnelQosVariable.IsNull() {
 		body, _ = sjson.Set(body, path+"per-tunnel-qos."+"vipObjectType", "object")
 		body, _ = sjson.Set(body, path+"per-tunnel-qos."+"vipType", "variableName")
@@ -730,6 +783,17 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"tunnel-interface.color.value."+"vipObjectType", "object")
 		body, _ = sjson.Set(body, path+"tunnel-interface.color.value."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"tunnel-interface.color.value."+"vipValue", data.TunnelInterfaceColor.ValueString())
+	}
+
+	if !data.TunnelInterfaceColorDescriptionVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.description."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.description."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.description."+"vipVariableName", data.TunnelInterfaceColorDescriptionVariable.ValueString())
+	} else if data.TunnelInterfaceColorDescription.IsNull() {
+	} else {
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.description."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.description."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.description."+"vipValue", data.TunnelInterfaceColorDescription.ValueString())
 	}
 
 	if !data.TunnelInterfaceLastResortCircuitVariable.IsNull() {
@@ -854,15 +918,16 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"tunnel-interface.port-hop."+"vipType", "constant")
 		body, _ = sjson.Set(body, path+"tunnel-interface.port-hop."+"vipValue", strconv.FormatBool(data.TunnelInterfacePortHop.ValueBool()))
 	}
-	if !data.TunnelInterfaceColorRestrict.IsNull() {
-		if data.TunnelInterfaceColorRestrict.ValueBool() {
-			if !gjson.Get(body, path+"tunnel-interface.color.restrict").Exists() {
-				body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict", map[string]interface{}{})
-			}
-		} else {
-			body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipObjectType", "node-only")
-			body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipType", "ignore")
-		}
+
+	if !data.TunnelInterfaceColorRestrictVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipVariableName", data.TunnelInterfaceColorRestrictVariable.ValueString())
+	} else if data.TunnelInterfaceColorRestrict.IsNull() {
+	} else {
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipObjectType", "node-only")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"tunnel-interface.color.restrict."+"vipValue", strconv.FormatBool(data.TunnelInterfaceColorRestrict.ValueBool()))
 	}
 
 	if !data.TunnelInterfaceCarrierVariable.IsNull() {
@@ -1294,6 +1359,19 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 		body, _ = sjson.Set(body, path+"qos-map-vpn."+"vipValue", data.VpnQosMap.ValueString())
 	}
 
+	if !data.ServiceProviderNameVariable.IsNull() {
+		body, _ = sjson.Set(body, path+"service-provider."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"service-provider."+"vipType", "variableName")
+		body, _ = sjson.Set(body, path+"service-provider."+"vipVariableName", data.ServiceProviderNameVariable.ValueString())
+	} else if data.ServiceProviderName.IsNull() {
+		body, _ = sjson.Set(body, path+"service-provider."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"service-provider."+"vipType", "ignore")
+	} else {
+		body, _ = sjson.Set(body, path+"service-provider."+"vipObjectType", "object")
+		body, _ = sjson.Set(body, path+"service-provider."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"service-provider."+"vipValue", data.ServiceProviderName.ValueString())
+	}
+
 	if !data.BandwidthUpstreamVariable.IsNull() {
 		body, _ = sjson.Set(body, path+"bandwidth-upstream."+"vipObjectType", "object")
 		body, _ = sjson.Set(body, path+"bandwidth-upstream."+"vipType", "variableName")
@@ -1370,6 +1448,45 @@ func (data VPNInterfaceDSLPPPoE) toBody(ctx context.Context) string {
 			itemBody, _ = sjson.Set(itemBody, "priority-order", itemAttributes)
 		}
 		body, _ = sjson.SetRaw(body, path+"access-list."+"vipValue.-1", itemBody)
+	}
+	if len(data.Ipv6AccessLists) > 0 {
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipObjectType", "tree")
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipType", "constant")
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipPrimaryKey", []string{"direction"})
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipValue", []interface{}{})
+	} else {
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipObjectType", "tree")
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipType", "ignore")
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipPrimaryKey", []string{"direction"})
+		body, _ = sjson.Set(body, path+"ipv6.access-list."+"vipValue", []interface{}{})
+	}
+	for _, item := range data.Ipv6AccessLists {
+		itemBody := ""
+		itemAttributes := make([]string, 0)
+		itemAttributes = append(itemAttributes, "direction")
+		if item.Direction.IsNull() {
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "direction."+"vipObjectType", "object")
+			itemBody, _ = sjson.Set(itemBody, "direction."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "direction."+"vipValue", item.Direction.ValueString())
+		}
+		itemAttributes = append(itemAttributes, "acl-name")
+
+		if !item.AclNameVariable.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "acl-name."+"vipObjectType", "object")
+			itemBody, _ = sjson.Set(itemBody, "acl-name."+"vipType", "variableName")
+			itemBody, _ = sjson.Set(itemBody, "acl-name."+"vipVariableName", item.AclNameVariable.ValueString())
+		} else if item.AclName.IsNull() {
+		} else {
+			itemBody, _ = sjson.Set(itemBody, "acl-name."+"vipObjectType", "object")
+			itemBody, _ = sjson.Set(itemBody, "acl-name."+"vipType", "constant")
+			itemBody, _ = sjson.Set(itemBody, "acl-name."+"vipValue", item.AclName.ValueString())
+		}
+		if !item.Optional.IsNull() {
+			itemBody, _ = sjson.Set(itemBody, "vipOptional", item.Optional.ValueBool())
+			itemBody, _ = sjson.Set(itemBody, "priority-order", itemAttributes)
+		}
+		body, _ = sjson.SetRaw(body, path+"ipv6.access-list."+"vipValue.-1", itemBody)
 	}
 	if len(data.Policers) > 0 {
 		body, _ = sjson.Set(body, path+"policer."+"vipObjectType", "tree")
@@ -1590,115 +1707,115 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 				if cValue.String() == "variableName" {
 					item.Sra = types.BoolNull()
 
-				} else if cValue.String() == "ignore" {
-					item.Sra = types.BoolValue(false)
+					cv := v.Get("sra.vipVariableName")
+					item.SraVariable = types.StringValue(cv.String())
 
+				} else if cValue.String() == "ignore" {
+					item.Sra = types.BoolNull()
+					item.SraVariable = types.StringNull()
 				} else if cValue.String() == "constant" {
 					cv := v.Get("sra.vipValue")
 					item.Sra = types.BoolValue(cv.Bool())
-
+					item.SraVariable = types.StringNull()
 				}
-			} else if cValue := v.Get("sra"); cValue.Exists() {
-				item.Sra = types.BoolValue(true)
-
 			} else {
 				item.Sra = types.BoolNull()
-
+				item.SraVariable = types.StringNull()
 			}
 			if cValue := v.Get("operating.mode.auto.adsl1.vipType"); cValue.Exists() {
 				if cValue.String() == "variableName" {
 					item.ModeAdsl1 = types.BoolNull()
 
-				} else if cValue.String() == "ignore" {
-					item.ModeAdsl1 = types.BoolValue(false)
+					cv := v.Get("operating.mode.auto.adsl1.vipVariableName")
+					item.ModeAdsl1Variable = types.StringValue(cv.String())
 
+				} else if cValue.String() == "ignore" {
+					item.ModeAdsl1 = types.BoolNull()
+					item.ModeAdsl1Variable = types.StringNull()
 				} else if cValue.String() == "constant" {
 					cv := v.Get("operating.mode.auto.adsl1.vipValue")
 					item.ModeAdsl1 = types.BoolValue(cv.Bool())
-
+					item.ModeAdsl1Variable = types.StringNull()
 				}
-			} else if cValue := v.Get("operating.mode.auto.adsl1"); cValue.Exists() {
-				item.ModeAdsl1 = types.BoolValue(true)
-
 			} else {
 				item.ModeAdsl1 = types.BoolNull()
-
+				item.ModeAdsl1Variable = types.StringNull()
 			}
 			if cValue := v.Get("operating.mode.auto.adsl2.vipType"); cValue.Exists() {
 				if cValue.String() == "variableName" {
 					item.ModeAdsl2 = types.BoolNull()
 
-				} else if cValue.String() == "ignore" {
-					item.ModeAdsl2 = types.BoolValue(false)
+					cv := v.Get("operating.mode.auto.adsl2.vipVariableName")
+					item.ModeAdsl2Variable = types.StringValue(cv.String())
 
+				} else if cValue.String() == "ignore" {
+					item.ModeAdsl2 = types.BoolNull()
+					item.ModeAdsl2Variable = types.StringNull()
 				} else if cValue.String() == "constant" {
 					cv := v.Get("operating.mode.auto.adsl2.vipValue")
 					item.ModeAdsl2 = types.BoolValue(cv.Bool())
-
+					item.ModeAdsl2Variable = types.StringNull()
 				}
-			} else if cValue := v.Get("operating.mode.auto.adsl2"); cValue.Exists() {
-				item.ModeAdsl2 = types.BoolValue(true)
-
 			} else {
 				item.ModeAdsl2 = types.BoolNull()
-
+				item.ModeAdsl2Variable = types.StringNull()
 			}
 			if cValue := v.Get("operating.mode.auto.adsl2plus.vipType"); cValue.Exists() {
 				if cValue.String() == "variableName" {
 					item.ModeAdsl2plus = types.BoolNull()
 
-				} else if cValue.String() == "ignore" {
-					item.ModeAdsl2plus = types.BoolValue(false)
+					cv := v.Get("operating.mode.auto.adsl2plus.vipVariableName")
+					item.ModeAdsl2plusVariable = types.StringValue(cv.String())
 
+				} else if cValue.String() == "ignore" {
+					item.ModeAdsl2plus = types.BoolNull()
+					item.ModeAdsl2plusVariable = types.StringNull()
 				} else if cValue.String() == "constant" {
 					cv := v.Get("operating.mode.auto.adsl2plus.vipValue")
 					item.ModeAdsl2plus = types.BoolValue(cv.Bool())
-
+					item.ModeAdsl2plusVariable = types.StringNull()
 				}
-			} else if cValue := v.Get("operating.mode.auto.adsl2plus"); cValue.Exists() {
-				item.ModeAdsl2plus = types.BoolValue(true)
-
 			} else {
 				item.ModeAdsl2plus = types.BoolNull()
-
+				item.ModeAdsl2plusVariable = types.StringNull()
 			}
 			if cValue := v.Get("operating.mode.auto.vdsl2.vipType"); cValue.Exists() {
 				if cValue.String() == "variableName" {
 					item.ModeVdsl2 = types.BoolNull()
 
-				} else if cValue.String() == "ignore" {
-					item.ModeVdsl2 = types.BoolValue(false)
+					cv := v.Get("operating.mode.auto.vdsl2.vipVariableName")
+					item.ModeVdsl2Variable = types.StringValue(cv.String())
 
+				} else if cValue.String() == "ignore" {
+					item.ModeVdsl2 = types.BoolNull()
+					item.ModeVdsl2Variable = types.StringNull()
 				} else if cValue.String() == "constant" {
 					cv := v.Get("operating.mode.auto.vdsl2.vipValue")
 					item.ModeVdsl2 = types.BoolValue(cv.Bool())
-
+					item.ModeVdsl2Variable = types.StringNull()
 				}
-			} else if cValue := v.Get("operating.mode.auto.vdsl2"); cValue.Exists() {
-				item.ModeVdsl2 = types.BoolValue(true)
-
 			} else {
 				item.ModeVdsl2 = types.BoolNull()
-
+				item.ModeVdsl2Variable = types.StringNull()
 			}
 			if cValue := v.Get("operating.mode.auto.ansi.vipType"); cValue.Exists() {
 				if cValue.String() == "variableName" {
 					item.ModeAnsi = types.BoolNull()
 
-				} else if cValue.String() == "ignore" {
-					item.ModeAnsi = types.BoolValue(false)
+					cv := v.Get("operating.mode.auto.ansi.vipVariableName")
+					item.ModeAnsiVariable = types.StringValue(cv.String())
 
+				} else if cValue.String() == "ignore" {
+					item.ModeAnsi = types.BoolNull()
+					item.ModeAnsiVariable = types.StringNull()
 				} else if cValue.String() == "constant" {
 					cv := v.Get("operating.mode.auto.ansi.vipValue")
 					item.ModeAnsi = types.BoolValue(cv.Bool())
-
+					item.ModeAnsiVariable = types.StringNull()
 				}
-			} else if cValue := v.Get("operating.mode.auto.ansi"); cValue.Exists() {
-				item.ModeAnsi = types.BoolValue(true)
-
 			} else {
 				item.ModeAnsi = types.BoolNull()
-
+				item.ModeAnsiVariable = types.StringNull()
 			}
 			if cValue := v.Get("modem.vipType"); cValue.Exists() {
 				if cValue.String() == "variableName" {
@@ -1845,20 +1962,20 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 		if value.String() == "variableName" {
 			data.PppAuthenticationProtocolPap = types.BoolNull()
 
-		} else if value.String() == "ignore" {
-			data.PppAuthenticationProtocolPap = types.BoolValue(false)
+			v := res.Get(path + "ppp.authentication.pap.vipVariableName")
+			data.PppAuthenticationProtocolPapVariable = types.StringValue(v.String())
 
+		} else if value.String() == "ignore" {
+			data.PppAuthenticationProtocolPap = types.BoolNull()
+			data.PppAuthenticationProtocolPapVariable = types.StringNull()
 		} else if value.String() == "constant" {
 			v := res.Get(path + "ppp.authentication.pap.vipValue")
 			data.PppAuthenticationProtocolPap = types.BoolValue(v.Bool())
-
+			data.PppAuthenticationProtocolPapVariable = types.StringNull()
 		}
-	} else if value := res.Get(path + "ppp.authentication.pap"); value.Exists() {
-		data.PppAuthenticationProtocolPap = types.BoolValue(true)
-
 	} else {
 		data.PppAuthenticationProtocolPap = types.BoolNull()
-
+		data.PppAuthenticationProtocolPapVariable = types.StringNull()
 	}
 	if value := res.Get(path + "ppp.chap.hostname.vipType"); value.Exists() {
 		if value.String() == "variableName" {
@@ -1922,16 +2039,13 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 			data.PapPassword = types.BoolNull()
 
 		} else if value.String() == "ignore" {
-			data.PapPassword = types.BoolValue(false)
+			data.PapPassword = types.BoolNull()
 
 		} else if value.String() == "constant" {
 			v := res.Get(path + "ppp.pap.sent-username.username.password.vipValue")
 			data.PapPassword = types.BoolValue(v.Bool())
 
 		}
-	} else if value := res.Get(path + "ppp.pap.sent-username.username.password"); value.Exists() {
-		data.PapPassword = types.BoolValue(true)
-
 	} else {
 		data.PapPassword = types.BoolNull()
 
@@ -2137,6 +2251,25 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 		data.TunnelInterfaceBorder = types.BoolNull()
 		data.TunnelInterfaceBorderVariable = types.StringNull()
 	}
+	if value := res.Get(path + "tunnel-interface.full-port-hop.vipType"); value.Exists() {
+		if value.String() == "variableName" {
+			data.TunnelInterfaceFullPortHop = types.BoolNull()
+
+			v := res.Get(path + "tunnel-interface.full-port-hop.vipVariableName")
+			data.TunnelInterfaceFullPortHopVariable = types.StringValue(v.String())
+
+		} else if value.String() == "ignore" {
+			data.TunnelInterfaceFullPortHop = types.BoolNull()
+			data.TunnelInterfaceFullPortHopVariable = types.StringNull()
+		} else if value.String() == "constant" {
+			v := res.Get(path + "tunnel-interface.full-port-hop.vipValue")
+			data.TunnelInterfaceFullPortHop = types.BoolValue(v.Bool())
+			data.TunnelInterfaceFullPortHopVariable = types.StringNull()
+		}
+	} else {
+		data.TunnelInterfaceFullPortHop = types.BoolNull()
+		data.TunnelInterfaceFullPortHopVariable = types.StringNull()
+	}
 	if value := res.Get(path + "per-tunnel-qos.vipType"); value.Exists() {
 		if value.String() == "variableName" {
 			data.PerTunnelQos = types.BoolNull()
@@ -2212,6 +2345,25 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 	} else {
 		data.TunnelInterfaceColor = types.StringNull()
 		data.TunnelInterfaceColorVariable = types.StringNull()
+	}
+	if value := res.Get(path + "tunnel-interface.color.description.vipType"); value.Exists() {
+		if value.String() == "variableName" {
+			data.TunnelInterfaceColorDescription = types.StringNull()
+
+			v := res.Get(path + "tunnel-interface.color.description.vipVariableName")
+			data.TunnelInterfaceColorDescriptionVariable = types.StringValue(v.String())
+
+		} else if value.String() == "ignore" {
+			data.TunnelInterfaceColorDescription = types.StringNull()
+			data.TunnelInterfaceColorDescriptionVariable = types.StringNull()
+		} else if value.String() == "constant" {
+			v := res.Get(path + "tunnel-interface.color.description.vipValue")
+			data.TunnelInterfaceColorDescription = types.StringValue(v.String())
+			data.TunnelInterfaceColorDescriptionVariable = types.StringNull()
+		}
+	} else {
+		data.TunnelInterfaceColorDescription = types.StringNull()
+		data.TunnelInterfaceColorDescriptionVariable = types.StringNull()
 	}
 	if value := res.Get(path + "tunnel-interface.last-resort-circuit.vipType"); value.Exists() {
 		if value.String() == "variableName" {
@@ -2426,20 +2578,20 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 		if value.String() == "variableName" {
 			data.TunnelInterfaceColorRestrict = types.BoolNull()
 
-		} else if value.String() == "ignore" {
-			data.TunnelInterfaceColorRestrict = types.BoolValue(false)
+			v := res.Get(path + "tunnel-interface.color.restrict.vipVariableName")
+			data.TunnelInterfaceColorRestrictVariable = types.StringValue(v.String())
 
+		} else if value.String() == "ignore" {
+			data.TunnelInterfaceColorRestrict = types.BoolNull()
+			data.TunnelInterfaceColorRestrictVariable = types.StringNull()
 		} else if value.String() == "constant" {
 			v := res.Get(path + "tunnel-interface.color.restrict.vipValue")
 			data.TunnelInterfaceColorRestrict = types.BoolValue(v.Bool())
-
+			data.TunnelInterfaceColorRestrictVariable = types.StringNull()
 		}
-	} else if value := res.Get(path + "tunnel-interface.color.restrict"); value.Exists() {
-		data.TunnelInterfaceColorRestrict = types.BoolValue(true)
-
 	} else {
 		data.TunnelInterfaceColorRestrict = types.BoolNull()
-
+		data.TunnelInterfaceColorRestrictVariable = types.StringNull()
 	}
 	if value := res.Get(path + "tunnel-interface.carrier.vipType"); value.Exists() {
 		if value.String() == "variableName" {
@@ -3171,6 +3323,25 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 		data.VpnQosMap = types.StringNull()
 		data.VpnQosMapVariable = types.StringNull()
 	}
+	if value := res.Get(path + "service-provider.vipType"); value.Exists() {
+		if value.String() == "variableName" {
+			data.ServiceProviderName = types.StringNull()
+
+			v := res.Get(path + "service-provider.vipVariableName")
+			data.ServiceProviderNameVariable = types.StringValue(v.String())
+
+		} else if value.String() == "ignore" {
+			data.ServiceProviderName = types.StringNull()
+			data.ServiceProviderNameVariable = types.StringNull()
+		} else if value.String() == "constant" {
+			v := res.Get(path + "service-provider.vipValue")
+			data.ServiceProviderName = types.StringValue(v.String())
+			data.ServiceProviderNameVariable = types.StringNull()
+		}
+	} else {
+		data.ServiceProviderName = types.StringNull()
+		data.ServiceProviderNameVariable = types.StringNull()
+	}
 	if value := res.Get(path + "bandwidth-upstream.vipType"); value.Exists() {
 		if value.String() == "variableName" {
 			data.BandwidthUpstream = types.Int64Null()
@@ -3278,6 +3449,58 @@ func (data *VPNInterfaceDSLPPPoE) fromBody(ctx context.Context, res gjson.Result
 	} else {
 		if len(data.AccessLists) > 0 {
 			data.AccessLists = []VPNInterfaceDSLPPPoEAccessLists{}
+		}
+	}
+	if value := res.Get(path + "ipv6.access-list.vipValue"); len(value.Array()) > 0 {
+		data.Ipv6AccessLists = make([]VPNInterfaceDSLPPPoEIpv6AccessLists, 0)
+		value.ForEach(func(k, v gjson.Result) bool {
+			item := VPNInterfaceDSLPPPoEIpv6AccessLists{}
+			if cValue := v.Get("vipOptional"); cValue.Exists() {
+				item.Optional = types.BoolValue(cValue.Bool())
+			} else {
+				item.Optional = types.BoolNull()
+			}
+			if cValue := v.Get("direction.vipType"); cValue.Exists() {
+				if cValue.String() == "variableName" {
+					item.Direction = types.StringNull()
+
+				} else if cValue.String() == "ignore" {
+					item.Direction = types.StringNull()
+
+				} else if cValue.String() == "constant" {
+					cv := v.Get("direction.vipValue")
+					item.Direction = types.StringValue(cv.String())
+
+				}
+			} else {
+				item.Direction = types.StringNull()
+
+			}
+			if cValue := v.Get("acl-name.vipType"); cValue.Exists() {
+				if cValue.String() == "variableName" {
+					item.AclName = types.StringNull()
+
+					cv := v.Get("acl-name.vipVariableName")
+					item.AclNameVariable = types.StringValue(cv.String())
+
+				} else if cValue.String() == "ignore" {
+					item.AclName = types.StringNull()
+					item.AclNameVariable = types.StringNull()
+				} else if cValue.String() == "constant" {
+					cv := v.Get("acl-name.vipValue")
+					item.AclName = types.StringValue(cv.String())
+					item.AclNameVariable = types.StringNull()
+				}
+			} else {
+				item.AclName = types.StringNull()
+				item.AclNameVariable = types.StringNull()
+			}
+			data.Ipv6AccessLists = append(data.Ipv6AccessLists, item)
+			return true
+		})
+	} else {
+		if len(data.Ipv6AccessLists) > 0 {
+			data.Ipv6AccessLists = []VPNInterfaceDSLPPPoEIpv6AccessLists{}
 		}
 	}
 	if value := res.Get(path + "policer.vipValue"); len(value.Array()) > 0 {
@@ -3539,6 +3762,9 @@ func (data *VPNInterfaceDSLPPPoE) hasChanges(ctx context.Context, state *VPNInte
 	if !data.TunnelInterfaceBorder.Equal(state.TunnelInterfaceBorder) {
 		hasChanges = true
 	}
+	if !data.TunnelInterfaceFullPortHop.Equal(state.TunnelInterfaceFullPortHop) {
+		hasChanges = true
+	}
 	if !data.PerTunnelQos.Equal(state.PerTunnelQos) {
 		hasChanges = true
 	}
@@ -3549,6 +3775,9 @@ func (data *VPNInterfaceDSLPPPoE) hasChanges(ctx context.Context, state *VPNInte
 		hasChanges = true
 	}
 	if !data.TunnelInterfaceColor.Equal(state.TunnelInterfaceColor) {
+		hasChanges = true
+	}
+	if !data.TunnelInterfaceColorDescription.Equal(state.TunnelInterfaceColorDescription) {
 		hasChanges = true
 	}
 	if !data.TunnelInterfaceLastResortCircuit.Equal(state.TunnelInterfaceLastResortCircuit) {
@@ -3707,6 +3936,9 @@ func (data *VPNInterfaceDSLPPPoE) hasChanges(ctx context.Context, state *VPNInte
 	if !data.VpnQosMap.Equal(state.VpnQosMap) {
 		hasChanges = true
 	}
+	if !data.ServiceProviderName.Equal(state.ServiceProviderName) {
+		hasChanges = true
+	}
 	if !data.BandwidthUpstream.Equal(state.BandwidthUpstream) {
 		hasChanges = true
 	}
@@ -3724,6 +3956,18 @@ func (data *VPNInterfaceDSLPPPoE) hasChanges(ctx context.Context, state *VPNInte
 				hasChanges = true
 			}
 			if !data.AccessLists[i].AclName.Equal(state.AccessLists[i].AclName) {
+				hasChanges = true
+			}
+		}
+	}
+	if len(data.Ipv6AccessLists) != len(state.Ipv6AccessLists) {
+		hasChanges = true
+	} else {
+		for i := range data.Ipv6AccessLists {
+			if !data.Ipv6AccessLists[i].Direction.Equal(state.Ipv6AccessLists[i].Direction) {
+				hasChanges = true
+			}
+			if !data.Ipv6AccessLists[i].AclName.Equal(state.Ipv6AccessLists[i].AclName) {
 				hasChanges = true
 			}
 		}
