@@ -35,10 +35,14 @@ data "sdwan_service_lan_vpn_interface_ethernet_feature" "example" {
 
 ### Read-Only
 
-- `acl_ipv4_egress_policy_id` (String)
-- `acl_ipv4_ingress_policy_id` (String)
-- `acl_ipv6_egress_policy_id` (String)
-- `acl_ipv6_ingress_policy_id` (String)
+- `acl_ipv4_egress_policy_id` (String) IPv4 ACL egress feature ID
+- `acl_ipv4_egress_policy_id_variable` (String) Variable name
+- `acl_ipv4_ingress_policy_id` (String) IPv4 ACL ingress feature ID
+- `acl_ipv4_ingress_policy_id_variable` (String) Variable name
+- `acl_ipv6_egress_policy_id` (String) IPv6 ACL egress feature ID
+- `acl_ipv6_egress_policy_id_variable` (String) Variable name
+- `acl_ipv6_ingress_policy_id` (String) IPv6 ACL ingress feature ID
+- `acl_ipv6_ingress_policy_id_variable` (String) Variable name
 - `acl_shaping_rate` (Number) Shaping Rate (Kbps)
 - `acl_shaping_rate_variable` (String) Variable name
 - `arp_timeout` (Number) Timeout value for dynamically learned ARP entries, <0..2678400> seconds
@@ -188,6 +192,7 @@ Read-Only:
 - `timer` (Number) Timer interval for successive advertisements, in milliseconds
 - `timer_variable` (String) Variable name
 - `tloc_pref_change_value` (Number) Timer interval for successive advertisements, in milliseconds
+- `tloc_pref_change_value_variable` (String) Variable name
 - `tloc_prefix_change` (Boolean) Timer interval for successive advertisements, in milliseconds
 - `track_omp` (Boolean) Track OMP status
 - `tracking_objects` (Attributes List) Tracking object for VRRP configuration (see [below for nested schema](#nestedatt--ipv4_vrrps--tracking_objects))
