@@ -92,6 +92,9 @@
           },
           "saasApp": {
             "type": "boolean"
+          },
+          "standardCorAppListEndpoint": {
+            "type": "string"
           }
         },
         "required": [
@@ -128,7 +131,7 @@
         ]
       },
       "metadata": {
-        "minVManageVersion": "20.18.1"
+        "minVManageVersion": "20.18.3"
       }
     },
     "required": [
