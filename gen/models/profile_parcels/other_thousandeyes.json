@@ -35,7 +35,9 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -43,14 +45,19 @@
                           "maxLength": 210
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -79,7 +86,10 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     }
                   ]
@@ -92,7 +102,9 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "type": "integer",
@@ -100,14 +112,19 @@
                           "maximum": 65530
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -126,17 +143,24 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["default"]
+                          "enum": [
+                            "default"
+                          ]
                         }
                       },
-                      "required": ["optionType"],
+                      "required": [
+                        "optionType"
+                      ],
                       "additionalProperties": false
                     }
                   ]
@@ -149,7 +173,9 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -175,21 +201,29 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "type": "string",
                           "pattern": "(?:(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))|^AUTO$"
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     }
                   ]
@@ -202,7 +236,9 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -263,14 +299,19 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -312,7 +353,10 @@
                           ]
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     }
                   ]
@@ -325,7 +369,9 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -351,21 +397,29 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "type": "string",
                           "pattern": "(?:(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))|^AUTO$"
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     }
                   ]
@@ -378,21 +432,28 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "type": "string",
                           "pattern": "(^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$)|^AUTO$"
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -418,7 +479,10 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -448,7 +512,10 @@
                           "pattern": "(^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$)|^AUTO$"
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -504,7 +571,9 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["global"]
+                          "enum": [
+                            "global"
+                          ]
                         },
                         "value": {
                           "minLength": 1,
@@ -512,14 +581,19 @@
                           "maxLength": 235
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["variable"]
+                          "enum": [
+                            "variable"
+                          ]
                         },
                         "value": {
                           "type": "string",
@@ -539,17 +613,24 @@
                           "maxLength": 128
                         }
                       },
-                      "required": ["optionType", "value"],
+                      "required": [
+                        "optionType",
+                        "value"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": ["default"]
+                          "enum": [
+                            "default"
+                          ]
                         }
                       },
-                      "required": ["optionType"],
+                      "required": [
+                        "optionType"
+                      ],
                       "additionalProperties": false
                     }
                   ]
@@ -566,13 +647,18 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["global"]
+                              "enum": [
+                                "global"
+                              ]
                             },
                             "value": {
                               "const": "static"
                             }
                           },
-                          "required": ["optionType", "value"],
+                          "required": [
+                            "optionType",
+                            "value"
+                          ],
                           "additionalProperties": false
                         },
                         "proxyHost": {
@@ -583,7 +669,9 @@
                               "properties": {
                                 "optionType": {
                                   "type": "string",
-                                  "enum": ["global"]
+                                  "enum": [
+                                    "global"
+                                  ]
                                 },
                                 "value": {
                                   "minLength": 1,
@@ -592,14 +680,19 @@
                                   "pattern": "^[^\\s\\\"]*$"
                                 }
                               },
-                              "required": ["optionType", "value"],
+                              "required": [
+                                "optionType",
+                                "value"
+                              ],
                               "additionalProperties": false
                             },
                             {
                               "properties": {
                                 "optionType": {
                                   "type": "string",
-                                  "enum": ["variable"]
+                                  "enum": [
+                                    "variable"
+                                  ]
                                 },
                                 "value": {
                                   "type": "string",
@@ -619,7 +712,10 @@
                                   "maxLength": 128
                                 }
                               },
-                              "required": ["optionType", "value"],
+                              "required": [
+                                "optionType",
+                                "value"
+                              ],
                               "additionalProperties": false
                             }
                           ]
@@ -632,7 +728,9 @@
                               "properties": {
                                 "optionType": {
                                   "type": "string",
-                                  "enum": ["global"]
+                                  "enum": [
+                                    "global"
+                                  ]
                                 },
                                 "value": {
                                   "minimum": 1,
@@ -640,14 +738,19 @@
                                   "type": "integer"
                                 }
                               },
-                              "required": ["optionType", "value"],
+                              "required": [
+                                "optionType",
+                                "value"
+                              ],
                               "additionalProperties": false
                             },
                             {
                               "properties": {
                                 "optionType": {
                                   "type": "string",
-                                  "enum": ["variable"]
+                                  "enum": [
+                                    "variable"
+                                  ]
                                 },
                                 "value": {
                                   "type": "string",
@@ -666,13 +769,18 @@
                                   "maxLength": 128
                                 }
                               },
-                              "required": ["optionType", "value"],
+                              "required": [
+                                "optionType",
+                                "value"
+                              ],
                               "additionalProperties": false
                             }
                           ]
                         }
                       },
-                      "required": ["proxyType"],
+                      "required": [
+                        "proxyType"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -683,13 +791,18 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["global"]
+                              "enum": [
+                                "global"
+                              ]
                             },
                             "value": {
                               "const": "pac"
                             }
                           },
-                          "required": ["optionType", "value"],
+                          "required": [
+                            "optionType",
+                            "value"
+                          ],
                           "additionalProperties": false
                         },
                         "pacUrl": {
@@ -700,7 +813,9 @@
                               "properties": {
                                 "optionType": {
                                   "type": "string",
-                                  "enum": ["global"]
+                                  "enum": [
+                                    "global"
+                                  ]
                                 },
                                 "value": {
                                   "minLength": 1,
@@ -709,14 +824,19 @@
                                   "pattern": "^[^\\s\\\"]*$"
                                 }
                               },
-                              "required": ["optionType", "value"],
+                              "required": [
+                                "optionType",
+                                "value"
+                              ],
                               "additionalProperties": false
                             },
                             {
                               "properties": {
                                 "optionType": {
                                   "type": "string",
-                                  "enum": ["variable"]
+                                  "enum": [
+                                    "variable"
+                                  ]
                                 },
                                 "value": {
                                   "type": "string",
@@ -736,13 +856,18 @@
                                   "maxLength": 128
                                 }
                               },
-                              "required": ["optionType", "value"],
+                              "required": [
+                                "optionType",
+                                "value"
+                              ],
                               "additionalProperties": false
                             }
                           ]
                         }
                       },
-                      "required": ["proxyType"],
+                      "required": [
+                        "proxyType"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -753,17 +878,24 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["global"]
+                              "enum": [
+                                "global"
+                              ]
                             },
                             "value": {
                               "const": "none"
                             }
                           },
-                          "required": ["optionType", "value"],
+                          "required": [
+                            "optionType",
+                            "value"
+                          ],
                           "additionalProperties": false
                         }
                       },
-                      "required": ["proxyType"],
+                      "required": [
+                        "proxyType"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -868,7 +1000,11 @@
                   ]
                 }
               },
-              "required": ["token", "proxyConfig", "vpn"],
+              "required": [
+                "token",
+                "proxyConfig",
+                "vpn"
+              ],
               "additionalProperties": false,
               "dependencies": {
                 "teMgmtIp": {
@@ -880,7 +1016,9 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["global"]
+                              "enum": [
+                                "global"
+                              ]
                             }
                           }
                         },
@@ -888,7 +1026,9 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["variable"]
+                              "enum": [
+                                "variable"
+                              ]
                             }
                           }
                         }
@@ -905,7 +1045,9 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["global"]
+                              "enum": [
+                                "global"
+                              ]
                             }
                           }
                         },
@@ -913,7 +1055,9 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["variable"]
+                              "enum": [
+                                "variable"
+                              ]
                             }
                           }
                         }
@@ -930,7 +1074,9 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["global"]
+                              "enum": [
+                                "global"
+                              ]
                             }
                           }
                         },
@@ -938,7 +1084,9 @@
                           "properties": {
                             "optionType": {
                               "type": "string",
-                              "enum": ["variable"]
+                              "enum": [
+                                "variable"
+                              ]
                             }
                           }
                         }
@@ -956,7 +1104,9 @@
                         "properties": {
                           "optionType": {
                             "type": "string",
-                            "enum": ["global"]
+                            "enum": [
+                              "global"
+                            ]
                           }
                         }
                       }
@@ -969,7 +1119,9 @@
                         "properties": {
                           "optionType": {
                             "type": "string",
-                            "enum": ["global"]
+                            "enum": [
+                              "global"
+                            ]
                           }
                         }
                       }
@@ -984,7 +1136,9 @@
                         "properties": {
                           "optionType": {
                             "type": "string",
-                            "enum": ["variable"]
+                            "enum": [
+                              "variable"
+                            ]
                           }
                         }
                       }
@@ -997,7 +1151,9 @@
                         "properties": {
                           "optionType": {
                             "type": "string",
-                            "enum": ["variable"]
+                            "enum": [
+                              "variable"
+                            ]
                           }
                         }
                       }
@@ -1146,9 +1302,14 @@
         ]
       }
     },
-    "required": ["data"],
+    "required": [
+      "data"
+    ],
     "not": {
-      "required": ["metadata", "documentation"]
+      "required": [
+        "metadata",
+        "documentation"
+      ]
     },
     "additionalProperties": false
   }
