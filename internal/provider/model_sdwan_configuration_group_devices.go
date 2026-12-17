@@ -342,11 +342,18 @@ func (data *ConfigurationGroupDevices) fromBodyConfigGroupDeviceVariables(ctx co
 				if data.Devices[i].Id.ValueString() == deviceId {
 					if cValue := v.Get("variables"); cValue.Exists() && len(cValue.Array()) > 0 {
 						stateHasVariables := len(data.Devices[i].Variables) > 0
+						// A variable without a value is optional. The Manager returns some of them with
+						// an empty value instead (e.g. an unset EIGRP route policy), which is skipped too
+						// unless original sets it.
+						unset := func(cv gjson.Result) bool {
+							value := cv.Get("value")
+							return !value.Exists() || (value.Type == gjson.String && value.Str == "" && !original.hasDeviceVariable(deviceId, cv.Get("name").String()))
+						}
 
 						// First pass: check if API only has system variables
 						hasNonSystemVariables := false
 						cValue.ForEach(func(ck, cv gjson.Result) bool {
-							if !cv.Get("value").Exists() {
+							if unset(cv) {
 								return true
 							}
 							varName := cv.Get("name").String()
@@ -366,7 +373,7 @@ func (data *ConfigurationGroupDevices) fromBodyConfigGroupDeviceVariables(ctx co
 						data.Devices[i].Variables = make([]ConfigurationGroupDevicesDevicesVariables, 0)
 						cValue.ForEach(func(ck, cv gjson.Result) bool {
 							// skip optional variables
-							if !cv.Get("value").Exists() {
+							if unset(cv) {
 								return true
 							}
 							cItem := ConfigurationGroupDevicesDevicesVariables{}
@@ -501,4 +508,21 @@ func (data *ConfigurationGroupDevices) processImport(ctx context.Context) {
 	for i := range data.Devices {
 		data.Devices[i].Deploy = types.BoolValue(true)
 	}
+}
+
+// hasDeviceVariable reports whether data sets the variable name of device deviceId; data may be nil.
+func (data *ConfigurationGroupDevices) hasDeviceVariable(deviceId, name string) bool {
+	if data == nil {
+		return false
+	}
+	for _, device := range data.Devices {
+		if device.Id.ValueString() == deviceId {
+			for _, variable := range device.Variables {
+				if variable.Name.ValueString() == name {
+					return !variable.Value.IsNull() || !variable.ListValue.IsNull()
+				}
+			}
+		}
+	}
+	return false
 }
