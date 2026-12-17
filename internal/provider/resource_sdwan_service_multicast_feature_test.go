@@ -171,3 +171,41 @@ func testAccSdwanServiceMulticastProfileParcelConfig_all() string {
 }
 
 // End of section. //template:end testAccConfigAll
+
+// SD-WAN Manager 20.18.5 accepts a static RP without an access list (sent as default),
+// earlier versions require one, so this test needs a 20.18.5 Manager.
+func TestAccSdwanServiceMulticastProfileParcelStaticRpWithoutAccessList(t *testing.T) {
+	if os.Getenv("SDWAN_2018") == "" {
+		t.Skip("skipping test, set environment variable SDWAN_2018")
+	}
+	const res = "sdwan_service_multicast_feature.test"
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSdwanServiceMulticastPrerequisitesProfileParcelConfig + testAccSdwanServiceMulticastProfileParcelConfig_staticRpWithoutAccessList(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet(res, "id"),
+					resource.TestCheckResourceAttr(res, "static_rp_addresses.0.ip_address", "1.2.3.4"),
+					resource.TestCheckNoResourceAttr(res, "static_rp_addresses.0.access_list"),
+					resource.TestCheckNoResourceAttr(res, "static_rp_addresses.0.access_list_variable"),
+				),
+			},
+		},
+	})
+}
+
+func testAccSdwanServiceMulticastProfileParcelConfig_staticRpWithoutAccessList() string {
+	config := `resource "sdwan_service_multicast_feature" "test" {` + "\n"
+	config += ` name = "TF_TEST_RP_NO_ACL"` + "\n"
+	config += ` description = "Terraform integration test"` + "\n"
+	config += `	feature_profile_id = sdwan_service_feature_profile.test.id` + "\n"
+	config += `	pim_source_specific_multicast_enable = true` + "\n"
+	config += `	static_rp_addresses = [{` + "\n"
+	config += `	  ip_address = "1.2.3.4"` + "\n"
+	config += `	  override = false` + "\n"
+	config += `	}]` + "\n"
+	config += `}` + "\n"
+	return config
+}

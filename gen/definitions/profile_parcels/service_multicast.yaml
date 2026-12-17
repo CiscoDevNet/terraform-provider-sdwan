@@ -75,6 +75,7 @@ attributes:
       example: 1.2.3.4
     - model_name: accessList
       example: 1
+      description: SD-WAN Manager 20.18.5 accepts an unset access list (sent as default), earlier versions require one
     - model_name: override
       example: false
   - model_name: enableAutoRPFlag
