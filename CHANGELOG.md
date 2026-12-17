@@ -2,6 +2,8 @@
 
 - Add `interface_description` attribute to `interfaces` of `sdwan_service_switchport_feature` resource and data source (SD-WAN Manager 20.18.5+)
 - Fix `sdwan_service_switchport_feature` failing on SD-WAN Manager 20.18.5 when `interfaces[].enable_dot1x` is not set: the default sent is now `false` from 20.18.5 and stays `true` on earlier versions
+- Bump `sdwan_service_appqoe_feature` to the 20.18.5 schema: add `address_variable` to `forwarder_service_node_groups[].service_nodes` (device-specific service node address, SD-WAN Manager 20.18.5 or later); it is not sent to earlier versions
+- Add the `variable_min_version` option to the resource definitions: it gates only the `<attr>_variable` option of an attribute by SD-WAN Manager version, so the global option is unaffected and the documentation of the variable option states the version
 
 ## 0.12.1
 
