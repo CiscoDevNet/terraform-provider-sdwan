@@ -301,15 +301,20 @@ func (r *ConfigurationGroupDevicesResource) adoptedPriorState(ctx context.Contex
 // type of each variable and, for the variables SD-WAN Manager marks as parcel references (from
 // 20.18.5, e.g. a route policy set by a device variable), the parcels they can reference.
 func (r *ConfigurationGroupDevicesResource) getDeviceVariableTypes(ctx context.Context, configGroupId string) (map[string]string, map[string][]referenceTarget) {
-	varTypes := make(map[string]string)
-	refs := make(map[string][]referenceTarget)
-
 	path := fmt.Sprintf("/v1/config-group/%v/device/variables/schema", configGroupId)
 	res, err := r.client.Get(path)
 	if err != nil {
 		tflog.Debug(ctx, fmt.Sprintf("Failed to fetch variable schema: %s", err))
-		return varTypes, refs
+		return make(map[string]string), make(map[string][]referenceTarget)
 	}
+	return deviceVariableTypes(res)
+}
+
+// deviceVariableTypes returns, from the variable schema of a configuration group, the value type of
+// each variable and the parcels each reference variable can reference.
+func deviceVariableTypes(res gjson.Result) (map[string]string, map[string][]referenceTarget) {
+	varTypes := make(map[string]string)
+	refs := make(map[string][]referenceTarget)
 
 	for _, item := range res.Array() {
 		variablesArray := item.Get("variables")
@@ -471,6 +476,16 @@ func withReferenceIDs(data ConfigurationGroupDevices, refs map[string][]referenc
 // On import there is no state or plan yet, so every reference ID is replaced, as the configuration
 // usually names the parcels.
 func (r *ConfigurationGroupDevicesResource) withReferenceNames(ctx context.Context, data *ConfigurationGroupDevices, original *ConfigurationGroupDevices, importing bool) error {
+	if !needsReferenceNames(data, original, importing) {
+		return nil
+	}
+	_, refs := r.getDeviceVariableTypes(ctx, data.ConfigurationGroupId.ValueString())
+	return replaceReferenceNames(data, original, importing, refs, r.referenceParcels())
+}
+
+// referenceNameNeeded returns whether a variable of a device, read from the Manager, holds a parcel
+// ID to replace by its name: always on import, otherwise only where original holds a name.
+func referenceNameNeeded(original *ConfigurationGroupDevices, importing bool) func(deviceId string, variable ConfigurationGroupDevicesDevicesVariables) bool {
 	originalValue := func(deviceId, name string) string {
 		for _, device := range original.Devices {
 			if device.Id.ValueString() == deviceId {
@@ -483,7 +498,7 @@ func (r *ConfigurationGroupDevicesResource) withReferenceNames(ctx context.Conte
 		}
 		return ""
 	}
-	needsName := func(deviceId string, variable ConfigurationGroupDevicesDevicesVariables) bool {
+	return func(deviceId string, variable ConfigurationGroupDevicesDevicesVariables) bool {
 		value := variable.Value.ValueString()
 		if importing {
 			return isUUID(value)
@@ -491,16 +506,26 @@ func (r *ConfigurationGroupDevicesResource) withReferenceNames(ctx context.Conte
 		name := originalValue(deviceId, variable.Name.ValueString())
 		return isUUID(value) && name != "" && name != value && !isUUID(name)
 	}
+}
 
-	if (original == nil && !importing) || !slices.ContainsFunc(data.Devices, func(device ConfigurationGroupDevicesDevices) bool {
+// needsReferenceNames returns whether any variable of data needs replaceReferenceNames, so the
+// variable schema and the parcels are read only then.
+func needsReferenceNames(data, original *ConfigurationGroupDevices, importing bool) bool {
+	if original == nil && !importing {
+		return false
+	}
+	needsName := referenceNameNeeded(original, importing)
+	return slices.ContainsFunc(data.Devices, func(device ConfigurationGroupDevicesDevices) bool {
 		return slices.ContainsFunc(device.Variables, func(variable ConfigurationGroupDevicesDevicesVariables) bool {
 			return needsName(device.Id.ValueString(), variable)
 		})
-	}) {
-		return nil
-	}
-	_, refs := r.getDeviceVariableTypes(ctx, data.ConfigurationGroupId.ValueString())
-	parcels := r.referenceParcels()
+	})
+}
+
+// replaceReferenceNames replaces in data the parcel IDs that referenceNameNeeded selects by the
+// parcels' names. An ID that no parcel has is kept.
+func replaceReferenceNames(data, original *ConfigurationGroupDevices, importing bool, refs map[string][]referenceTarget, parcels func(referenceTarget) ([]gjson.Result, error)) error {
+	needsName := referenceNameNeeded(original, importing)
 	for i, device := range data.Devices {
 		for j, variable := range device.Variables {
 			if targets := refs[variable.Name.ValueString()]; len(targets) > 0 && needsName(device.Id.ValueString(), variable) {
