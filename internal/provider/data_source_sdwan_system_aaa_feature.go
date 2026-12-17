@@ -202,6 +202,10 @@ func (d *SystemAAAProfileParcelDataSource) Schema(ctx context.Context, req datas
 										MarkdownDescription: "Set IP address of Radius server",
 										Computed:            true,
 									},
+									"address_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+										Computed:            true,
+									},
 									"auth_port": schema.Int64Attribute{
 										MarkdownDescription: "Set Authentication port to use to connect to Radius server",
 										Computed:            true,
@@ -332,6 +336,10 @@ func (d *SystemAAAProfileParcelDataSource) Schema(ctx context.Context, req datas
 								Attributes: map[string]schema.Attribute{
 									"address": schema.StringAttribute{
 										MarkdownDescription: "Set IP address of TACACS server",
+										Computed:            true,
+									},
+									"address_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 										Computed:            true,
 									},
 									"port": schema.Int64Attribute{

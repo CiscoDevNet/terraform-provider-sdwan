@@ -58,6 +58,7 @@ attributes:
           - model_name: address
             id: true
             example: 1.2.3.4
+            variable_min_version: 20.18.5
           - model_name: authPort
             example: 1812
           - model_name: acctPort
@@ -112,6 +113,7 @@ attributes:
           - model_name: address
             id: true
             example: 1.2.3.4
+            variable_min_version: 20.18.5
           - model_name: port
             example: 49
           - model_name: timeout

@@ -779,6 +779,43 @@
                               "value"
                             ],
                             "additionalProperties": false
+                          },
+                          {
+                            "properties": {
+                              "optionType": {
+                                "type": "string",
+                                "enum": [
+                                  "variable"
+                                ]
+                              },
+                              "value": {
+                                "type": "string",
+                                "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "default": {
+                                "type": "string",
+                                "oneOf": [
+                                  {
+                                    "format": "ipv4"
+                                  },
+                                  {
+                                    "format": "ipv6"
+                                  }
+                                ]
+                              },
+                              "description": {
+                                "minLength": 1,
+                                "type": "string",
+                                "maxLength": 128
+                              }
+                            },
+                            "required": [
+                              "optionType",
+                              "value"
+                            ],
+                            "additionalProperties": false
                           }
                         ]
                       },
@@ -1702,6 +1739,43 @@
                                     "format": "ipv6"
                                   }
                                 ]
+                              }
+                            },
+                            "required": [
+                              "optionType",
+                              "value"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "properties": {
+                              "optionType": {
+                                "type": "string",
+                                "enum": [
+                                  "variable"
+                                ]
+                              },
+                              "value": {
+                                "type": "string",
+                                "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "default": {
+                                "type": "string",
+                                "oneOf": [
+                                  {
+                                    "format": "ipv4"
+                                  },
+                                  {
+                                    "format": "ipv6"
+                                  }
+                                ]
+                              },
+                              "description": {
+                                "minLength": 1,
+                                "type": "string",
+                                "maxLength": 128
                               }
                             },
                             "required": [

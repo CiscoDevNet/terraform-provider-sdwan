@@ -98,6 +98,7 @@ Read-Only:
 - `acct_port` (Number) Set Accounting port to use to connect to Radius server
 - `acct_port_variable` (String) Variable name
 - `address` (String) Set IP address of Radius server
+- `address_variable` (String) Variable name
 - `auth_port` (Number) Set Authentication port to use to connect to Radius server
 - `auth_port_variable` (String) Variable name
 - `key` (String, Sensitive) Set the Radius server shared key [Note: Catalyst SD-WAN Manager will encrypt this field before saving. Cleartext strings will not be returned back to the user in GET responses for sensitive fields.]
@@ -136,6 +137,7 @@ Read-Only:
 Read-Only:
 
 - `address` (String) Set IP address of TACACS server
+- `address_variable` (String) Variable name
 - `key` (String, Sensitive) Set the TACACS server shared key [Note: Catalyst SD-WAN Manager will encrypt this field before saving. Cleartext strings will not be returned back to the user in GET responses for sensitive fields.]
 - `key_enum` (String) Type of encyption. To be used for type 6
 - `key_variable` (String) Variable name

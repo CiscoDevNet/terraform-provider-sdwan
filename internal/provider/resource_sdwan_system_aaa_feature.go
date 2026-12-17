@@ -240,6 +240,10 @@ func (r *SystemAAAProfileParcelResource) Schema(ctx context.Context, req resourc
 										MarkdownDescription: helpers.NewAttributeDescription("Set IP address of Radius server").String,
 										Optional:            true,
 									},
+									"address_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
+										Optional:            true,
+									},
 									"auth_port": schema.Int64Attribute{
 										MarkdownDescription: helpers.NewAttributeDescription("Set Authentication port to use to connect to Radius server").AddIntegerRangeDescription(1, 65534).AddDefaultValueDescription("1812").String,
 										Optional:            true,
@@ -418,6 +422,10 @@ func (r *SystemAAAProfileParcelResource) Schema(ctx context.Context, req resourc
 								Attributes: map[string]schema.Attribute{
 									"address": schema.StringAttribute{
 										MarkdownDescription: helpers.NewAttributeDescription("Set IP address of TACACS server").String,
+										Optional:            true,
+									},
+									"address_variable": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Variable name, Attribute conditional on SD-WAN Manager version `20.18.5` or higher").String,
 										Optional:            true,
 									},
 									"port": schema.Int64Attribute{
