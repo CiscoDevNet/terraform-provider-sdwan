@@ -148,6 +148,14 @@ func (d *OtherThousandEyesProfileParcelDataSource) Schema(ctx context.Context, r
 							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
+						"secondary_name_server_ip": schema.StringAttribute{
+							MarkdownDescription: "Set the secondary name server",
+							Computed:            true,
+						},
+						"secondary_name_server_ip_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
 						"hostname": schema.StringAttribute{
 							MarkdownDescription: "Set the host name",
 							Computed:            true,

@@ -25,6 +25,10 @@ attributes:
       mandatory: true
       example: qwerqwerqwerqwerqwerqwerqwerqwer
     - model_name: vpn
+      # Both SD-WAN Manager 20.15 and 20.18.5 reject a default vpn, so an unset vpn is omitted:
+      # 20.15 accepts the omission, 20.18.5 requires vpn and rejects it with a clear error.
+      # mandatory has no effect on attributes nested in a list.
+      exclude_null: true
       example: 1
     - model_name: teMgmtIp
       tf_name: management_ip
@@ -39,6 +43,14 @@ attributes:
     - model_name: nameServer
       tf_name: name_server_ip
       example: 77.77.77.71
+    - model_name: nameServer1
+      tf_name: secondary_name_server_ip
+      example: 77.77.77.72
+      test_tags: [SDWAN_2018]
+      conditional_attribute:
+        conditions:
+          - type: MinVersion
+            value: 20.18.5
     - model_name: hostname
       example: thousandeyesHost
     - model_name: proxyType

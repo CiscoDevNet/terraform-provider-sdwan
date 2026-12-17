@@ -1,9 +1,9 @@
 {
   "request": {
     "$schema": "http://json-schema.org/draft/2019-09/schema",
-    "$id": "https://cisco.com/schema/profileparcel/sdwan/other/thousandeyes/post/request_schema.json",
+    "$id": "https://cisco.com/schema/profileparcel/sdwan/other/thousandeyes/common/request_schema.json",
     "title": "thousandeyes Parcel Schema",
-    "description": "thousandeyes profile parcel schema for POST request",
+    "description": "thousandeyes profile parcel schema for POST/PUT request",
     "type": "object",
     "properties": {
       "name": {
@@ -40,8 +40,8 @@
                           ]
                         },
                         "value": {
-                          "minLength": 1,
                           "type": "string",
+                          "minLength": 1,
                           "maxLength": 210
                         }
                       },
@@ -66,9 +66,19 @@
                           "maxLength": 128
                         },
                         "default": {
-                          "minLength": 1,
-                          "type": "string",
-                          "maxLength": 210
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[0-9a-z]{32}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[0-9]+$",
+                              "not": {
+                                "pattern": "^[0-9]{32}$"
+                              }
+                            }
+                          ]
                         },
                         "description": {
                           "minLength": 1,
@@ -174,8 +184,16 @@
                           "maxLength": 128
                         },
                         "default": {
-                          "type": "string",
-                          "pattern": "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)"
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                            },
+                            {
+                              "type": "string",
+                              "enum": ["AUTO"]
+                            }
+                          ]
                         },
                         "description": {
                           "minLength": 1,
@@ -199,7 +217,7 @@
                         },
                         "value": {
                           "type": "string",
-                          "pattern": "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)"
+                          "pattern": "(?:(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))|^AUTO$"
                         }
                       },
                       "required": [
@@ -229,40 +247,50 @@
                           "maxLength": 128
                         },
                         "default": {
-                          "type": "string",
-                          "enum": [
-                            "255.255.255.255",
-                            "255.255.255.254",
-                            "255.255.255.252",
-                            "255.255.255.248",
-                            "255.255.255.240",
-                            "255.255.255.224",
-                            "255.255.255.192",
-                            "255.255.255.128",
-                            "255.255.255.0",
-                            "255.255.254.0",
-                            "255.255.252.0",
-                            "255.255.248.0",
-                            "255.255.240.0",
-                            "255.255.224.0",
-                            "255.255.192.0",
-                            "255.255.128.0",
-                            "255.255.0.0",
-                            "255.254.0.0",
-                            "255.252.0.0",
-                            "255.240.0.0",
-                            "255.224.0.0",
-                            "255.192.0.0",
-                            "255.128.0.0",
-                            "255.0.0.0",
-                            "254.0.0.0",
-                            "252.0.0.0",
-                            "248.0.0.0",
-                            "240.0.0.0",
-                            "224.0.0.0",
-                            "192.0.0.0",
-                            "128.0.0.0",
-                            "0.0.0.0"
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "255.255.255.255",
+                                "255.255.255.254",
+                                "255.255.255.252",
+                                "255.255.255.248",
+                                "255.255.255.240",
+                                "255.255.255.224",
+                                "255.255.255.192",
+                                "255.255.255.128",
+                                "255.255.255.0",
+                                "255.255.254.0",
+                                "255.255.252.0",
+                                "255.255.248.0",
+                                "255.255.240.0",
+                                "255.255.224.0",
+                                "255.255.192.0",
+                                "255.255.128.0",
+                                "255.255.0.0",
+                                "255.254.0.0",
+                                "255.252.0.0",
+                                "255.248.0.0",
+                                "255.240.0.0",
+                                "255.224.0.0",
+                                "255.192.0.0",
+                                "255.128.0.0",
+                                "255.0.0.0",
+                                "254.0.0.0",
+                                "252.0.0.0",
+                                "248.0.0.0",
+                                "240.0.0.0",
+                                "224.0.0.0",
+                                "192.0.0.0",
+                                "128.0.0.0",
+                                "0.0.0.0",
+                                "AUTO"
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "enum": ["AUTO"]
+                            }
                           ]
                         },
                         "description": {
@@ -307,6 +335,7 @@
                             "255.255.0.0",
                             "255.254.0.0",
                             "255.252.0.0",
+                            "255.248.0.0",
                             "255.240.0.0",
                             "255.224.0.0",
                             "255.192.0.0",
@@ -319,7 +348,8 @@
                             "224.0.0.0",
                             "192.0.0.0",
                             "128.0.0.0",
-                            "0.0.0.0"
+                            "0.0.0.0",
+                            "AUTO"
                           ]
                         }
                       },
@@ -350,8 +380,16 @@
                           "maxLength": 128
                         },
                         "default": {
-                          "type": "string",
-                          "pattern": "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)"
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                            },
+                            {
+                              "type": "string",
+                              "enum": ["AUTO"]
+                            }
+                          ]
                         },
                         "description": {
                           "minLength": 1,
@@ -375,7 +413,7 @@
                         },
                         "value": {
                           "type": "string",
-                          "pattern": "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)"
+                          "pattern": "(?:(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))|^AUTO$"
                         }
                       },
                       "required": [
@@ -400,7 +438,7 @@
                         },
                         "value": {
                           "type": "string",
-                          "format": "ipv4"
+                          "pattern": "(^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$)|^AUTO$"
                         }
                       },
                       "required": [
@@ -424,8 +462,16 @@
                           "maxLength": 128
                         },
                         "default": {
-                          "type": "string",
-                          "format": "ipv4"
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                            },
+                            {
+                              "type": "string",
+                              "enum": ["AUTO"]
+                            }
+                          ]
                         },
                         "description": {
                           "minLength": 1,
@@ -443,14 +489,76 @@
                       "properties": {
                         "optionType": {
                           "type": "string",
-                          "enum": [
-                            "default"
-                          ]
+                          "enum": ["default"]
+                        }
+                      },
+                      "required": ["optionType"],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "nameServer1": {
+                  "description": "Set the secondary name server",
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "optionType": {
+                          "type": "string",
+                          "enum": ["global"]
+                        },
+                        "value": {
+                          "type": "string",
+                          "pattern": "(^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$)|^AUTO$"
                         }
                       },
                       "required": [
-                        "optionType"
+                        "optionType",
+                        "value"
                       ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "properties": {
+                        "optionType": {
+                          "type": "string",
+                          "enum": ["variable"]
+                        },
+                        "value": {
+                          "type": "string",
+                          "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "default": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)$"
+                            },
+                            {
+                              "type": "string",
+                              "enum": ["AUTO"]
+                            }
+                          ]
+                        },
+                        "description": {
+                          "minLength": 1,
+                          "type": "string",
+                          "maxLength": 128
+                        }
+                      },
+                      "required": ["optionType", "value"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "properties": {
+                        "optionType": {
+                          "type": "string",
+                          "enum": ["default"]
+                        }
+                      },
+                      "required": ["optionType"],
                       "additionalProperties": false
                     }
                   ]
@@ -496,6 +604,7 @@
                         "default": {
                           "minLength": 1,
                           "type": "string",
+                          "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "maxLength": 235
                         },
                         "description": {
@@ -567,7 +676,8 @@
                                 "value": {
                                   "minLength": 1,
                                   "type": "string",
-                                  "maxLength": 174
+                                  "maxLength": 174,
+                                  "pattern": "^[^\\s\\\"]*$"
                                 }
                               },
                               "required": [
@@ -593,7 +703,8 @@
                                 "default": {
                                   "minLength": 1,
                                   "type": "string",
-                                  "maxLength": 174
+                                  "maxLength": 174,
+                                  "pattern": "^[^\\s\\\"]*$"
                                 },
                                 "description": {
                                   "minLength": 1,
@@ -668,9 +779,7 @@
                         }
                       },
                       "required": [
-                        "proxyType",
-                        "proxyHost",
-                        "proxyPort"
+                        "proxyType"
                       ],
                       "additionalProperties": false
                     },
@@ -711,7 +820,8 @@
                                 "value": {
                                   "minLength": 1,
                                   "type": "string",
-                                  "maxLength": 183
+                                  "maxLength": 183,
+                                  "pattern": "^[^\\s\\\"]*$"
                                 }
                               },
                               "required": [
@@ -737,7 +847,8 @@
                                 "default": {
                                   "minLength": 1,
                                   "type": "string",
-                                  "maxLength": 183
+                                  "maxLength": 183,
+                                  "pattern": "^[^\\s\\\"]*$"
                                 },
                                 "description": {
                                   "minLength": 1,
@@ -755,8 +866,7 @@
                         }
                       },
                       "required": [
-                        "proxyType",
-                        "pacUrl"
+                        "proxyType"
                       ],
                       "additionalProperties": false
                     },
@@ -787,13 +897,113 @@
                         "proxyType"
                       ],
                       "additionalProperties": false
+                    },
+                    {
+                      "properties": {
+                        "proxyType": {
+                          "description": "Select Web Proxy Type",
+                          "type": "object",
+                          "properties": {
+                            "optionType": {
+                              "type": "string",
+                              "enum": ["global"]
+                            },
+                            "value": {
+                              "const": "either"
+                            }
+                          },
+                          "required": ["optionType", "value"],
+                          "additionalProperties": false
+                        },
+                        "proxyHost": {
+                          "properties": {
+                            "optionType": {
+                              "type": "string",
+                              "enum": ["variable"]
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "default": {
+                              "minLength": 1,
+                              "type": "string",
+                              "maxLength": 2048
+                            },
+                            "description": {
+                              "minLength": 1,
+                              "type": "string",
+                              "maxLength": 128
+                            }
+                          },
+                          "required": ["optionType", "value"],
+                          "additionalProperties": false
+                        },
+                        "proxyPort": {
+                          "properties": {
+                            "optionType": {
+                              "type": "string",
+                              "enum": ["variable"]
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "default": {
+                              "minLength": 1,
+                              "type": "string",
+                              "maxLength": 2048
+                            },
+                            "description": {
+                              "minLength": 1,
+                              "type": "string",
+                              "maxLength": 128
+                            }
+                          },
+                          "required": ["optionType", "value"],
+                          "additionalProperties": false
+                        },
+                        "pacUrl": {
+                          "properties": {
+                            "optionType": {
+                              "type": "string",
+                              "enum": ["variable"]
+                            },
+                            "value": {
+                              "type": "string",
+                              "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "default": {
+                              "minLength": 1,
+                              "type": "string",
+                              "maxLength": 2048
+                            },
+                            "description": {
+                              "minLength": 1,
+                              "type": "string",
+                              "maxLength": 128
+                            }
+                          },
+                          "required": ["optionType", "value"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["proxyType"],
+                      "additionalProperties": false
                     }
                   ]
                 }
               },
               "required": [
                 "token",
-                "proxyConfig"
+                "proxyConfig",
+                "vpn"
               ],
               "additionalProperties": false,
               "dependencies": {
@@ -972,25 +1182,66 @@
           "vedge-C8300-1N1S-6T",
           "vedge-C8300-2N2S-6T",
           "vedge-C8300-2N2S-4T2X",
+          "vedge-C8330-1N1S-4M2X",
           "vedge-C8375-E-G2",
+          "vedge-C8330-6TM4SX",
+          "vedge-C8330-6TM4X",
+          "vedge-C8351-G2",
+          "vedge-C8330X-6TM4SX",
+          "vedge-C8330X-6TM4X",
+          "vedge-C8355-G2",
           "vedge-ISR1100X-6G-XE",
           "vedge-C8500-12X4QC",
+          "vedge-C8530-12X4QC",
           "vedge-C8570-G2",
           "vedge-C8500-12X",
+          "vedge-C8530-12X",
           "vedge-C8550-G2",
           "vedge-C8500L-8S4X",
+          "vedge-C8530L-8S8X4Y",
           "vedge-C8475-G2",
+          "vedge-C8530L-8S2X2Y",
           "vedge-C8455-G2",
           "vedge-ASR-1001-X",
           "vedge-ASR-1002-X",
           "vedge-ASR-1006-X",
           "vedge-ASR-1001-HX",
-          "vedge-ASR-1002-HX"
+          "vedge-ASR-1002-HX",
+          "vedge-C1111X-8P",
+          "vedge-C1121X-8P",
+          "vedge-C1121X-8PLTEP",
+          "vedge-C1121X-8PLTEPW",
+          "vedge-C1126X-8PLTEP",
+          "vedge-C1127X-8PLTEP",
+          "vedge-C1127X-8PMLTEP",
+          "vedge-C1131X-8PLTEPW",
+          "vedge-C1131X-8PW",
+          "vedge-C1161X-8P",
+          "vedge-C1161X-8PLTEP",
+          "vedge-C8131X-1C-8T2S",
+          "vedge-C8151-G2",
+          "vedge-C8131X-1C-8P2S",
+          "vedge-C8161-G2",
+          "vedge-C8230X-8M2X",
+          "vedge-C8235-G2",
+          "vedge-C8230E-8TM2X",
+          "vedge-C8231-G2",
+          "vedge-C8230-1N-2M2X",
+          "vedge-C8231-E-G2",
+          "vedge-C8230X-1N-2M2X",
+          "vedge-C8235-E-G2",
+          "vedge-IR-1833",
+          "vedge-IR-1835",
+          "vedge-IR-1101",
+          "vedge-IR-8140H",
+          "vedge-IR-8140H-P",
+          "vedge-IR-8340",
+          "vedge-C8500-20X6C"
         ],
-        "minVManageVersion": "20.15.1"
+        "minVManageVersion": "20.18.2"
       },
       "documentation": {
-        "description": "This is the documentation for POST request schema for thousandeyes profile parcel",
+        "description": "This is the documentation for POST/PUT request schema for thousandeyes profile parcel",
         "details-1": "variable name should be present with given format as specified in schema if optionType value is variable",
         "details-2": "variable name should not be present if optionType value is NOT variable",
         "details-3": "when option Type is global,  value should be present with given format/restrictions as specified in schema",

@@ -63,5 +63,7 @@ Read-Only:
 - `proxy_port` (Number) Set the Proxy Port
 - `proxy_port_variable` (String) Variable name
 - `proxy_type` (String) Select Web Proxy Type
+- `secondary_name_server_ip` (String) Set the secondary name server
+- `secondary_name_server_ip_variable` (String) Variable name
 - `vpn` (Number) VPN number
 - `vpn_variable` (String) Variable name

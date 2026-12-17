@@ -38,6 +38,9 @@ func TestAccSdwanOtherThousandEyesProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.management_subnet_mask", "255.255.255.0"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.agent_default_gateway", "10.0.0.1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.name_server_ip", "77.77.77.71"))
+	if os.Getenv("SDWAN_2018") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.secondary_name_server_ip", "77.77.77.72"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.hostname", "thousandeyesHost"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.proxy_type", "static"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_other_thousandeyes_feature.test", "virtual_application.0.proxy_host", "proxy.thousandeyes.com"))
@@ -84,6 +87,9 @@ func testAccSdwanOtherThousandEyesProfileParcelConfig_all() string {
 	config += `	  management_subnet_mask = "255.255.255.0"` + "\n"
 	config += `	  agent_default_gateway = "10.0.0.1"` + "\n"
 	config += `	  name_server_ip = "77.77.77.71"` + "\n"
+	if os.Getenv("SDWAN_2018") != "" {
+		config += `	  secondary_name_server_ip = "77.77.77.72"` + "\n"
+	}
 	config += `	  hostname = "thousandeyesHost"` + "\n"
 	config += `	  proxy_type = "static"` + "\n"
 	config += `	  proxy_host = "proxy.thousandeyes.com"` + "\n"
