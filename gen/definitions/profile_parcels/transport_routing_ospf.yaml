@@ -64,6 +64,9 @@ attributes:
       data_path: [routePolicy]
       exclude_test: true
       example: 615d948f-34ee-4a2e-810e-a9bd8d3d48ec
+      variable: true
+      description: Set either route_policy_id or route_policy_id_variable, not both
+      variable_min_version: 20.18.5
   - model_name: routerLsa
     tf_name: router_lsas
     attributes: 
@@ -78,6 +81,9 @@ attributes:
     data_path: [routePolicy]
     exclude_test: true
     example: 615d948f-34ee-4a2e-810e-a9bd8d3d48ec
+    variable: true
+    description: Set either route_policy_id or route_policy_id_variable, not both
+    variable_min_version: 20.18.5
   - model_name: area
     tf_name: areas
     attributes: 
