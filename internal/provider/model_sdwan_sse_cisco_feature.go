@@ -23,6 +23,7 @@ import (
 	"fmt"
 	"net/url"
 
+	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
@@ -32,20 +33,22 @@ import (
 
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 type SSECisco struct {
-	Id                      types.String             `tfsdk:"id"`
-	Version                 types.Int64              `tfsdk:"version"`
-	Name                    types.String             `tfsdk:"name"`
-	Description             types.String             `tfsdk:"description"`
-	FeatureProfileId        types.String             `tfsdk:"feature_profile_id"`
-	ContextSharingForVpn    types.Bool               `tfsdk:"context_sharing_for_vpn"`
-	ContextSharingForSgt    types.Bool               `tfsdk:"context_sharing_for_sgt"`
-	Interfaces              []SSECiscoInterfaces     `tfsdk:"interfaces"`
-	InterfacePairs          []SSECiscoInterfacePairs `tfsdk:"interface_pairs"`
-	Region                  types.String             `tfsdk:"region"`
-	RegionVariable          types.String             `tfsdk:"region_variable"`
-	TrackerSourceIp         types.String             `tfsdk:"tracker_source_ip"`
-	TrackerSourceIpVariable types.String             `tfsdk:"tracker_source_ip_variable"`
-	Trackers                []SSECiscoTrackers       `tfsdk:"trackers"`
+	Id                             types.String             `tfsdk:"id"`
+	Version                        types.Int64              `tfsdk:"version"`
+	Name                           types.String             `tfsdk:"name"`
+	Description                    types.String             `tfsdk:"description"`
+	FeatureProfileId               types.String             `tfsdk:"feature_profile_id"`
+	ContextSharingForVpn           types.Bool               `tfsdk:"context_sharing_for_vpn"`
+	ContextSharingForSgt           types.Bool               `tfsdk:"context_sharing_for_sgt"`
+	Interfaces                     []SSECiscoInterfaces     `tfsdk:"interfaces"`
+	InterfacePairs                 []SSECiscoInterfacePairs `tfsdk:"interface_pairs"`
+	Region                         types.String             `tfsdk:"region"`
+	RegionVariable                 types.String             `tfsdk:"region_variable"`
+	TrackerSourceIp                types.String             `tfsdk:"tracker_source_ip"`
+	TrackerSourceIpVariable        types.String             `tfsdk:"tracker_source_ip_variable"`
+	NetworkTunnelGroupName         types.String             `tfsdk:"network_tunnel_group_name"`
+	NetworkTunnelGroupNameVariable types.String             `tfsdk:"network_tunnel_group_name_variable"`
+	Trackers                       []SSECiscoTrackers       `tfsdk:"trackers"`
 }
 
 type SSECiscoInterfaces struct {
@@ -122,7 +125,7 @@ func (data SSECisco) getPath() string {
 // End of section. //template:end getPath
 
 // Section below is generated&owned by "gen/generator.go". //template:begin toBody
-func (data SSECisco) toBody(ctx context.Context) string {
+func (data SSECisco) toBody(ctx context.Context, ver *version.Version) string {
 	body := ""
 	body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	body, _ = sjson.Set(body, "description", data.Description.ValueString())
@@ -498,6 +501,23 @@ func (data SSECisco) toBody(ctx context.Context) string {
 		if true {
 			body, _ = sjson.Set(body, path+"trackerSrcIp.optionType", "global")
 			body, _ = sjson.Set(body, path+"trackerSrcIp.value", data.TrackerSourceIp.ValueString())
+		}
+	}
+
+	if !data.NetworkTunnelGroupNameVariable.IsNull() {
+		if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+			body, _ = sjson.Set(body, path+"ntgName.optionType", "variable")
+			body, _ = sjson.Set(body, path+"ntgName.value", data.NetworkTunnelGroupNameVariable.ValueString())
+		}
+	} else if data.NetworkTunnelGroupName.IsNull() {
+		if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+			body, _ = sjson.Set(body, path+"ntgName.optionType", "default")
+			body, _ = sjson.Set(body, path+"ntgName.value", "auto")
+		}
+	} else {
+		if true && ver.GreaterThanOrEqual(version.Must(version.NewVersion("20.18.5"))) {
+			body, _ = sjson.Set(body, path+"ntgName.optionType", "default")
+			body, _ = sjson.Set(body, path+"ntgName.value", data.NetworkTunnelGroupName.ValueString())
 		}
 	}
 	if true {
@@ -937,6 +957,17 @@ func (data *SSECisco) fromBody(ctx context.Context, res gjson.Result, fullRead b
 			data.TrackerSourceIpVariable = types.StringValue(va.String())
 		} else if t.String() == "global" {
 			data.TrackerSourceIp = types.StringValue(va.String())
+		}
+	}
+	tempNetworkTunnelGroupName := data.NetworkTunnelGroupName
+	data.NetworkTunnelGroupName = types.StringNull()
+	data.NetworkTunnelGroupNameVariable = types.StringNull()
+	if t := res.Get(path + "ntgName.optionType"); t.Exists() {
+		va := res.Get(path + "ntgName.value")
+		if t.String() == "variable" {
+			data.NetworkTunnelGroupNameVariable = types.StringValue(va.String())
+		} else if t.String() == "global" || (t.String() == "default" && (!tempNetworkTunnelGroupName.IsNull() || fullRead)) {
+			data.NetworkTunnelGroupName = types.StringValue(va.String())
 		}
 	}
 	oldTrackers := data.Trackers
