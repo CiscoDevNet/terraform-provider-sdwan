@@ -40,6 +40,7 @@ attributes:
       description: Administrative state
       default_value_present: true
       exclude_test: true
+      variable_min_version: 20.18.5
     - model_name: description
       tf_name: interface_description
       description: Interface description
