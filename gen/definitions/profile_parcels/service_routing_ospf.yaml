@@ -65,15 +65,8 @@ attributes:
       variable: true
       exclude_test: true
       example: 615d948f-34ee-4a2e-810e-a9bd8d3d48ec
-      description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
-      conditional_attribute:
-        operator: or
-        conditions:
-          - type: MinVersion
-            value: 20.18.5
-          - name: route_policy_id
-            value: ''
-            negate: true
+      description: Set either route_policy_id or route_policy_id_variable, not both
+      variable_min_version: 20.18.5
     - model_name: translateRibMetric
       tf_name: translate_rib_metric
       example: false
@@ -96,15 +89,8 @@ attributes:
     variable: true
     exclude_test: true
     example: 615d948f-34ee-4a2e-810e-a9bd8d3d48ec
-    description: Set either route_policy_id or route_policy_id_variable, not both, and the variable option requires SD-WAN Manager 20.18.5 or later
-    conditional_attribute:
-      operator: or
-      conditions:
-        - type: MinVersion
-          value: 20.18.5
-        - name: route_policy_id
-          value: ''
-          negate: true
+    description: Set either route_policy_id or route_policy_id_variable, not both
+    variable_min_version: 20.18.5
   - model_name: area
     tf_name: areas
     attributes: 

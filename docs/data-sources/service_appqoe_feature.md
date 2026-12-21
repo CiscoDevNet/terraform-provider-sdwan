@@ -127,6 +127,7 @@ Read-Only:
 Read-Only:
 
 - `address` (String) IP Address
+- `address_variable` (String) Variable name
 
 
 
