@@ -140,24 +140,48 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 							MarkdownDescription: helpers.NewAttributeDescription("Seamless rate adaption").AddDefaultValueDescription("true").String,
 							Optional:            true,
 						},
+						"sra_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Optional:            true,
+						},
 						"mode_adsl1": schema.BoolAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set VDSL operating mode to adsl1").AddDefaultValueDescription("false").String,
+							Optional:            true,
+						},
+						"mode_adsl1_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Optional:            true,
 						},
 						"mode_adsl2": schema.BoolAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set VDSL operating mode to adsl2").AddDefaultValueDescription("false").String,
 							Optional:            true,
 						},
+						"mode_adsl2_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Optional:            true,
+						},
 						"mode_adsl2plus": schema.BoolAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set VDSL operating mode to adsl2plus").AddDefaultValueDescription("false").String,
+							Optional:            true,
+						},
+						"mode_adsl2plus_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Optional:            true,
 						},
 						"mode_vdsl2": schema.BoolAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set VDSL operating mode to vdsl2").AddDefaultValueDescription("false").String,
 							Optional:            true,
 						},
+						"mode_vdsl2_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Optional:            true,
+						},
 						"mode_ansi": schema.BoolAttribute{
 							MarkdownDescription: helpers.NewAttributeDescription("Set VDSL operating mode to ansi").AddDefaultValueDescription("false").String,
+							Optional:            true,
+						},
+						"mode_ansi_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Optional:            true,
 						},
 						"vdsl_modem_configuration": schema.StringAttribute{
@@ -236,6 +260,10 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 			},
 			"ppp_authentication_protocol_pap": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("PPP Authentication Protocol PAP").AddDefaultValueDescription("false").String,
+				Optional:            true,
+			},
+			"ppp_authentication_protocol_pap_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
 			"chap_hostname": schema.StringAttribute{
@@ -371,6 +399,14 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
+			"tunnel_interface_full_port_hop": schema.BoolAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Enable full port hopping on the tunnel interface.").AddDefaultValueDescription("false").String,
+				Optional:            true,
+			},
+			"tunnel_interface_full_port_hop_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Optional:            true,
+			},
 			"per_tunnel_qos": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Per-tunnel Qos").AddDefaultValueDescription("false").String,
 				Optional:            true,
@@ -406,6 +442,17 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 				},
 			},
 			"tunnel_interface_color_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Optional:            true,
+			},
+			"tunnel_interface_color_description": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Interface description").String,
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.LengthBetween(1, 128),
+				},
+			},
+			"tunnel_interface_color_description_variable": schema.StringAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
@@ -509,6 +556,10 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 			},
 			"tunnel_interface_color_restrict": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Restrict this TLOC behavior").AddDefaultValueDescription("false").String,
+				Optional:            true,
+			},
+			"tunnel_interface_color_restrict_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
 			"tunnel_interface_carrier": schema.StringAttribute{
@@ -877,6 +928,17 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Optional:            true,
 			},
+			"service_provider_name": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Service Provider Name").String,
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.LengthBetween(1, 128),
+				},
+			},
+			"service_provider_name_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Optional:            true,
+			},
 			"bandwidth_upstream": schema.Int64Attribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Interface upstream bandwidth capacity, in kbps").AddIntegerRangeDescription(1, 2147483647).String,
 				Optional:            true,
@@ -927,6 +989,36 @@ func (r *VPNInterfaceDSLPPPoEFeatureTemplateResource) Schema(ctx context.Context
 							Optional:            true,
 							Validators: []validator.String{
 								stringvalidator.LengthBetween(1, 127),
+							},
+						},
+						"acl_name_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Optional:            true,
+						},
+						"optional": schema.BoolAttribute{
+							MarkdownDescription: "Indicates if list item is considered optional.",
+							Optional:            true,
+						},
+					},
+				},
+			},
+			"ipv6_access_lists": schema.ListNestedAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Apply IPv6 ACL").String,
+				Optional:            true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"direction": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Direction").AddStringEnumDescription("in", "out").String,
+							Optional:            true,
+							Validators: []validator.String{
+								stringvalidator.OneOf("in", "out"),
+							},
+						},
+						"acl_name": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Name of IPv6 access list").String,
+							Optional:            true,
+							Validators: []validator.String{
+								stringvalidator.LengthBetween(1, 32),
 							},
 						},
 						"acl_name_variable": schema.StringAttribute{

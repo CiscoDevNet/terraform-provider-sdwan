@@ -18,27 +18,21 @@ attributes:
       tf_name: controller_vdsl_slot
       example: Example
     - model_name: sra
-      node_only_container: true
       example: true
     - model_name: adsl1
       tf_name: mode_adsl1
-      node_only_container: true
       example: false
     - model_name: adsl2
       tf_name: mode_adsl2
-      node_only_container: true
       example: false
     - model_name: adsl2plus
       tf_name: mode_adsl2plus
-      node_only_container: true
       example: false
     - model_name: vdsl2
       tf_name: mode_vdsl2
-      node_only_container: true
       example: false
     - model_name: ansi
       tf_name: mode_ansi
-      node_only_container: true
       example: false
     - model_name: modem
       tf_name: vdsl_modem_configuration
@@ -64,7 +58,6 @@ attributes:
     example: chap
   - model_name: pap
     tf_name: ppp_authentication_protocol_pap
-    node_only_container: true
     example: false
   - model_name: hostname
     tf_name: chap_hostname
@@ -79,7 +72,6 @@ attributes:
     example: pap-username
   - model_name: password
     tf_name: pap_password
-    node_only_container: true
     example: true
   - model_name: ppp-auth-password
     sensitive: true
@@ -117,6 +109,11 @@ attributes:
     tf_name: tunnel_interface_border
     exclude_ignore: true
     example: true
+  - model_name: full-port-hop
+    tf_name: tunnel_interface_full_port_hop
+    data_path: [tunnel-interface]
+    exclude_ignore: true
+    example: true
   - model_name: per-tunnel-qos
     example: true
   - model_name: per-tunnel-qos-aggregator
@@ -129,6 +126,11 @@ attributes:
     tf_name: tunnel_interface_color
     exclude_ignore: true
     example: custom1
+  - model_name: description
+    tf_name: tunnel_interface_color_description
+    data_path: [tunnel-interface, color]
+    exclude_ignore: true
+    example: Blue TLOC - Backup Circuit
   - model_name: last-resort-circuit
     tf_name: tunnel_interface_last_resort_circuit
     exclude_ignore: true
@@ -177,7 +179,6 @@ attributes:
     example: false
   - model_name: restrict
     tf_name: tunnel_interface_color_restrict
-    node_only_container: true
     exclude_ignore: true
     example: false
   - model_name: carrier
@@ -323,6 +324,9 @@ attributes:
   - model_name: qos-map-vpn
     tf_name: vpn_qos_map
     example: test
+  - model_name: service-provider
+    tf_name: service_provider_name
+    example: ServiceProvider1
   - model_name: bandwidth-upstream
     example: 214748300
   - model_name: bandwidth-downstream
@@ -338,6 +342,15 @@ attributes:
     - model_name: acl-name
       string_max_length: 127
       example: ACL1
+  - model_name: access-list
+    tf_name: ipv6_access_lists
+    data_path: [ipv6]
+    attributes:
+    - model_name: direction
+      example: in
+    - model_name: acl-name
+      string_max_length: 32
+      example: ACL1v6
   - model_name: policer
     tf_name: policers
     attributes:

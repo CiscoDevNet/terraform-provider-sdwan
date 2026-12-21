@@ -130,24 +130,48 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 							MarkdownDescription: "Seamless rate adaption",
 							Computed:            true,
 						},
+						"sra_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
 						"mode_adsl1": schema.BoolAttribute{
 							MarkdownDescription: "Set VDSL operating mode to adsl1",
+							Computed:            true,
+						},
+						"mode_adsl1_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"mode_adsl2": schema.BoolAttribute{
 							MarkdownDescription: "Set VDSL operating mode to adsl2",
 							Computed:            true,
 						},
+						"mode_adsl2_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
 						"mode_adsl2plus": schema.BoolAttribute{
 							MarkdownDescription: "Set VDSL operating mode to adsl2plus",
+							Computed:            true,
+						},
+						"mode_adsl2plus_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"mode_vdsl2": schema.BoolAttribute{
 							MarkdownDescription: "Set VDSL operating mode to vdsl2",
 							Computed:            true,
 						},
+						"mode_vdsl2_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
 						"mode_ansi": schema.BoolAttribute{
 							MarkdownDescription: "Set VDSL operating mode to ansi",
+							Computed:            true,
+						},
+						"mode_ansi_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 							Computed:            true,
 						},
 						"vdsl_modem_configuration": schema.StringAttribute{
@@ -211,6 +235,10 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 			},
 			"ppp_authentication_protocol_pap": schema.BoolAttribute{
 				MarkdownDescription: "PPP Authentication Protocol PAP",
+				Computed:            true,
+			},
+			"ppp_authentication_protocol_pap_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"chap_hostname": schema.StringAttribute{
@@ -328,6 +356,14 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
+			"tunnel_interface_full_port_hop": schema.BoolAttribute{
+				MarkdownDescription: "Enable full port hopping on the tunnel interface.",
+				Computed:            true,
+			},
+			"tunnel_interface_full_port_hop_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Computed:            true,
+			},
 			"per_tunnel_qos": schema.BoolAttribute{
 				MarkdownDescription: "Per-tunnel Qos",
 				Computed:            true,
@@ -357,6 +393,14 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 				Computed:            true,
 			},
 			"tunnel_interface_color_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Computed:            true,
+			},
+			"tunnel_interface_color_description": schema.StringAttribute{
+				MarkdownDescription: "Interface description",
+				Computed:            true,
+			},
+			"tunnel_interface_color_description_variable": schema.StringAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
@@ -451,6 +495,10 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 			},
 			"tunnel_interface_color_restrict": schema.BoolAttribute{
 				MarkdownDescription: "Restrict this TLOC behavior",
+				Computed:            true,
+			},
+			"tunnel_interface_color_restrict_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
 			"tunnel_interface_carrier": schema.StringAttribute{
@@ -753,6 +801,14 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
 				Computed:            true,
 			},
+			"service_provider_name": schema.StringAttribute{
+				MarkdownDescription: "Service Provider Name",
+				Computed:            true,
+			},
+			"service_provider_name_variable": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+				Computed:            true,
+			},
 			"bandwidth_upstream": schema.Int64Attribute{
 				MarkdownDescription: "Interface upstream bandwidth capacity, in kbps",
 				Computed:            true,
@@ -788,6 +844,30 @@ func (d *VPNInterfaceDSLPPPoEFeatureTemplateDataSource) Schema(ctx context.Conte
 						},
 						"acl_name": schema.StringAttribute{
 							MarkdownDescription: "Name of access list",
+							Computed:            true,
+						},
+						"acl_name_variable": schema.StringAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Variable name").String,
+							Computed:            true,
+						},
+						"optional": schema.BoolAttribute{
+							MarkdownDescription: "Indicates if list item is considered optional.",
+							Computed:            true,
+						},
+					},
+				},
+			},
+			"ipv6_access_lists": schema.ListNestedAttribute{
+				MarkdownDescription: "Apply IPv6 ACL",
+				Computed:            true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"direction": schema.StringAttribute{
+							MarkdownDescription: "Direction",
+							Computed:            true,
+						},
+						"acl_name": schema.StringAttribute{
+							MarkdownDescription: "Name of IPv6 access list",
 							Computed:            true,
 						},
 						"acl_name_variable": schema.StringAttribute{

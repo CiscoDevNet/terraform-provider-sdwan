@@ -60,6 +60,7 @@ data "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
 - `ip_directed_broadcast_variable` (String) Variable name
 - `ip_mtu` (Number) Interface MTU <576..2000>, in bytes
 - `ip_mtu_variable` (String) Variable name
+- `ipv6_access_lists` (Attributes List) Apply IPv6 ACL (see [below for nested schema](#nestedatt--ipv6_access_lists))
 - `nat` (Boolean) Network Address Translation on this interface
 - `nat_block_icmp_error` (Boolean) Block inbound ICMP error messages
 - `nat_block_icmp_error_variable` (String) Variable name
@@ -84,6 +85,7 @@ data "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
 - `policers` (Attributes List) Enable policer (see [below for nested schema](#nestedatt--policers))
 - `ppp_authentication_protocol` (String) PPP Link Authentication Protocol
 - `ppp_authentication_protocol_pap` (Boolean) PPP Authentication Protocol PAP
+- `ppp_authentication_protocol_pap_variable` (String) Variable name
 - `ppp_authentication_protocol_variable` (String) Variable name
 - `ppp_authentication_type` (String) Authenticate remote on incoming call only
 - `qos_adaptive_bandwidth_downstream` (Number) Adaptive QoS default downstream bandwidth
@@ -104,6 +106,8 @@ data "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
 - `qos_map_variable` (String) Variable name
 - `secondary_region` (String) Enable secondary region
 - `secondary_region_variable` (String) Variable name
+- `service_provider_name` (String) Service Provider Name
+- `service_provider_name_variable` (String) Variable name
 - `shaping_rate` (Number) 1ge  interfaces: [0..1000000]kbps; 10ge interfaces: [0..10000000]kbps
 - `shaping_rate_variable` (String) Variable name
 - `shutdown` (Boolean) Administrative state
@@ -148,13 +152,18 @@ data "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
 - `tunnel_interface_clear_dont_fragment` (Boolean) Enable clear dont fragment (Currently Only SDWAN Tunnel Interface)
 - `tunnel_interface_clear_dont_fragment_variable` (String) Variable name
 - `tunnel_interface_color` (String) Set color for TLOC
+- `tunnel_interface_color_description` (String) Interface description
+- `tunnel_interface_color_description_variable` (String) Variable name
 - `tunnel_interface_color_restrict` (Boolean) Restrict this TLOC behavior
+- `tunnel_interface_color_restrict_variable` (String) Variable name
 - `tunnel_interface_color_variable` (String) Variable name
 - `tunnel_interface_control_connections` (Boolean) Allow Control Connection
 - `tunnel_interface_control_connections_variable` (String) Variable name
 - `tunnel_interface_encapsulations` (Attributes List) Encapsulation for TLOC (see [below for nested schema](#nestedatt--tunnel_interface_encapsulations))
 - `tunnel_interface_exclude_controller_group_list` (Set of Number) Exclude the following controller groups defined in this list
 - `tunnel_interface_exclude_controller_group_list_variable` (String) Variable name
+- `tunnel_interface_full_port_hop` (Boolean) Enable full port hopping on the tunnel interface.
+- `tunnel_interface_full_port_hop_variable` (String) Variable name
 - `tunnel_interface_groups` (Set of Number) List of groups
 - `tunnel_interface_groups_variable` (String) Variable name
 - `tunnel_interface_hello_interval` (Number) Set time period of control hello packets <100..600000> milli seconds
@@ -194,6 +203,17 @@ data "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
 Read-Only:
 
 - `acl_name` (String) Name of access list
+- `acl_name_variable` (String) Variable name
+- `direction` (String) Direction
+- `optional` (Boolean) Indicates if list item is considered optional.
+
+
+<a id="nestedatt--ipv6_access_lists"></a>
+### Nested Schema for `ipv6_access_lists`
+
+Read-Only:
+
+- `acl_name` (String) Name of IPv6 access list
 - `acl_name_variable` (String) Variable name
 - `direction` (String) Direction
 - `optional` (Boolean) Indicates if list item is considered optional.
@@ -245,11 +265,17 @@ Read-Only:
 - `controller_vdsl_slot` (String) Set module slot/subslot/port number
 - `controller_vdsl_slot_variable` (String) Variable name
 - `mode_adsl1` (Boolean) Set VDSL operating mode to adsl1
+- `mode_adsl1_variable` (String) Variable name
 - `mode_adsl2` (Boolean) Set VDSL operating mode to adsl2
+- `mode_adsl2_variable` (String) Variable name
 - `mode_adsl2plus` (Boolean) Set VDSL operating mode to adsl2plus
+- `mode_adsl2plus_variable` (String) Variable name
 - `mode_ansi` (Boolean) Set VDSL operating mode to ansi
+- `mode_ansi_variable` (String) Variable name
 - `mode_vdsl2` (Boolean) Set VDSL operating mode to vdsl2
+- `mode_vdsl2_variable` (String) Variable name
 - `optional` (Boolean) Indicates if list item is considered optional.
 - `sra` (Boolean) Seamless rate adaption
+- `sra_variable` (String) Variable name
 - `vdsl_modem_configuration` (String) Set module slot/subslot/port number
 - `vdsl_modem_configuration_variable` (String) Variable name

@@ -42,10 +42,12 @@ resource "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
   ]
   tunnel_interface_groups                        = [42949672]
   tunnel_interface_border                        = true
+  tunnel_interface_full_port_hop                 = true
   per_tunnel_qos                                 = true
   per_tunnel_qos_aggregator                      = false
   tunnel_qos_mode                                = "spoke"
   tunnel_interface_color                         = "custom1"
+  tunnel_interface_color_description             = "Blue TLOC - Backup Circuit"
   tunnel_interface_last_resort_circuit           = false
   tunnel_interface_low_bandwidth_link            = false
   tunnel_interface_tunnel_tcp_mss                = 1460
@@ -100,6 +102,7 @@ resource "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
   shaping_rate                      = 10000000
   qos_map                           = "test"
   vpn_qos_map                       = "test"
+  service_provider_name             = "ServiceProvider1"
   bandwidth_upstream                = 214748300
   bandwidth_downstream              = 214748300
   write_rule                        = "RULE1"
@@ -107,6 +110,12 @@ resource "sdwan_vpn_interface_dsl_pppoe_feature_template" "example" {
     {
       direction = "in"
       acl_name  = "ACL1"
+    }
+  ]
+  ipv6_access_lists = [
+    {
+      direction = "in"
+      acl_name  = "ACL1v6"
     }
   ]
   policers = [
