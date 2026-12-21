@@ -477,3 +477,77 @@ func testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_all() strin
 }
 
 // End of section. //template:end testAccConfigAll
+
+// The ACL variables are only sent to SD-WAN Manager 20.18.5 and later, on earlier
+// versions they are left out of the payload, so this test needs a 20.18.5 Manager.
+func TestAccSdwanTransportWANVPNInterfaceEthernetProfileParcelAclVariables(t *testing.T) {
+	if os.Getenv("SDWAN_2018") == "" {
+		t.Skip("skipping test, set environment variable SDWAN_2018")
+	}
+	const res = "sdwan_transport_wan_vpn_interface_ethernet_feature.test"
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSdwanTransportWANVPNInterfaceEthernetPrerequisitesProfileParcelConfig + testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_aclVariables(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(res, "acl_ipv4_egress_feature_id_variable", "{{acl_ipv4_egress}}"),
+					resource.TestCheckResourceAttr(res, "acl_ipv4_ingress_feature_id_variable", "{{acl_ipv4_ingress}}"),
+					resource.TestCheckResourceAttr(res, "acl_ipv6_egress_feature_id_variable", "{{acl_ipv6_egress}}"),
+					resource.TestCheckResourceAttr(res, "acl_ipv6_ingress_feature_id_variable", "{{acl_ipv6_ingress}}"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_egress_feature_id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_ingress_feature_id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_egress_feature_id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_ingress_feature_id"),
+				),
+			},
+			{
+				Config: testAccSdwanTransportWANVPNInterfaceEthernetPrerequisitesProfileParcelConfig + testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_aclIds(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrPair(res, "acl_ipv4_egress_feature_id", "sdwan_transport_ipv4_acl_feature.test", "id"),
+					resource.TestCheckResourceAttrPair(res, "acl_ipv4_ingress_feature_id", "sdwan_transport_ipv4_acl_feature.test", "id"),
+					resource.TestCheckResourceAttrPair(res, "acl_ipv6_egress_feature_id", "sdwan_transport_ipv6_acl_feature.test", "id"),
+					resource.TestCheckResourceAttrPair(res, "acl_ipv6_ingress_feature_id", "sdwan_transport_ipv6_acl_feature.test", "id"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_egress_feature_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv4_ingress_feature_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_egress_feature_id_variable"),
+					resource.TestCheckNoResourceAttr(res, "acl_ipv6_ingress_feature_id_variable"),
+				),
+			},
+		},
+	})
+}
+
+func testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_acl(acl string) string {
+	config := `resource "sdwan_transport_wan_vpn_interface_ethernet_feature" "test" {` + "\n"
+	config += ` name = "TF_TEST_ACL_VAR"` + "\n"
+	config += ` description = "Terraform integration test"` + "\n"
+	config += `	feature_profile_id = sdwan_transport_feature_profile.test.id` + "\n"
+	config += `	transport_wan_vpn_feature_id = sdwan_transport_wan_vpn_feature.test.id` + "\n"
+	config += `	interface_name = "GigabitEthernet1"` + "\n"
+	config += `	ipv4_address_type = "static"` + "\n"
+	config += `	ipv4_address = "1.2.3.4"` + "\n"
+	config += `	ipv4_subnet_mask = "0.0.0.0"` + "\n"
+	// SD-WAN Manager requires aclQos.adaptiveQoS whenever an ACL is set
+	config += `	qos_adaptive = false` + "\n"
+	config += acl
+	config += `}` + "\n"
+	return config
+}
+
+func testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_aclVariables() string {
+	acl := `	acl_ipv4_egress_feature_id_variable = "{{acl_ipv4_egress}}"` + "\n"
+	acl += `	acl_ipv4_ingress_feature_id_variable = "{{acl_ipv4_ingress}}"` + "\n"
+	acl += `	acl_ipv6_egress_feature_id_variable = "{{acl_ipv6_egress}}"` + "\n"
+	acl += `	acl_ipv6_ingress_feature_id_variable = "{{acl_ipv6_ingress}}"` + "\n"
+	return testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_acl(acl)
+}
+
+func testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_aclIds() string {
+	acl := `	acl_ipv4_egress_feature_id = sdwan_transport_ipv4_acl_feature.test.id` + "\n"
+	acl += `	acl_ipv4_ingress_feature_id = sdwan_transport_ipv4_acl_feature.test.id` + "\n"
+	acl += `	acl_ipv6_egress_feature_id = sdwan_transport_ipv6_acl_feature.test.id` + "\n"
+	acl += `	acl_ipv6_ingress_feature_id = sdwan_transport_ipv6_acl_feature.test.id` + "\n"
+	return testAccSdwanTransportWANVPNInterfaceEthernetProfileParcelConfig_acl(acl)
+}
