@@ -65,7 +65,7 @@ Optional:
 Optional:
 
 - `list_value` (List of String) Use this instead of `value` in case value is of type `List`.
-- `value` (String) Variable value
+- `value` (String) Variable value. For a variable that SD-WAN Manager marks as a reference to another feature (from SD-WAN Manager 20.18.5, e.g. a `*route_policy_id_variable` attribute), set the name of the referenced feature, e.g. the route policy name; the provider sends its ID
 
 ## Import
 
