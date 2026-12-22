@@ -1,0 +1,58 @@
+---
+name: User Group
+rest_endpoint: /admin/usergroup/
+id_from_query_path: data
+id_from_query_path_attribute: groupName
+get_from_list: true
+data_source_name_query: true
+list_id_attribute: groupName
+minimum_version: 20.15.0
+test_tags: [SDWAN_2015, SDWAN_2018]
+doc_category: Users and Access
+res_description: This resource can manage a User Group (SD-WAN Manager Role). Built-in roles (basic, netadmin, network_operations, operator, security_operations) and system groups (all, global, tenantadmin) cannot be managed. At least one task with permission read or write is required.
+ds_description: This data source can read a User Group (SD-WAN Manager Role), including built-in roles, by `name` (or `id`, which is the same as the name).
+attributes:
+  - model_name: groupName
+    tf_name: name
+    type: String
+    id: true
+    mandatory: true
+    requires_replace: true
+    string_min_length: 1
+    string_max_length: 64
+    description: The name of the user group (role)
+    example: tf_user_group_1
+  - model_name: groupDesc
+    tf_name: description
+    type: String
+    always_include: true
+    description: Description of the user group (role)
+    example: My user group 1
+  - model_name: groupMaxUserSessions
+    tf_name: max_user_sessions
+    type: Int64
+    min_int: 1
+    max_int: 255
+    description: Maximum number of concurrent sessions per user of this role, `null` means unlimited
+    example: 10
+    test_tags: [SDWAN_2018]
+    conditional_attribute:
+      conditions:
+        - type: MinVersion
+          value: 20.18.0
+  - model_name: tasks
+    type: Set
+    description: Per-feature permissions, at least one task with read or write is required and each feature may only be listed once. Features not listed are denied. On read only listed features and features with a non-deny permission are reported.
+    attributes:
+      - model_name: feature
+        type: String
+        id: true
+        mandatory: true
+        description: Feature name as shown by SD-WAN Manager, the list of features differs per SD-WAN Manager version, e.g. `Alarms`, `Audit Log`, `Config Group > Device > Deploy`
+        example: Alarms
+      - model_name: permission
+        type: String
+        mandatory: true
+        enum_values: [deny, read, write]
+        description: Permission for the feature, mapped to the API `enabled`/`read`/`write` flags (`deny` = none, `read` = enabled+read, `write` = enabled+read+write)
+        example: read
