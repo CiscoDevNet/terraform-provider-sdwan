@@ -130,3 +130,48 @@ func testAccSdwanCiscoSNMPFeatureTemplateConfig_all() string {
 }
 
 // End of section. //template:end testAccConfigAll
+
+func TestAccSdwanCiscoSNMPFeatureTemplate_SHA256(t *testing.T) {
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSdwanCiscoSNMPFeatureTemplateConfig_sha256(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("sdwan_cisco_snmp_feature_template.test", "users.0.name", "user1"),
+					resource.TestCheckResourceAttr("sdwan_cisco_snmp_feature_template.test", "users.0.authentication_protocol", "sha256"),
+					resource.TestCheckResourceAttr("sdwan_cisco_snmp_feature_template.test", "users.0.authentication_password", "password123"),
+					resource.TestCheckResourceAttr("sdwan_cisco_snmp_feature_template.test", "users.0.privacy_protocol", "aes-cfb-128"),
+					resource.TestCheckResourceAttr("sdwan_cisco_snmp_feature_template.test", "users.0.privacy_password", "password123"),
+					resource.TestCheckResourceAttr("sdwan_cisco_snmp_feature_template.test", "users.0.group", "GROUP1"),
+				),
+			},
+		},
+	})
+}
+
+func testAccSdwanCiscoSNMPFeatureTemplateConfig_sha256() string {
+	config := `resource "sdwan_cisco_snmp_feature_template" "test" {` + "\n"
+	config += ` name = "TF_TEST_SHA256"` + "\n"
+	config += ` description = "Terraform integration test"` + "\n"
+	config += ` device_types = ["vedge-C8000V"]` + "\n"
+	config += `	views = [{` + "\n"
+	config += `	  name = "VIEW1"` + "\n"
+	config += `	}]` + "\n"
+	config += `	groups = [{` + "\n"
+	config += `	  name = "GROUP1"` + "\n"
+	config += `	  security_level = "auth-priv"` + "\n"
+	config += `	  view = "VIEW1"` + "\n"
+	config += `	}]` + "\n"
+	config += `	users = [{` + "\n"
+	config += `	  name = "user1"` + "\n"
+	config += `	  authentication_protocol = "sha256"` + "\n"
+	config += `	  authentication_password = "password123"` + "\n"
+	config += `	  privacy_protocol = "aes-cfb-128"` + "\n"
+	config += `	  privacy_password = "password123"` + "\n"
+	config += `	  group = "GROUP1"` + "\n"
+	config += `	}]` + "\n"
+	config += `}` + "\n"
+	return config
+}

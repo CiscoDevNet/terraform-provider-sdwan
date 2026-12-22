@@ -322,6 +322,10 @@
                             {
                                 "key": "sha", 
                                 "value": "SHA"
+                            },
+                            {
+                                "key": "sha256", 
+                                "value": "SHA256"
                             }
                         ]
                     }, 

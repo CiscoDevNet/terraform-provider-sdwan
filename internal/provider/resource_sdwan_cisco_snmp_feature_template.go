@@ -259,10 +259,10 @@ func (r *CiscoSNMPFeatureTemplateResource) Schema(ctx context.Context, req resou
 							},
 						},
 						"authentication_protocol": schema.StringAttribute{
-							MarkdownDescription: helpers.NewAttributeDescription("Configure authentication protocol").AddStringEnumDescription("md5", "sha").String,
+							MarkdownDescription: helpers.NewAttributeDescription("Configure authentication protocol").AddStringEnumDescription("md5", "sha", "sha256").String,
 							Optional:            true,
 							Validators: []validator.String{
-								stringvalidator.OneOf("md5", "sha"),
+								stringvalidator.OneOf("md5", "sha", "sha256"),
 							},
 						},
 						"authentication_protocol_variable": schema.StringAttribute{
