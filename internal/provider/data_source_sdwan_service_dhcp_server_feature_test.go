@@ -33,10 +33,16 @@ func TestAccDataSourceSdwanServiceDHCPServerProfileParcel(t *testing.T) {
 		t.Skip("skipping test, set environment variable SDWAN_2015 or SDWAN_2018")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "exclude.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_service_dhcp_server_feature.test", "exclude.*", "192.168.1.1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "lease_time", "86400"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "interface_mtu", "65535"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "domain_name", "example.com"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "default_gateway", "1.2.3.4"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "dns_servers.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_service_dhcp_server_feature.test", "dns_servers.*", "8.8.8.8"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "tftp_servers.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_service_dhcp_server_feature.test", "tftp_servers.*", "1.1.1.1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "static_leases.0.mac_address", "01:02:03:04:05:06"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "static_leases.0.ip_address", "1.2.3.4"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_service_dhcp_server_feature.test", "option_codes.0.code", "250"))

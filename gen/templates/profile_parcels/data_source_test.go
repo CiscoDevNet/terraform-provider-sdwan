@@ -57,54 +57,94 @@ func TestAccDataSourceSdwan{{camelCase .Name}}ProfileParcel(t *testing.T) {
 	if {{range $i, $e := .TestTags}}{{if $i}} || {{end}}os.Getenv("{{$e}}") != ""{{end}} {
 	{{- end}}
 	{{- range  .Attributes}}
-	{{- if and (not .WriteOnly) (not .Encrypted) (not .ExcludeTest) (not .Sensitive) (not .DynamicDefault) (not .TfOnly) (not .Reference) (not .Value) (not .TestValue) (not (isListSet .))}}
+	{{- if and (not .WriteOnly) (not .Encrypted) (not .ExcludeTest) (not .Sensitive) (not .DynamicDefault) (not .TfOnly) (not .Reference) (not .Value) (not .TestValue)}}
 	{{- if len .TestTags}}
 	if {{range $i, $e := .TestTags}}{{if $i}} || {{end}}os.Getenv("{{$e}}") != ""{{end}} {
+	{{- if isListSet .}}
+		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{$cclist}}.0.{{.TfName}}.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{$cclist}}.0.{{.TfName}}.*", "{{.Example}}"))
+	{{- else}}
 		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{$cclist}}.0.{{.TfName}}", "{{.Example}}"))
+	{{- end}}
 	}
+	{{- else}}
+	{{- if isListSet .}}
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{$cclist}}.0.{{.TfName}}.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{$cclist}}.0.{{.TfName}}.*", "{{.Example}}"))
 	{{- else}}
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{$cclist}}.0.{{.TfName}}", "{{.Example}}"))
 	{{- end}}
 	{{- end}}
 	{{- end}}
+	{{- end}}
 	{{- if len .TestTags}}
 	}
 	{{- end}}
-	{{- else if (not (isListSet .))}}
+	{{- else}}
 	{{- if len .TestTags}}
 	if {{range $i, $e := .TestTags}}{{if $i}} || {{end}}os.Getenv("{{$e}}") != ""{{end}} {
+	{{- if isListSet .}}
+		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{.TfName}}.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{.TfName}}.*", "{{.Example}}"))
+	{{- else}}
 		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{.TfName}}", "{{.Example}}"))
+	{{- end}}
 	}
+	{{- else}}
+	{{- if isListSet .}}
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{.TfName}}.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{.TfName}}.*", "{{.Example}}"))
 	{{- else}}
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{$clist}}.0.{{.TfName}}", "{{.Example}}"))
 	{{- end}}
 	{{- end}}
 	{{- end}}
 	{{- end}}
+	{{- end}}
 	{{- if len .TestTags}}
 	}
 	{{- end}}
-	{{- else if (not (isListSet .))}}
+	{{- else}}
 	{{- if len .TestTags}}
 	if {{range $i, $e := .TestTags}}{{if $i}} || {{end}}os.Getenv("{{$e}}") != ""{{end}} {
+	{{- if isListSet .}}
+		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{.TfName}}.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{.TfName}}.*", "{{.Example}}"))
+	{{- else}}
 		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{.TfName}}", "{{.Example}}"))
+	{{- end}}
 	}
+	{{- else}}
+	{{- if isListSet .}}
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{.TfName}}.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{.TfName}}.*", "{{.Example}}"))
 	{{- else}}
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{$list}}.0.{{.TfName}}", "{{.Example}}"))
 	{{- end}}
 	{{- end}}
 	{{- end}}
 	{{- end}}
+	{{- end}}
 	{{- if len .TestTags}}
 	}
 	{{- end}}
-	{{- else if (not (isListSet .))}}
+	{{- else}}
 	{{- if len .TestTags}}
 	if {{range $i, $e := .TestTags}}{{if $i}} || {{end}}os.Getenv("{{$e}}") != ""{{end}} {
+	{{- if isListSet .}}
+		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{.TfName}}.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{.TfName}}.*", "{{.Example}}"))
+	{{- else}}
 		checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{.TfName}}", "{{.Example}}"))
+	{{- end}}
 	}
 	{{- else}}
+	{{- if isListSet .}}
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{.TfName}}.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{.TfName}}.*", "{{.Example}}"))
+	{{- else}}
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_{{getProfileParcelName $config}}.test", "{{.TfName}}", "{{.Example}}"))
+	{{- end}}
 	{{- end}}
 	{{- end}}
 	{{- end}}

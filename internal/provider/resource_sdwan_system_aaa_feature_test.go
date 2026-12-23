@@ -35,6 +35,8 @@ func TestAccSdwanSystemAAAProfileParcel(t *testing.T) {
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authentication_group", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "accounting_group", "true"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "server_auth_order.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_system_aaa_feature.test", "server_auth_order.*", "local"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "users.0.name", "User1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "users.0.privilege", "15"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "users.0.public_keys.0.key_string", "AAAAB3NzaC1yc2"))
@@ -66,11 +68,15 @@ func TestAccSdwanSystemAAAProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "accounting_rules.0.method", "commands"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "accounting_rules.0.level", "15"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "accounting_rules.0.start_stop", "true"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "accounting_rules.0.group.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_system_aaa_feature.test", "accounting_rules.0.group.*", "RGROUP1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_console", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_config_commands", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_rules.0.rule_id", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_rules.0.method", "commands"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_rules.0.level", "15"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_rules.0.group.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_system_aaa_feature.test", "authorization_rules.0.group.*", "RGROUP1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_aaa_feature.test", "authorization_rules.0.if_authenticated", "true"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },

@@ -33,6 +33,8 @@ func TestAccSdwanPolicyObjectExpandedCommunityListProfileParcel(t *testing.T) {
 		t.Skip("skipping test, set environment variable SDWAN_2015 or SDWAN_2018")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_expanded_community_list.test", "expanded_community_lists.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_policy_object_expanded_community_list.test", "expanded_community_lists.*", "abcd"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

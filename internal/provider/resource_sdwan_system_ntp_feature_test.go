@@ -40,6 +40,8 @@ func TestAccSdwanSystemNTPProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "servers.0.source_interface", "GigabitEthernet1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "servers.0.prefer_this_ntp_server", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "authentication_keys.0.key_id", "49737"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "trusted_keys.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_system_ntp_feature.test", "trusted_keys.*", "49737"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "authoritative_ntp_server", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "stratum", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_ntp_feature.test", "source_interface", "Loopback0"))

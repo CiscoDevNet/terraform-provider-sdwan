@@ -34,6 +34,12 @@ func TestAccDataSourceSdwanPolicyObjectSecurityObjectGroupProfileParcel(t *testi
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_security_object_group.test", "sequence_ip_type", "ipv4"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_security_object_group.test", "entries.0.data_ipv4_prefixes.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_policy_object_security_object_group.test", "entries.0.data_ipv4_prefixes.*", "10.1.1.0/24"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_security_object_group.test", "entries.0.fqdns.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_policy_object_security_object_group.test", "entries.0.fqdns.*", "cisco.com"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_security_object_group.test", "entries.0.geo_locations.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_policy_object_security_object_group.test", "entries.0.geo_locations.*", "EU"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

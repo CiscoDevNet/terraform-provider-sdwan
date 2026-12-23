@@ -50,6 +50,8 @@ func TestAccSdwanSSEZscalerProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.name", "zscaler_sub1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.ofw_enabled", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.caution_enabled", "false"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.service_vpn.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.service_vpn.*", "service_lan_vpn1,service_lan_vpn2"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.internal_ip.0.internal_ip_value", "172.16.2.1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.aup_enabled", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_sse_zscaler_feature.test", "sub_locations.0.enforce_bandwidth_control", "disabled"))

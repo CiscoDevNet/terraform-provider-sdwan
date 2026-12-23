@@ -51,6 +51,8 @@ func TestAccSdwanTransportWANVPNInterfaceT1E1SerialProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_border", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_max_control_connections", "62"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_vbond_as_stun_server", "false"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_exclude_controller_group_list.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_exclude_controller_group_list.*", "2"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_vmanage_connection_preference", "8"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_port_hop", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_wan_vpn_interface_t1_e1_serial_feature.test", "tunnel_interface_low_bandwidth_link", "false"))

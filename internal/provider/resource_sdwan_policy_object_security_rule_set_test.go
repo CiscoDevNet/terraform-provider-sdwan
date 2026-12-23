@@ -37,6 +37,8 @@ func TestAccSdwanPolicyObjectSecurityRuleSetProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_security_rule_set.test", "sequences.0.sequence_ip_type", "ipv4"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_security_rule_set.test", "sequences.0.sequence_id", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_security_rule_set.test", "sequences.0.action", "drop"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_security_rule_set.test", "sequences.0.source_ipv4_prefixes.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_policy_object_security_rule_set.test", "sequences.0.source_ipv4_prefixes.*", "10.1.1.0/24"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

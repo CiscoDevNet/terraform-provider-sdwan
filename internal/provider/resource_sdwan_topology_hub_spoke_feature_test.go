@@ -17,8 +17,6 @@
 
 package provider
 
-// NOTE: Hand-maintained (skip_templates in topology_hubspoke.yaml) - keep sites/hierarchy_uuids mutually exclusive.
-
 // Section below is generated&owned by "gen/generator.go". //template:begin imports
 import (
 	"os"
@@ -35,7 +33,21 @@ func TestAccSdwanTopologyHubSpokeProfileParcel(t *testing.T) {
 		t.Skip("skipping test, set environment variable SDWAN_2015")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_topology_hub_spoke_feature.test", "target_vpns.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_topology_hub_spoke_feature.test", "target_vpns.*", "service_lan_vpn1"))
+	if os.Getenv("SDWAN_2015") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("sdwan_topology_hub_spoke_feature.test", "selected_hubs.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_topology_hub_spoke_feature.test", "selected_hubs.*", "SITE_100"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_topology_hub_spoke_feature.test", "spokes.0.name", "spoke1"))
+	if os.Getenv("SDWAN_2015") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("sdwan_topology_hub_spoke_feature.test", "spokes.0.spoke_sites.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_topology_hub_spoke_feature.test", "spokes.0.spoke_sites.*", "SITE_200"))
+	}
+	if os.Getenv("SDWAN_2015") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("sdwan_topology_hub_spoke_feature.test", "spokes.0.hub_sites.0.sites.#", "1"))
+		checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_topology_hub_spoke_feature.test", "spokes.0.hub_sites.0.sites.*", "SITE_100"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_topology_hub_spoke_feature.test", "spokes.0.hub_sites.0.preference", "1"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
@@ -81,23 +93,26 @@ func testAccSdwanTopologyHubSpokeProfileParcelConfig_all() string {
 	config += ` description = "Terraform integration test"` + "\n"
 	config += `	feature_profile_id = sdwan_topology_feature_profile.test.id` + "\n"
 	config += `	target_vpns = ["service_lan_vpn1"]` + "\n"
+	if os.Getenv("SDWAN_2015") != "" {
+		config += `	selected_hubs = ["SITE_100"]` + "\n"
+	}
 	if os.Getenv("SDWAN_2018") != "" {
 		config += `	selected_hierarchy_hubs = [sdwan_network_hierarchy_node.network_hierarchy_node_site_test.id]` + "\n"
-	} else if os.Getenv("SDWAN_2015") != "" {
-		config += `	selected_hubs = ["SITE_100"]` + "\n"
 	}
 	config += `	spokes = [{` + "\n"
 	config += `	  name = "spoke1"` + "\n"
-	if os.Getenv("SDWAN_2018") != "" {
-		config += `	  spoke_hierarchy_uuids = [sdwan_network_hierarchy_node.network_hierarchy_node_site_test.id]` + "\n"
-	} else if os.Getenv("SDWAN_2015") != "" {
+	if os.Getenv("SDWAN_2015") != "" {
 		config += `	  spoke_sites = ["SITE_200"]` + "\n"
 	}
+	if os.Getenv("SDWAN_2018") != "" {
+		config += `	  spoke_hierarchy_uuids = [sdwan_network_hierarchy_node.network_hierarchy_node_site_test.id]` + "\n"
+	}
 	config += `	  hub_sites = [{` + "\n"
+	if os.Getenv("SDWAN_2015") != "" {
+		config += `		sites = ["SITE_100"]` + "\n"
+	}
 	if os.Getenv("SDWAN_2018") != "" {
 		config += `		hub_hierarchy_uuids = [sdwan_network_hierarchy_node.network_hierarchy_node_site_test.id]` + "\n"
-	} else if os.Getenv("SDWAN_2015") != "" {
-		config += `		sites = ["SITE_100"]` + "\n"
 	}
 	config += `		preference = 1` + "\n"
 	config += `	}]` + "\n"

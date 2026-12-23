@@ -48,6 +48,8 @@ func TestAccSdwanEmbeddedSecurityNGFWProfileParcel(t *testing.T) {
 	}
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_embedded_security_ngfw_policy.test", "sequences.0.sequence_type", "ngfirewall"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_embedded_security_ngfw_policy.test", "sequences.0.disable_sequence", "false"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_embedded_security_ngfw_policy.test", "sequences.0.match_entries.0.source_ports.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_embedded_security_ngfw_policy.test", "sequences.0.match_entries.0.source_ports.*", "123"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_embedded_security_ngfw_policy.test", "sequences.0.actions.0.type", "log"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_embedded_security_ngfw_policy.test", "sequences.0.actions.0.parameter", "true"))
 	resource.Test(t, resource.TestCase{

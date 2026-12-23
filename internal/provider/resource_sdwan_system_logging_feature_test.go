@@ -38,6 +38,8 @@ func TestAccSdwanSystemLoggingProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "disk_file_rotate", "10"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "tls_profiles.0.profile", "test"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "tls_profiles.0.tls_version", "TLSv1.1"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "tls_profiles.0.cipher_suites.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_system_logging_feature.test", "tls_profiles.0.cipher_suites.*", "aes-128-cbc-sha"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "ipv4_servers.0.hostname_ip", "1.1.1.1"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "ipv4_servers.0.vpn", "512"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_system_logging_feature.test", "ipv4_servers.0.source_interface", "GigabitEthernet1"))
