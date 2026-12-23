@@ -33,6 +33,8 @@ func TestAccSdwanApplicationPriorityQoSProfileParcel(t *testing.T) {
 		t.Skip("skipping test, set environment variable SDWAN_2015 or SDWAN_2018")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_application_priority_qos_policy.test", "target_interfaces.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_application_priority_qos_policy.test", "target_interfaces.*", "{{interface_var_1}}"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_application_priority_qos_policy.test", "qos_schedulers.0.drops", "tail-drop"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_application_priority_qos_policy.test", "qos_schedulers.0.queue", "0"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_application_priority_qos_policy.test", "qos_schedulers.0.bandwidth", "10"))

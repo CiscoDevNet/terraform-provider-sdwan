@@ -34,11 +34,15 @@ func TestAccDataSourceSdwanApplicationPriorityTrafficPolicyProfileParcel(t *test
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "default_action", "accept"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "vpns.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_application_priority_traffic_policy_policy.test", "vpns.*", "edge_basic_vpn1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "direction", "all"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.sequence_id", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.sequence_name", "traffic"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.base_action", "accept"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.protocol", "ipv4"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.match_entries.0.dscps.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.match_entries.0.dscps.*", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_application_priority_traffic_policy_policy.test", "sequences.0.actions.0.set_parameters.0.dscp", "18"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },

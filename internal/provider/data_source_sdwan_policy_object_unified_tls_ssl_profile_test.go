@@ -33,6 +33,12 @@ func TestAccDataSourceSdwanPolicyObjectUnifiedTLSSSLProfileProfileParcel(t *test
 		t.Skip("skipping test, set environment variable SDWAN_2015 or SDWAN_2018")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "decrypt_categories.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "decrypt_categories.*", "alcohol-and-tobacco"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "no_decrypt_categories.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "no_decrypt_categories.*", "abortion"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "pass_through_categories.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "pass_through_categories.*", "auctions"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "reputation", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "decrypt_threshold", "moderate-risk"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_policy_object_unified_tls_ssl_profile.test", "threshold_categories", "moderate-risk"))

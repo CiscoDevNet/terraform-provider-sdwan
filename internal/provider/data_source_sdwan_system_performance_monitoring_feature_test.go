@@ -34,9 +34,13 @@ func TestAccDataSourceSdwanSystemPerformanceMonitoringProfileParcel(t *testing.T
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_performance_monitoring_feature.test", "app_perf_monitor_enabled", "true"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_performance_monitoring_feature.test", "app_perf_monitor_app_group.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_system_performance_monitoring_feature.test", "app_perf_monitor_app_group.*", "amazon-group"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_performance_monitoring_feature.test", "monitoring_config_enabled", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_performance_monitoring_feature.test", "monitoring_config_interval", "30"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_performance_monitoring_feature.test", "event_driven_config_enabled", "true"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_performance_monitoring_feature.test", "event_driven_events.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_system_performance_monitoring_feature.test", "event_driven_events.*", "SLA_CHANGE"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

@@ -39,6 +39,8 @@ func TestAccSdwanTransportManagementVPNProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "primary_dns_address_ipv6", "2001:0:0:1::0"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "secondary_dns_address_ipv6", "2001:0:0:2::0"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "new_host_mappings.0.host_name", "example"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "new_host_mappings.0.list_of_ip_addresses.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_transport_management_vpn_feature.test", "new_host_mappings.0.list_of_ip_addresses.*", "1.2.3.4"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "ipv4_static_routes.0.network_address", "1.2.3.4"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "ipv4_static_routes.0.subnet_mask", "0.0.0.0"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_transport_management_vpn_feature.test", "ipv4_static_routes.0.gateway", "nextHop"))

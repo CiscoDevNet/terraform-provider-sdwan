@@ -41,6 +41,8 @@ func TestAccDataSourceSdwanTransportManagementVPNInterfaceEthernetProfileParcel(
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_subnet_mask", "0.0.0.0"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_secondary_addresses.0.address", "1.2.3.4"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_secondary_addresses.0.subnet_mask", "0.0.0.0"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_dhcp_helper.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_dhcp_helper.*", "1.2.3.4"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_iperf_server", "example"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv4_auto_detect_bandwidth", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_management_vpn_interface_ethernet_feature.test", "ipv6_address_type", "static"))

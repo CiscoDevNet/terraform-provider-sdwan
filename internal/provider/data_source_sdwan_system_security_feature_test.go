@@ -37,6 +37,8 @@ func TestAccDataSourceSdwanSystemSecurityProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "anti_replay_window", "512"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "extended_anti_replay_window", "256"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "ipsec_pairwise_keying", "false"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "integrity_type.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_system_security_feature.test", "integrity_type.*", "esp"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "keychains.0.key_chain_name", "aaa"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "keychains.0.key_id", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_security_feature.test", "keys.0.id", "0"))

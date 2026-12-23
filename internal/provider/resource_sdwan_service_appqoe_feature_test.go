@@ -39,6 +39,8 @@ func TestAccSdwanServiceAppQoEProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_node_groups.0.service_nodes.0.address", "192.168.2.2"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_contexts.0.appnav_controller_group", "ACG-APPQOE"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_contexts.0.service_node_group", "SNG-APPQOE"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_contexts.0.service_node_groups.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_service_appqoe_feature.test", "forwarder_service_contexts.0.service_node_groups.*", "SNG-APPQOE"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_contexts.0.enable", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_service_appqoe_feature.test", "forwarder_service_contexts.0.vpn", "0"))
 	resource.Test(t, resource.TestCase{

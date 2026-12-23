@@ -33,8 +33,14 @@ func TestAccSdwanPolicyObjectPreferredColorGroupProfileParcel(t *testing.T) {
 		t.Skip("skipping test, set environment variable SDWAN_2015 or SDWAN_2018")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.primary_color_preference.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.primary_color_preference.*", "default"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.primary_path_preference", "direct-path"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.secondary_color_preference.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.secondary_color_preference.*", "bronze"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.secondary_path_preference", "all-paths"))
+	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.tertiary_color_preference.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.tertiary_color_preference.*", "blue"))
 	checks = append(checks, resource.TestCheckResourceAttr("sdwan_policy_object_preferred_color_group.test", "entries.0.tertiary_path_preference", "all-paths"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },

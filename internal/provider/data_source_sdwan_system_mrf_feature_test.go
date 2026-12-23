@@ -38,6 +38,8 @@ func TestAccDataSourceSdwanSystemMRFProfileParcel(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_mrf_feature.test", "migration_bgp_community", "100"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_mrf_feature.test", "enable_management_region", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_mrf_feature.test", "vrf_id", "1"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_mrf_feature.test", "gateway_preference.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_system_mrf_feature.test", "gateway_preference.*", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_system_mrf_feature.test", "management_gateway", "false"))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },

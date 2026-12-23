@@ -5,6 +5,7 @@
 - Add `_variable` attributes for route policy references to `sdwan_service_routing_bgp_feature`, `sdwan_transport_routing_bgp_feature`, `sdwan_service_routing_eigrp_feature`, `sdwan_service_lan_vpn_feature`, `sdwan_transport_routing_ospf_feature`, `sdwan_transport_routing_ospfv3_ipv4_feature` and `sdwan_transport_routing_ospfv3_ipv6_feature` (device-specific route policy, SD-WAN Manager 20.18.5+): every attribute that takes a route policy ID gains a `_variable` counterpart (`*route_policy_id_variable`, `redistribution_policy_id_variable`). It is only sent to Managers running 20.18.5 or later
 - `sdwan_configuration_group_devices`: a device variable that references another feature, such as a route policy (SD-WAN Manager 20.18.5+), can now be set to the feature's name. The provider sends its ID and keeps the name in the state; after an import the state shows the name. An unknown or duplicate name is an error, and a value that is already an ID is sent unchanged
 - Fix `sdwan_configuration_group_devices` showing a change on every plan for an unset optional device variable that SD-WAN Manager returns as an empty value (e.g. an EIGRP route policy)
+- Generated acceptance tests of profile parcels now assert `Set` and `List` attributes of primitive elements (`<attr>.#` and `<attr>.*`); they were previously skipped, so a resource with only such attributes was tested without any check. This includes `sdwan_topology_mesh_feature` and `sdwan_topology_hub_spoke_feature`, whose tests are now generated instead of hand-maintained
 
 ## 0.12.1
 

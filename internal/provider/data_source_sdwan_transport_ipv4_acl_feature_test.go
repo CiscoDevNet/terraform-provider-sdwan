@@ -35,7 +35,11 @@ func TestAccDataSourceSdwanTransportIPv4ACLProfileParcel(t *testing.T) {
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.sequence_id", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.sequence_name", "AccessControlList1"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.dscps.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.dscps.*", "16"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.packet_length", "1500"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.protocols.#", "1"))
+	checks = append(checks, resource.TestCheckTypeSetElemAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.protocols.*", "1"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.source_ports.0.port", "8000"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.match_entries.0.tcp_state", "syn"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.sdwan_transport_ipv4_acl_feature.test", "sequences.0.actions.0.accept_set_dscp", "60"))
