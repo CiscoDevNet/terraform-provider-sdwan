@@ -38,6 +38,8 @@ data "sdwan_sse_cisco_feature" "example" {
 - `description` (String) The description of the Feature
 - `interface_pairs` (Attributes List) Interface Pair for active and backup (see [below for nested schema](#nestedatt--interface_pairs))
 - `interfaces` (Attributes List) Interface name: IPsec when present (see [below for nested schema](#nestedatt--interfaces))
+- `network_tunnel_group_name` (String) Network Tunnel Group Name
+- `network_tunnel_group_name_variable` (String) Variable name
 - `region` (String) Region for Primary and Secondary Datacenter
 - `region_variable` (String) Variable name
 - `tracker_source_ip` (String) Source IP address for Tracker

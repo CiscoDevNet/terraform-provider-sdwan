@@ -156,10 +156,10 @@
                       "properties": {
                         "optionType": { "type": "string", "enum": ["global"] },
                         "value": {
-                          "type": "string",
-                          "pattern": "(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|Loopback|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)([0-9]*(. ?[1-9][0-9]*)*|[0-9/]+|[0-9]+/[0-9]+/[0-9]+:[0-9]+|[0-9]+/[0-9]+/[0-9]+|[0-9]+/[0-9]+|[0-9]+)",
+                          "maxLength": 32,
                           "minLength": 3,
-                          "maxLength": 32
+                          "pattern": "(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|Loopback|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)([0-9]*(. ?[1-9][0-9]*)*|[0-9/]+|[0-9]+/[0-9]+/[0-9]+:[0-9]+|[0-9]+/[0-9]+/[0-9]+|[0-9]+/[0-9]+|[0-9]+)",
+                          "type": "string"
                         }
                       },
                       "required": ["optionType", "value"],
@@ -175,18 +175,18 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "type": "string",
-                          "pattern": "(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|Loopback|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)([0-9]*(. ?[1-9][0-9]*)*|[0-9/]+|[0-9]+/[0-9]+/[0-9]+:[0-9]+|[0-9]+/[0-9]+/[0-9]+|[0-9]+/[0-9]+|[0-9]+)",
+                          "pattern": "(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|Loopback|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)\\s*(?:\\d+(?:/\\d+){0,2}(?::\\d+)?(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)",
                           "minLength": 3,
                           "maxLength": 32
                         },
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -202,9 +202,9 @@
                       "properties": {
                         "optionType": { "type": "string", "enum": ["global"] },
                         "value": {
+                          "maxLength": 32,
                           "minLength": 1,
-                          "type": "string",
-                          "maxLength": 32
+                          "type": "string"
                         }
                       },
                       "required": ["optionType", "value"],
@@ -220,17 +220,18 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
-                          "minLength": 1,
                           "type": "string",
+                          "pattern": "(ATM|ATM-ACR|AppGigabitEthernet|AppNav-Compress|AppNav-UnCompress|Async|BD-VIF|BDI|CEM|CEM-ACR|Cellular|Dialer|Embedded-Service-Engine|Ethernet|Ethernet-Internal|FastEthernet|FiftyGigabitEthernet|FiveGigabitEthernet|FortyGigabitEthernet|FourHundredGigE|GMPLS|GigabitEthernet|Group-Async|HundredGigE|L2LISP|LISP|MFR|Multilink|Port-channel|SM|Serial|Service-Engine|TenGigabitEthernet|Tunnel|TwentyFiveGigE|TwentyFiveGigabitEthernet|TwoGigabitEthernet|TwoHundredGigE|Vif|Virtual-PPP|Virtual-Template|VirtualPortGroup|Vlan|Wlan-GigabitEthernet|nat64|nat66|ntp|nve|ospfv3|overlay|pseudowire|ucse|vasileft|vasiright|vmi)([0-9]*(. ?[1-9][0-9]*)*|[0-9/]+|[0-9]+/[0-9]+/[0-9]+:[0-9]+|[0-9]+/[0-9]+/[0-9]+|[0-9]+/[0-9]+|[0-9]+)",
+                          "minLength": 3,
                           "maxLength": 32
                         },
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -282,7 +283,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "minimum": 500,
@@ -292,7 +293,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -334,7 +335,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 1400,
@@ -345,7 +346,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -380,7 +381,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 10,
@@ -391,7 +392,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -404,9 +405,9 @@
                           "type": "integer",
                           "minimum": 10,
                           "maximum": 10
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -438,7 +439,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 3,
@@ -449,7 +450,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -462,9 +463,9 @@
                           "type": "integer",
                           "minimum": 3,
                           "maximum": 3
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -496,7 +497,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 2,
@@ -507,7 +508,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -520,9 +521,9 @@
                           "type": "integer",
                           "minimum": 2,
                           "maximum": 2
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -554,7 +555,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 14400,
@@ -565,7 +566,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -578,9 +579,9 @@
                           "type": "integer",
                           "minimum": 14400,
                           "maximum": 14400
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -616,7 +617,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": "aes256-cbc-sha1",
@@ -631,7 +632,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -643,9 +644,9 @@
                         "value": {
                           "type": "string",
                           "enum": ["aes256-cbc-sha1"]
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -685,7 +686,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": "16",
@@ -704,7 +705,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -726,9 +727,9 @@
                             "21"
                           ],
                           "type": "string"
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -760,7 +761,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 3600,
@@ -771,7 +772,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -784,9 +785,9 @@
                           "type": "integer",
                           "minimum": 3600,
                           "maximum": 3600
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -818,7 +819,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 512,
@@ -829,7 +830,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -842,9 +843,9 @@
                           "type": "integer",
                           "minimum": 512,
                           "maximum": 512
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -881,7 +882,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": "aes256-cbc-sha512",
@@ -897,7 +898,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -916,9 +917,9 @@
                             "aes256-gcm"
                           ],
                           "type": "string"
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -959,7 +960,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": "group-16",
@@ -979,7 +980,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1002,9 +1003,9 @@
                             "none"
                           ],
                           "type": "string"
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -1016,7 +1017,9 @@
                     {
                       "properties": {
                         "optionType": { "type": "string", "enum": ["global"] },
-                        "value": { "type": "string" }
+                        "value": {
+                          "type": "string"
+                        }
                       },
                       "required": ["optionType", "value"],
                       "additionalProperties": false
@@ -1079,7 +1082,7 @@
                   ]
                 }
               },
-              "required": ["ifName"],
+              "required": ["ifName", "tunnelSourceInterface"],
               "additionalProperties": false
             }
           },
@@ -1206,9 +1209,46 @@
               {
                 "properties": {
                   "optionType": { "type": "string", "enum": ["default"] },
-                  "value": { "type": "string", "enum": ["auto"] },
-                  "required": ["optionType", "value"]
+                  "value": { "type": "string", "enum": ["auto"] }
                 },
+                "required": ["optionType", "value"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "ntgName": {
+            "description": "Network Tunnel Group Name",
+            "type": "object",
+            "oneOf": [
+              {
+                "properties": {
+                  "optionType": { "type": "string", "enum": ["variable"] },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "default": {
+                    "minLength": 1,
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  "description": {
+                    "minLength": 1,
+                    "type": "string",
+                    "maxLength": 128
+                  }
+                },
+                "required": ["optionType", "value"],
+                "additionalProperties": false
+              },
+              {
+                "properties": {
+                  "optionType": { "type": "string", "enum": ["default"] },
+                  "value": { "type": "string", "enum": ["auto"] }
+                },
+                "required": ["optionType", "value"],
                 "additionalProperties": false
               }
             ]
@@ -1267,9 +1307,9 @@
                       "properties": {
                         "optionType": { "type": "string", "enum": ["global"] },
                         "value": {
+                          "maxLength": 128,
                           "minLength": 1,
-                          "type": "string",
-                          "maxLength": 128
+                          "type": "string"
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1285,10 +1325,10 @@
                       "properties": {
                         "optionType": { "type": "string", "enum": ["global"] },
                         "value": {
-                          "pattern": "^http\\:\\/\\/[0-9a-zA-Z]([-.\\w]*[0-9a-zA-Z])*(:(0-9)*)*(\\/?)([a-zA-Z0-9\\-\\.\\?\\,\\'\\/\\\\\\+&%\\$#_]*)?$",
+                          "maxLength": 512,
                           "minLength": 0,
-                          "type": "string",
-                          "maxLength": 512
+                          "pattern": "(?:^http\\:\\/\\/[0-9a-zA-Z]([-.\\w]*[0-9a-zA-Z])*(:(0-9)*)*(\\/?)([a-zA-Z0-9\\-\\.\\?\\,\\'\\/\\\\\\+&%\\$#_]*)?$)|(?:^http://[0-9A-Za-z](?:[-.\\w]*?[0-9A-Za-z])?(?::[0-9]+)?(?:[/?#][A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%\\-]*)?$)",
+                          "type": "string"
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1304,10 +1344,10 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
-                          "pattern": "^http\\:\\/\\/[0-9a-zA-Z]([-.\\w]*[0-9a-zA-Z])*(:(0-9)*)*(\\/?)([a-zA-Z0-9\\-\\.\\?\\,\\'\\/\\\\\\+&%\\$#_]*)?$",
+                          "pattern": "^http://[0-9A-Za-z](?:[-.\\w]*?[0-9A-Za-z])?(?::[0-9]+)?(?:[/?#][A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%\\-]*)?$",
                           "minLength": 0,
                           "type": "string",
                           "maxLength": 512
@@ -1315,7 +1355,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1350,7 +1390,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 300,
@@ -1361,7 +1401,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1372,11 +1412,12 @@
                         "optionType": { "type": "string", "enum": ["default"] },
                         "value": {
                           "type": "integer",
+                          "default": 1000,
                           "minimum": 1000,
                           "maximum": 1000
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -1408,7 +1449,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 60,
@@ -1419,7 +1460,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1430,11 +1471,12 @@
                         "optionType": { "type": "string", "enum": ["default"] },
                         "value": {
                           "type": "integer",
+                          "default": 30,
                           "minimum": 30,
                           "maximum": 30
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -1466,7 +1508,7 @@
                           "type": "string",
                           "pattern": "^\\{\\{[.\\/\\[\\]a-zA-Z0-9_-]+\\}\\}$",
                           "minLength": 1,
-                          "maxLength": 128
+                          "maxLength": 64
                         },
                         "default": {
                           "default": 3,
@@ -1477,7 +1519,7 @@
                         "description": {
                           "minLength": 1,
                           "type": "string",
-                          "maxLength": 128
+                          "maxLength": 2048
                         }
                       },
                       "required": ["optionType", "value"],
@@ -1488,11 +1530,12 @@
                         "optionType": { "type": "string", "enum": ["default"] },
                         "value": {
                           "type": "integer",
+                          "default": 2,
                           "minimum": 2,
                           "maximum": 2
-                        },
-                        "required": ["optionType", "value"]
+                        }
                       },
+                      "required": ["optionType", "value"],
                       "additionalProperties": false
                     }
                   ]
@@ -1632,7 +1675,7 @@
           }
         ]
       },
-      "metadata": { "minVManageVersion": "20.15.1" }
+      "metadata": { "minVManageVersion": "20.18" }
     },
     "required": ["data"],
     "not": { "required": ["documentation", "metadata"] },
